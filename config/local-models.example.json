@@ -1,0 +1,11 @@
+{
+  "asr_model_dir": "D:/approved-models/funasr-nano-int8",
+  "translation_model": "D:/approved-models/Hy-MT2-7B-Q4_K_M.gguf",
+  "llama_server": "D:/approved-tools/llama-server.exe",
+  "model_manifest": "D:/approved-policy/model-assets.json",
+  "model_manifest_sha256": "REPLACE_WITH_INDEPENDENT_VERIFIED_SHA256",
+  "model_approval": "D:/approved-policy/model-approval.json",
+  "model_approval_sha256": "REPLACE_WITH_INDEPENDENT_VERIFIED_SHA256",
+  "purpose": "local-evaluation",
+  "notice": "UNAPPROVED EXAMPLE. Paths, hashes and approvals must be independently reviewed. This file does not permit service/model startup or commercial use."
+}

@@ -1,0 +1,674 @@
+{
+  "components": [
+    {
+      "ecosystem": "gradle-plugin",
+      "line": 1,
+      "name": "com.android.application",
+      "requirement": "8.9.2",
+      "resolved_version": "8.9.2",
+      "scope": "build-plugin",
+      "source_path": "apps/android/build.gradle.kts"
+    },
+    {
+      "ecosystem": "gradle-plugin",
+      "line": 1,
+      "name": "org.jetbrains.kotlin.android",
+      "requirement": "2.1.20",
+      "resolved_version": "2.1.20",
+      "scope": "build-plugin",
+      "source_path": "apps/android/build.gradle.kts"
+    },
+    {
+      "ecosystem": "maven",
+      "line": 10,
+      "name": "com.squareup.okhttp3:okhttp",
+      "requirement": "4.12.0",
+      "resolved_version": "4.12.0",
+      "scope": "declared",
+      "source_path": "apps/android/app/build.gradle.kts"
+    },
+    {
+      "ecosystem": "nuget",
+      "line": 11,
+      "name": "NAudio",
+      "requirement": "[2.2.1]",
+      "resolved_version": "2.2.1",
+      "scope": "declared",
+      "source_path": "apps/windows/CantoneseCaption.Windows.csproj"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 1,
+      "name": "annotated-doc",
+      "requirement": "==0.0.7",
+      "resolved_version": "0.0.7",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 2,
+      "name": "annotated-types",
+      "requirement": "==0.8.0",
+      "resolved_version": "0.8.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 3,
+      "name": "anyio",
+      "requirement": "==4.16.0",
+      "resolved_version": "4.16.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 4,
+      "name": "certifi",
+      "requirement": "==2026.11.20",
+      "resolved_version": "2026.11.20",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 5,
+      "name": "click",
+      "requirement": "==8.5.1",
+      "resolved_version": "8.5.1",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 6,
+      "name": "fastapi",
+      "requirement": "==0.165.0",
+      "resolved_version": "0.165.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 1,
+      "name": "fastapi",
+      "requirement": ">=0.115,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 1,
+      "name": "fastapi",
+      "requirement": ">=0.115,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/api/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 1,
+      "name": "fastapi",
+      "requirement": ">=0.115.0,<1.0",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 7,
+      "name": "h11",
+      "requirement": "==0.16.0",
+      "resolved_version": "0.16.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 8,
+      "name": "httpcore",
+      "requirement": "==1.0.9",
+      "resolved_version": "1.0.9",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 9,
+      "name": "httpx",
+      "requirement": "==0.29.0",
+      "resolved_version": "0.29.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 4,
+      "name": "httpx",
+      "requirement": ">=0.27,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 4,
+      "name": "httpx",
+      "requirement": ">=0.27,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/api/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 3,
+      "name": "httpx",
+      "requirement": ">=0.27.0,<1.0",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 10,
+      "name": "idna",
+      "requirement": "==3.20",
+      "resolved_version": "3.20",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 2,
+      "name": "numpy",
+      "requirement": "==2.5.5",
+      "resolved_version": "2.5.5",
+      "scope": "lock",
+      "source_path": "requirements-inference.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 4,
+      "name": "numpy",
+      "requirement": ">=1.26.0,<3.0",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 3,
+      "name": "opencc-python-reimplemented",
+      "requirement": "==0.1.7",
+      "resolved_version": "0.1.7",
+      "scope": "lock",
+      "source_path": "requirements-inference.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 7,
+      "name": "opencc-python-reimplemented",
+      "requirement": ">=0.1.7,<1.0",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 11,
+      "name": "opentelemetry-api",
+      "requirement": "==1.45.3",
+      "resolved_version": "1.45.3",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 12,
+      "name": "pydantic",
+      "requirement": "==2.14.4",
+      "resolved_version": "2.14.4",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 3,
+      "name": "pydantic",
+      "requirement": ">=2.8,<3",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 3,
+      "name": "pydantic",
+      "requirement": ">=2.9,<3",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/api/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 13,
+      "name": "pydantic-core",
+      "requirement": "==2.50.5",
+      "resolved_version": "2.50.5",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 4,
+      "name": "sherpa-onnx",
+      "requirement": "==2.0.3",
+      "resolved_version": "2.0.3",
+      "scope": "lock",
+      "source_path": "requirements-inference.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 5,
+      "name": "sherpa-onnx",
+      "requirement": "==2.0.3",
+      "resolved_version": "2.0.3",
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 5,
+      "name": "sherpa-onnx-core",
+      "requirement": "==2.0.3",
+      "resolved_version": "2.0.3",
+      "scope": "lock",
+      "source_path": "requirements-inference.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 6,
+      "name": "sherpa-onnx-core",
+      "requirement": "==2.0.3",
+      "resolved_version": "2.0.3",
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 14,
+      "name": "starlette",
+      "requirement": "==1.10.0",
+      "resolved_version": "1.10.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 16,
+      "name": "typing-extensions",
+      "requirement": "==4.16.0",
+      "resolved_version": "4.16.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 15,
+      "name": "typing-inspection",
+      "requirement": "==0.4.5",
+      "resolved_version": "0.4.5",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 17,
+      "name": "uvicorn",
+      "requirement": "==0.55.0",
+      "resolved_version": "0.55.0",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 2,
+      "name": "uvicorn",
+      "requirement": ">=0.30,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 2,
+      "name": "uvicorn",
+      "requirement": ">=0.30,<1",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/api/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 2,
+      "name": "uvicorn",
+      "requirement": ">=0.30.0,<1.0",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "services/inference-worker/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 18,
+      "name": "websockets",
+      "requirement": "==17.4",
+      "resolved_version": "17.4",
+      "scope": "lock",
+      "source_path": "requirements.lock"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 5,
+      "name": "websockets",
+      "requirement": "==17.4",
+      "resolved_version": "17.4",
+      "scope": "declared",
+      "source_path": "services/api/requirements.txt"
+    },
+    {
+      "ecosystem": "pypi",
+      "line": 5,
+      "name": "websockets",
+      "requirement": ">=13,<18",
+      "resolved_version": null,
+      "scope": "declared",
+      "source_path": "requirements.txt"
+    }
+  ],
+  "conflicts": [],
+  "diagnostics": [
+    {
+      "code": "no_dependency_declarations",
+      "path": "apps/web/package.json"
+    },
+    {
+      "code": "no_dependency_declarations",
+      "path": "package.json"
+    },
+    {
+      "code": "no_dependency_declarations",
+      "path": "packages/audio/package.json"
+    },
+    {
+      "code": "no_dependency_declarations",
+      "path": "packages/protocol/package.json"
+    },
+    {
+      "code": "no_dependency_declarations",
+      "path": "packages/session-state/package.json"
+    },
+    {
+      "code": "no_dependency_declarations",
+      "path": "packages/stream-client/package.json"
+    },
+    {
+      "code": "static_gradle_partial",
+      "path": "apps/android/app/build.gradle.kts"
+    },
+    {
+      "code": "static_gradle_partial",
+      "path": "apps/android/build.gradle.kts"
+    },
+    {
+      "code": "static_gradle_partial",
+      "path": "apps/android/settings.gradle.kts"
+    },
+    {
+      "code": "unknown_graph",
+      "path": "apps/ios/project.yml"
+    },
+    {
+      "code": "unknown_graph",
+      "path": "apps/macos/Package.swift"
+    }
+  ],
+  "files": [
+    {
+      "bytes": 549,
+      "coverage": "narrow-parsed",
+      "format": "gradle-kotlin",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_gradle_partial"
+      ],
+      "path": "apps/android/app/build.gradle.kts",
+      "sha256": "b596177b5e153d4128bac14d187b7f3465827a7f9ef7ca73710b96c6ac2958c7"
+    },
+    {
+      "bytes": 135,
+      "coverage": "narrow-parsed",
+      "format": "gradle-kotlin",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_gradle_partial"
+      ],
+      "path": "apps/android/build.gradle.kts",
+      "sha256": "194aadfae8858081377a1b58fb2d4f197545027cfe323f58281958d9cbec33bb"
+    },
+    {
+      "bytes": 285,
+      "coverage": "narrow-parsed",
+      "format": "gradle-kotlin",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_gradle_partial"
+      ],
+      "path": "apps/android/settings.gradle.kts",
+      "sha256": "8da70384aa5c7281da13ccd625d29e772f1455979bd60d4e22361ae114c04b35"
+    },
+    {
+      "bytes": 823,
+      "coverage": "static-metadata-only",
+      "format": "chrome-manifest-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_no_external_dependency_graph",
+        "unknown_graph"
+      ],
+      "path": "apps/chrome-extension/src/manifest.json",
+      "sha256": "05320a8beb86c99df6024da94a6a7f02f8698a0d9c1693ba82f43fd136d85eff"
+    },
+    {
+      "bytes": 400,
+      "coverage": "static-metadata-only",
+      "format": "project-yaml",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_no_external_dependency_graph",
+        "unknown_graph"
+      ],
+      "path": "apps/ios/project.yml",
+      "sha256": "2173d2ce74e3a7c4a585b2fc17caa191ad9bc6b7976417b52642121ac1e5322e"
+    },
+    {
+      "bytes": 648,
+      "coverage": "static-metadata-only",
+      "format": "swift-package",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_no_external_dependency_graph",
+        "unknown_graph"
+      ],
+      "path": "apps/macos/Package.swift",
+      "sha256": "ec9b785654c685a8ee6ceb2918c11167f7bba4b708ff07a0533ab3e35c76d19e"
+    },
+    {
+      "bytes": 244,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "apps/web/package.json",
+      "sha256": "d26debd34533f5157fd1fa2b538ed15ca77bc5f6a1ea9b920062fb45e70b5aa1"
+    },
+    {
+      "bytes": 499,
+      "coverage": "narrow-parsed",
+      "format": "csproj-xml",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only",
+        "static_xml_partial"
+      ],
+      "path": "apps/windows/CantoneseCaption.Windows.csproj",
+      "sha256": "912b2408107b191485e521bdf265f958c8c5d47726fb4c0cc9207c06268b3217"
+    },
+    {
+      "bytes": 711,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "package.json",
+      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+    },
+    {
+      "bytes": 121,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "packages/audio/package.json",
+      "sha256": "b3beddfd71fe456c3062568834a9e5ac6eb789b5038be63b68cd1bd7767c4dc3"
+    },
+    {
+      "bytes": 212,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "packages/protocol/package.json",
+      "sha256": "1ba00ed43e66c8c338564d50b9e42d33d1614d780d75407d99fedfa2f9ce31bd"
+    },
+    {
+      "bytes": 184,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "packages/session-state/package.json",
+      "sha256": "02599ac2098e700adf319eba9453176e7375bc51e9ffe8364397adee229f0e28"
+    },
+    {
+      "bytes": 137,
+      "coverage": "narrow-parsed",
+      "format": "npm-package-json",
+      "limitations": [
+        "dependency_graph_unknown",
+        "no_dependency_declarations",
+        "npm_declarations_not_installed",
+        "source_declarations_only"
+      ],
+      "path": "packages/stream-client/package.json",
+      "sha256": "a125ba335076aa2428d170b0b7be4319e3316ab104d56ac4f62aaade33cea004"
+    },
+    {
+      "bytes": 112,
+      "coverage": "narrow-parsed",
+      "format": "requirements-lock",
+      "limitations": [
+        "dependency_graph_unknown",
+        "python_lock_directness_unknown",
+        "source_declarations_only"
+      ],
+      "path": "requirements-inference.lock",
+      "sha256": "1f7a6f8b5ed246f8be56f15725d5cdc3a339a67d42cb71dab01c16ba88d00d43"
+    },
+    {
+      "bytes": 328,
+      "coverage": "narrow-parsed",
+      "format": "requirements-lock",
+      "limitations": [
+        "dependency_graph_unknown",
+        "python_lock_directness_unknown",
+        "source_declarations_only"
+      ],
+      "path": "requirements.lock",
+      "sha256": "0932e49c39324a2bad6417c6918ab7ef86aec8035756ecc5e74bdcb1f0eccebb"
+    },
+    {
+      "bytes": 86,
+      "coverage": "narrow-parsed",
+      "format": "requirements",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only"
+      ],
+      "path": "requirements.txt",
+      "sha256": "031f365f9d8eab70a0c52e87b521b99c6424c0e3cf1a1481bb4e491b5222e2fc"
+    },
+    {
+      "bytes": 84,
+      "coverage": "narrow-parsed",
+      "format": "requirements",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only"
+      ],
+      "path": "services/api/requirements.txt",
+      "sha256": "588d429926905dc610ed6aa09184455f7af4f20fda3d52b2b66a81725ebaba71"
+    },
+    {
+      "bytes": 164,
+      "coverage": "narrow-parsed",
+      "format": "requirements",
+      "limitations": [
+        "dependency_graph_unknown",
+        "source_declarations_only"
+      ],
+      "path": "services/inference-worker/requirements.txt",
+      "sha256": "0e5233eee8d2671b9300e5f339de370759c70f52e44cfb0c0871bfac835b037c"
+    }
+  ],
+  "kind": "declared-dependency-inventory",
+  "product_acceptance": "not_evaluated",
+  "schema_version": 1,
+  "scope": "fixed-source-declarations-v1",
+  "verification": {
+    "downloaded": false,
+    "installed": false,
+    "license_verified": false,
+    "model_assets_included": false,
+    "transitive_graph_complete": false,
+    "vulnerabilities_checked": false
+  }
+}

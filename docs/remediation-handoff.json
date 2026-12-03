@@ -1,0 +1,3398 @@
+{
+  "actual_installation_executed": false,
+  "baseline_version": "0.36.0",
+  "code_check": {
+    "evidence_limit": "Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence.",
+    "executed_test_assertions": 3075,
+    "mandatory_steps": [
+      "build-independent-clients",
+      "client-boundaries",
+      "static-source-parse",
+      "declared-dependency-inventory",
+      "node-unit-and-native-static",
+      "python-no-socket-suites",
+      "windows-source-contract",
+      "macos-source-contract"
+    ],
+    "test_counts": {
+      "macos-source-contract": 7,
+      "node-unit-and-native-static": 903,
+      "python-no-socket-suites": 2156,
+      "windows-source-contract": 9
+    }
+  },
+  "evidence_manifest": [
+    {
+      "bytes": 2716,
+      "path": "AGENTS.md",
+      "sha256": "9ec4588d79e9cd2aa8b90fefb4f49904e5d459d55276d71f1623e8e62e992881"
+    },
+    {
+      "bytes": 549,
+      "path": "apps/android/app/build.gradle.kts",
+      "sha256": "b596177b5e153d4128bac14d187b7f3465827a7f9ef7ca73710b96c6ac2958c7"
+    },
+    {
+      "bytes": 2442,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/AudioOutputProfile.kt",
+      "sha256": "3fe9276a0c6c8e303f9f5fb436779296212a6a2ee899f414552c57bec84b14a9"
+    },
+    {
+      "bytes": 10725,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/CaptionChangeFeed.kt",
+      "sha256": "eb9046c35b89904733ab2f6bd722d8bc52a86f2dedabf19924ce7932bf69b5e7"
+    },
+    {
+      "bytes": 9893,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/CaptionProjection.kt",
+      "sha256": "3433f631eb1a11fa2208b90ae2e334629eaebf7aef36792d572ca6c505804de0"
+    },
+    {
+      "bytes": 10646,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/CaptureGate.kt",
+      "sha256": "d7164a321b8160d804edc4dab94d0a206a105b6362fe8d47527c53650fb40efa"
+    },
+    {
+      "bytes": 11845,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/CaptureGatePanel.kt",
+      "sha256": "deffb51349931936aceae6af876292d29cde9f0695f497633ae5df6bc2c4742f"
+    },
+    {
+      "bytes": 11717,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/LoginInventory.kt",
+      "sha256": "b37d412d4695e3ed089242c449c9faf5563dcddb7b7babca25b46db7a48f2835"
+    },
+    {
+      "bytes": 13923,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/LoginInventoryPanel.kt",
+      "sha256": "30e4d84d54027e01f0e81d24b55eca1e6b88204a2077f1cee20b7a9f113bb06b"
+    },
+    {
+      "bytes": 37607,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+      "sha256": "5b9927cf671a9fd5c7af1463804cafc931d08fde0f6f3ad6f72f7893fcc8be58"
+    },
+    {
+      "bytes": 8462,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/MicrophoneService.kt",
+      "sha256": "73cc43a6aa31f07d09efd0bb006d0c6d1d9f10699aa11cab9ef8868959dd1d30"
+    },
+    {
+      "bytes": 125053,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+      "sha256": "d44086db0df022f69b08bdaac1cf754cf43ea2126e83144ac4ddaa7c808f9605"
+    },
+    {
+      "bytes": 21381,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/NativeStream.kt",
+      "sha256": "81cf5eca76cd70ce98efaff78610359eb466265dca3dd366efe8973ce6444060"
+    },
+    {
+      "bytes": 5047,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/RolePages.kt",
+      "sha256": "25653c87d63fcb274e60a3d15acae03704daf793a687cab8959f3bceb1face5b"
+    },
+    {
+      "bytes": 18933,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/SessionManagement.kt",
+      "sha256": "b49ac874ee1d50ed63df43950a90e01f09c09a0068a33b71a99bf7a71b32e5bd"
+    },
+    {
+      "bytes": 25414,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/SessionManagementPanel.kt",
+      "sha256": "daa80eeb385fd156f083d4844cfc30ab06a214e3a39f36522ef32c401ed136c6"
+    },
+    {
+      "bytes": 23997,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/TranscriptContent.kt",
+      "sha256": "5d2c6237c11fce383af1a85f3da89087ea54815fe784f42a3a9a376763e794dd"
+    },
+    {
+      "bytes": 19654,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/TranscriptContentPanel.kt",
+      "sha256": "68bc26ba0e6e1298331a20c43e89789796bd7026651f7a9bc9650853e8dc8920"
+    },
+    {
+      "bytes": 10494,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/TranscriptExport.kt",
+      "sha256": "ab00393d3297ca762da7ee4bfc9004ad0ad4b80cd5011a0af4254908669af848"
+    },
+    {
+      "bytes": 4870,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/TranslationDraft.kt",
+      "sha256": "64c79fd39285a089f15bfa68a1cfa24d06eceda973fe6b56145ba88697bac282"
+    },
+    {
+      "bytes": 6105,
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/WorkspaceDirectory.kt",
+      "sha256": "6463911125705ee900224648d0d78f649b8ba1c62ecfecc52005a24d628eb813"
+    },
+    {
+      "bytes": 135,
+      "path": "apps/android/build.gradle.kts",
+      "sha256": "194aadfae8858081377a1b58fb2d4f197545027cfe323f58281958d9cbec33bb"
+    },
+    {
+      "bytes": 285,
+      "path": "apps/android/settings.gradle.kts",
+      "sha256": "8da70384aa5c7281da13ccd625d29e772f1455979bd60d4e22361ae114c04b35"
+    },
+    {
+      "bytes": 15433,
+      "path": "apps/chrome-extension/README.md",
+      "sha256": "bb230843eb6d3e3f95de1ae938cf7f3bf19f8a7c6606734b52b1470ad87f4c62"
+    },
+    {
+      "bytes": 910,
+      "path": "apps/chrome-extension/build.mjs",
+      "sha256": "8d918dcbeb47261f8e32f7a887f2e9547cc40456f0fcfdd8e8ceba96d088b293"
+    },
+    {
+      "bytes": 4332,
+      "path": "apps/chrome-extension/src/caption-feed.mjs",
+      "sha256": "7c80410889394e45040bbc28c25951c956155783cf79286fe2fe4bc79e65e7ca"
+    },
+    {
+      "bytes": 13022,
+      "path": "apps/chrome-extension/src/capture-gate-panel.mjs",
+      "sha256": "83e9482680726f56ab9e14f48252a3488891d8fdbff503ec7438a321f1b83664"
+    },
+    {
+      "bytes": 10686,
+      "path": "apps/chrome-extension/src/capture-gate.mjs",
+      "sha256": "04dcb2bdca9c7378153100f756cb0d86c3111d1f30775329bcbf660207765741"
+    },
+    {
+      "bytes": 19087,
+      "path": "apps/chrome-extension/src/content-panel.mjs",
+      "sha256": "cb7f3b3c53f9001aac868d55af09d918edc19da0418d88ec3458f036d287e305"
+    },
+    {
+      "bytes": 14239,
+      "path": "apps/chrome-extension/src/export-panel.mjs",
+      "sha256": "95c63188bacea56caef2fe14f27af682e90b3a906aee4c0245cccc474649f510"
+    },
+    {
+      "bytes": 12378,
+      "path": "apps/chrome-extension/src/login-inventory.mjs",
+      "sha256": "e7899e7f2775195be874b9e3b5d0b61c874d4203b51a5d6ce6dd179a5bb558d8"
+    },
+    {
+      "bytes": 12927,
+      "path": "apps/chrome-extension/src/login-panel.mjs",
+      "sha256": "75d73b33026d5010cfe773e3dd7db63f81826e867efb9e2160f3912c68b10c44"
+    },
+    {
+      "bytes": 22365,
+      "path": "apps/chrome-extension/src/management-panel.mjs",
+      "sha256": "4619e53e525e0a09ee6b8517e0f34b9c2c5a4a679517620b3b8e5e306ba4a39b"
+    },
+    {
+      "bytes": 823,
+      "path": "apps/chrome-extension/src/manifest.json",
+      "sha256": "05320a8beb86c99df6024da94a6a7f02f8698a0d9c1693ba82f43fd136d85eff"
+    },
+    {
+      "bytes": 12201,
+      "path": "apps/chrome-extension/src/messages.mjs",
+      "sha256": "aa40de85fd6c0db52a92a86196ee544acd34a28384ab16f2f5f9d1efc225d028"
+    },
+    {
+      "bytes": 11342,
+      "path": "apps/chrome-extension/src/offscreen-core.mjs",
+      "sha256": "65c493a7109aa7f404a9f82b4e197d518e68a91fa7cf69ca6cdfa494e4322da9"
+    },
+    {
+      "bytes": 3796,
+      "path": "apps/chrome-extension/src/role-pages.mjs",
+      "sha256": "2d2985fb65a8396591f319d54d95599ff9e8b2bc70edbb28f2ac099b6d300c23"
+    },
+    {
+      "bytes": 1785,
+      "path": "apps/chrome-extension/src/service-worker.mjs",
+      "sha256": "2b1213eeb1b0e08d937a379d4f05d3f262f92b95804b630f0e50e5313f538d35"
+    },
+    {
+      "bytes": 23148,
+      "path": "apps/chrome-extension/src/session-management.mjs",
+      "sha256": "1c81b103e0342b2d16b3b2d5a422818f46be740a01bd103cd0c4a259194bd726"
+    },
+    {
+      "bytes": 66,
+      "path": "apps/chrome-extension/src/shared/audio-profile.mjs",
+      "sha256": "ad936be874d4a6cefefb1e1257e3d592ea1310e57978868be4e8adf8b697592c"
+    },
+    {
+      "bytes": 25281,
+      "path": "apps/chrome-extension/src/sidepanel.html",
+      "sha256": "a892ea2958c66d04c36aef13efdc6d3c2f19952c34ed719592d63577f050ec71"
+    },
+    {
+      "bytes": 40827,
+      "path": "apps/chrome-extension/src/sidepanel.mjs",
+      "sha256": "85779b3f0a4f18803e72cc5d424e699ec4e8158a418a374dc4c45b68422034eb"
+    },
+    {
+      "bytes": 24537,
+      "path": "apps/chrome-extension/src/transcript-content.mjs",
+      "sha256": "57a0bb7f26d3c9571c0d72f4c7fc684fdf3fa942ca82c3678dd3964359b857f1"
+    },
+    {
+      "bytes": 13548,
+      "path": "apps/chrome-extension/src/transcript-export.mjs",
+      "sha256": "792a62bccc2c8728a8389816d6784363ae1b9c2edfa818d9e69720834fd25386"
+    },
+    {
+      "bytes": 50056,
+      "path": "apps/chrome-extension/src/worker-core.mjs",
+      "sha256": "1f6268b4865cfb5c80ba29983965812fc58804ddfc13fd03f4a46797ed06cc5d"
+    },
+    {
+      "bytes": 59046,
+      "path": "apps/ios/Sources/App.swift",
+      "sha256": "58a99bb6d31380b6460f3c0c8119db78dd604fc844686adae4a6170e05b5f221"
+    },
+    {
+      "bytes": 3086,
+      "path": "apps/ios/Sources/AudioOutputProfile.swift",
+      "sha256": "5b6e2449aa55bf2014a12bf6fb4993b3fa6586b0a90a98c792aa3392d4709530"
+    },
+    {
+      "bytes": 15409,
+      "path": "apps/ios/Sources/CaptionChangeFeed.swift",
+      "sha256": "5b831e5a5e72ab5b8064e3288a1961d4552dd2532f63113a00852333149752b7"
+    },
+    {
+      "bytes": 16838,
+      "path": "apps/ios/Sources/CaptionProjection.swift",
+      "sha256": "e808582f6a2aeeea9abc8083a6b7fae62c81069e7bcb11ad33dd8da48645af17"
+    },
+    {
+      "bytes": 7256,
+      "path": "apps/ios/Sources/CaptureGate.swift",
+      "sha256": "b56b83ce7f51b604f6b09297af69758e789ab03f4f01344f6d022e383ac85f01"
+    },
+    {
+      "bytes": 10985,
+      "path": "apps/ios/Sources/CaptureGateModel.swift",
+      "sha256": "6af6c41fa141f75c40162db8522d987d6bb127f3cb1e7d8d4975eba4daa82c5a"
+    },
+    {
+      "bytes": 12416,
+      "path": "apps/ios/Sources/LoginInventory.swift",
+      "sha256": "5bd25bbf4fa786e69d8f2f718287f2f2e8d3ec0aa29f0f7708516a554b1af567"
+    },
+    {
+      "bytes": 13927,
+      "path": "apps/ios/Sources/LoginInventoryModel.swift",
+      "sha256": "5c4006eb48706f2563c5ecded721e500b5392bfe387e02e84b28e5995c901dfa"
+    },
+    {
+      "bytes": 91366,
+      "path": "apps/ios/Sources/NativeAPI.swift",
+      "sha256": "6a9762deebe9a3db57924cfe7876a083f5d2f4e6b247d2f5ea6ef12ce0348f26"
+    },
+    {
+      "bytes": 12994,
+      "path": "apps/ios/Sources/NativeTrack.swift",
+      "sha256": "5a7a42e9526852b0cb5291c8a8d75c260b730355b12cd54c2c18cc6e69893d2a"
+    },
+    {
+      "bytes": 6627,
+      "path": "apps/ios/Sources/RolePages.swift",
+      "sha256": "4ed87c1a3103b3dfc82e771beaac9446e36c39cdbf48e50aa3bd4bd6555e7ad1"
+    },
+    {
+      "bytes": 24090,
+      "path": "apps/ios/Sources/SessionManagement.swift",
+      "sha256": "5c453878472a31170aea17f26d77c9d9ed1d6854f333c361cb4ce9c634734ccc"
+    },
+    {
+      "bytes": 29399,
+      "path": "apps/ios/Sources/SessionManagementModel.swift",
+      "sha256": "fbf010680ad2a78868da6bffb10349a96fc672bf2c4a2f3861334e88ef917c08"
+    },
+    {
+      "bytes": 31614,
+      "path": "apps/ios/Sources/TranscriptContent.swift",
+      "sha256": "19252809f91f81c6b3831960dcdfab402c57f0c1735e70311e7b663e3c2be8a0"
+    },
+    {
+      "bytes": 24572,
+      "path": "apps/ios/Sources/TranscriptContentModel.swift",
+      "sha256": "5098f033f2240d90c981f6f8bbb2dfd37ba2986629d7c98a4ba4bc6d9034bdb5"
+    },
+    {
+      "bytes": 26410,
+      "path": "apps/ios/Sources/TranscriptExport.swift",
+      "sha256": "763961d2dd132e343d9b07fb9b4c214f449bcc906eac293ef197cfa8732a2702"
+    },
+    {
+      "bytes": 4639,
+      "path": "apps/ios/Sources/TranslationDraft.swift",
+      "sha256": "6a4144928d32663b4c085b2a02d733892ea159fc8d43fcfa4b3e3fcc50d2dbb6"
+    },
+    {
+      "bytes": 8509,
+      "path": "apps/ios/Sources/WorkspaceDirectory.swift",
+      "sha256": "855aaeef970d2bd94e2aaa0255b07518e9f36907becd6878436c1c89d9943cdb"
+    },
+    {
+      "bytes": 400,
+      "path": "apps/ios/project.yml",
+      "sha256": "2173d2ce74e3a7c4a585b2fc17caa191ad9bc6b7976417b52642121ac1e5322e"
+    },
+    {
+      "bytes": 648,
+      "path": "apps/macos/Package.swift",
+      "sha256": "ec9b785654c685a8ee6ceb2918c11167f7bba4b708ff07a0533ab3e35c76d19e"
+    },
+    {
+      "bytes": 42369,
+      "path": "apps/macos/Sources/App.swift",
+      "sha256": "e82fc81c77875e9de833cdc28d0b141df94f409d38d15a70ed88a55bfe5473bb"
+    },
+    {
+      "bytes": 3121,
+      "path": "apps/macos/Sources/AudioOutputProfile.swift",
+      "sha256": "c2bf3f81c76356e304204b22a79729c8b50e2b636e48078ad55879a035f04818"
+    },
+    {
+      "bytes": 18544,
+      "path": "apps/macos/Sources/CaptionChangeFeed.swift",
+      "sha256": "3d2ec4a60b191617db4e2a575145325ccce25eeda37c995084f7740ff98bfc1d"
+    },
+    {
+      "bytes": 9866,
+      "path": "apps/macos/Sources/CaptionProjection.swift",
+      "sha256": "69d41cdc18eca839205357a6517035f252c16a4fb6e4561295c6b2a2246e8fd6"
+    },
+    {
+      "bytes": 8606,
+      "path": "apps/macos/Sources/CaptureGate.swift",
+      "sha256": "4386acac25a0ac7fd2b8a71aa5e1e9b35db5075ee826bf007062b2235c7f8e19"
+    },
+    {
+      "bytes": 6869,
+      "path": "apps/macos/Sources/CaptureGateModel.swift",
+      "sha256": "e742b1e81d269fda8f8c7c036437800b4a780bbc097595aef6f0cd93fe08b5e5"
+    },
+    {
+      "bytes": 13610,
+      "path": "apps/macos/Sources/LoginInventory.swift",
+      "sha256": "07e6470431f1c40985372b970e5b6e0cc08365485572d208a5945745a0a90c77"
+    },
+    {
+      "bytes": 7839,
+      "path": "apps/macos/Sources/LoginInventoryModel.swift",
+      "sha256": "28b42e94aaef98a9b74629cc266c17df0ab286fe35763530d68332c8e88de912"
+    },
+    {
+      "bytes": 97287,
+      "path": "apps/macos/Sources/NativeAPI.swift",
+      "sha256": "2e314754078e2e602bc3092628ae722cb928b7acf865a410816bc3836818d25f"
+    },
+    {
+      "bytes": 13569,
+      "path": "apps/macos/Sources/NativeCapture.swift",
+      "sha256": "f58e66c641aa8eef3a6dfeb6e9a73b6688e71dce48b420fc36edb6fef9125ae9"
+    },
+    {
+      "bytes": 18021,
+      "path": "apps/macos/Sources/NativeStream.swift",
+      "sha256": "62a91cabae8aa8fe00f136581dbdb75dd535e1005bcac0c27bbe51d08f16e21b"
+    },
+    {
+      "bytes": 7420,
+      "path": "apps/macos/Sources/PCMConverter.swift",
+      "sha256": "47e17a6e69761d8ba0842f383197ba901bb849c41271d9bbf120012deab1096d"
+    },
+    {
+      "bytes": 6006,
+      "path": "apps/macos/Sources/RolePages.swift",
+      "sha256": "8ea8c0224446ad24498fa6c3c418198b1a155a70ca97febc773bea5dc165ff16"
+    },
+    {
+      "bytes": 20096,
+      "path": "apps/macos/Sources/SessionManagement.swift",
+      "sha256": "7597ae69e93295d1b195b46641c22574309566381f2352248a50fb1c775fa67b"
+    },
+    {
+      "bytes": 17549,
+      "path": "apps/macos/Sources/SessionManagementModel.swift",
+      "sha256": "2fe1ef7057e6ae03ea3988853da13078f4715302f0aa85fb2a1644c0b0413840"
+    },
+    {
+      "bytes": 29602,
+      "path": "apps/macos/Sources/TranscriptContent.swift",
+      "sha256": "cb33b0d67c6408cce7e83fe90290e7bf1c233a83c0c74e8c0d3855c63a8274e4"
+    },
+    {
+      "bytes": 13381,
+      "path": "apps/macos/Sources/TranscriptContentModel.swift",
+      "sha256": "60bf9f8b4979ba7cf2a3683582dc8b8c1d9743e2d5579e9972a5c02010ff03f6"
+    },
+    {
+      "bytes": 6553,
+      "path": "apps/macos/Sources/TranscriptExport.swift",
+      "sha256": "6344667054d32b1ebadd8e3c2b21ff296e6c452e4843b6fd02be59e7d39a9ba7"
+    },
+    {
+      "bytes": 5255,
+      "path": "apps/macos/Sources/TranslationDraft.swift",
+      "sha256": "c13d46cfd6cf0ac9869d2b2066c00dab89ca3b5843b4e8c134c93fb29b1cd5ad"
+    },
+    {
+      "bytes": 7525,
+      "path": "apps/macos/Sources/WorkspaceDirectory.swift",
+      "sha256": "9b7e8b3ac5837bc8f122ddabcde3beef0b7da5fa67c933a9e32b8fb50bd6db4a"
+    },
+    {
+      "bytes": 56568,
+      "path": "apps/macos/Sources/WorkspaceModel.swift",
+      "sha256": "4c3dce293d36cc64779168f28bdd00f81391438365081d3f7c033edc0ad34c65"
+    },
+    {
+      "bytes": 404,
+      "path": "apps/macos/permissions.entitlements",
+      "sha256": "6d6218a7874b90021ff7634d55b411352266ff90a72cf95501d8894ff3d26db4"
+    },
+    {
+      "bytes": 244,
+      "path": "apps/web/package.json",
+      "sha256": "d26debd34533f5157fd1fa2b538ed15ca77bc5f6a1ea9b920062fb45e70b5aa1"
+    },
+    {
+      "bytes": 16642,
+      "path": "apps/web/src/account-security.mjs",
+      "sha256": "6f755258e319172ef14fd1a56e2d08ed928819f9a33053a9e1817510732c4901"
+    },
+    {
+      "bytes": 53674,
+      "path": "apps/web/src/app.mjs",
+      "sha256": "35cc1dd2666e81cc896e38575d6feee94f680194ff22f2c8c434656b97e1e8d8"
+    },
+    {
+      "bytes": 21637,
+      "path": "apps/web/src/capture-gate.mjs",
+      "sha256": "ae215bb59dc8c587c3c1760da101ab11319b4c99d6b27877804fb009acf391a3"
+    },
+    {
+      "bytes": 1673,
+      "path": "apps/web/src/capture-stream.mjs",
+      "sha256": "db7b5b2bee8a1a567cc2dd5e991b5ecaa1d0c6d18131d890ccf6b62a90803818"
+    },
+    {
+      "bytes": 13068,
+      "path": "apps/web/src/core.mjs",
+      "sha256": "5f5aa72944d8017ded1fd36a6f9b0364e91b67444c01d2faa4ea06b51955f473"
+    },
+    {
+      "bytes": 8983,
+      "path": "apps/web/src/history-page.mjs",
+      "sha256": "06b197f12bdf3d547d20c58df3ac32a49e11ca972df678fbe2feabdf4451bcf8"
+    },
+    {
+      "bytes": 24532,
+      "path": "apps/web/src/login-inventory.mjs",
+      "sha256": "56721e493a189cdb8d24cdf05a351bbc76e900cfab51324a11d22323f9159637"
+    },
+    {
+      "bytes": 4443,
+      "path": "apps/web/src/management-client.mjs",
+      "sha256": "9322e2f2e2d8899f8199c9d78d0d4af1716cef90c49dc0c43b02c1466856371e"
+    },
+    {
+      "bytes": 6003,
+      "path": "apps/web/src/management-directory-pages.mjs",
+      "sha256": "4ae442bba5a658eab2990dff04101a63f8036306f2afd1bb9d8f088b94f1ffcc"
+    },
+    {
+      "bytes": 35673,
+      "path": "apps/web/src/management-panel.mjs",
+      "sha256": "9676b64cbb5cc5618612e22aa40e32591370428177f121362fceccb229618787"
+    },
+    {
+      "bytes": 66,
+      "path": "apps/web/src/shared/audio-profile.mjs",
+      "sha256": "ad936be874d4a6cefefb1e1257e3d592ea1310e57978868be4e8adf8b697592c"
+    },
+    {
+      "bytes": 32813,
+      "path": "apps/web/src/transcript-manager.mjs",
+      "sha256": "403132310284037439f963ec6b21be93c082854df63de041bc638686ca86dd32"
+    },
+    {
+      "bytes": 499,
+      "path": "apps/windows/CantoneseCaption.Windows.csproj",
+      "sha256": "912b2408107b191485e521bdf265f958c8c5d47726fb4c0cc9207c06268b3217"
+    },
+    {
+      "bytes": 13591,
+      "path": "apps/windows/CaptureGatePanel.cs",
+      "sha256": "6f904a1bafa75c64f05f614b84bd412cf2c96c9120b802c242b8ae29f5b2fb5c"
+    },
+    {
+      "bytes": 13989,
+      "path": "apps/windows/LoginInventoryPanel.cs",
+      "sha256": "87a08f1c71b296b8316541ce685976dff0a022ca47ba49be557ee9f8093d4ae0"
+    },
+    {
+      "bytes": 62798,
+      "path": "apps/windows/MainWindow.cs",
+      "sha256": "3f964b74803481988ff883cdd501c7dfff2c41150e3ace67c7971b9614e0c689"
+    },
+    {
+      "bytes": 105194,
+      "path": "apps/windows/Native/ApiClient.cs",
+      "sha256": "9a846f83ce28bcebf4e5d390c5a01296aca1f364fbfb4a2ae276ecd16e03714e"
+    },
+    {
+      "bytes": 3689,
+      "path": "apps/windows/Native/AudioOutputProfile.cs",
+      "sha256": "15f7c87e2af49f67653edddd6e9030133002d725af36e4bf62e1f9fb15dd7c59"
+    },
+    {
+      "bytes": 13672,
+      "path": "apps/windows/Native/AudioStream.cs",
+      "sha256": "76035de9e36bfc3bdbbc5750f2e1bf38bef30d6931409b3e61936dd0efbb62f4"
+    },
+    {
+      "bytes": 14824,
+      "path": "apps/windows/Native/CaptionChangeFeed.cs",
+      "sha256": "37768e9ba77f8f1655db2c83b2d69f737caaed9901987152fd0aa7cd077330c0"
+    },
+    {
+      "bytes": 11227,
+      "path": "apps/windows/Native/CaptionProjection.cs",
+      "sha256": "db6a6c979e0727eeee275b7045562c87e03ab5b7bbf99fb71d21183a629628d5"
+    },
+    {
+      "bytes": 7821,
+      "path": "apps/windows/Native/CaptureGate.cs",
+      "sha256": "010c2fc84d12b2f21f6419b61f3e5a7d57ab21edd2816af4ce92998b5a991625"
+    },
+    {
+      "bytes": 9668,
+      "path": "apps/windows/Native/LoginInventory.cs",
+      "sha256": "e04a25e76027f5e68c8ddebdce35baafce8e650d82b796d7aff8e7a866ff5df2"
+    },
+    {
+      "bytes": 5297,
+      "path": "apps/windows/Native/Pcm16kConverter.cs",
+      "sha256": "70d2649b070ebba7907107ed5c383094bccc5d0ebe9b9be0eaaed051bf917581"
+    },
+    {
+      "bytes": 5393,
+      "path": "apps/windows/Native/RolePages.cs",
+      "sha256": "37b1480d6d470a8296771ff2af51bc1b3bdd6ffb27e766e1faacc91a780f3bd5"
+    },
+    {
+      "bytes": 19700,
+      "path": "apps/windows/Native/SessionManagement.cs",
+      "sha256": "c0dd26448c24d42f160b7913a68f64ba448dfb82254f5619f534a7058d5e0d0b"
+    },
+    {
+      "bytes": 20539,
+      "path": "apps/windows/Native/TranscriptContent.cs",
+      "sha256": "ceb39c3ab35130bdb59ac441123ed1f050858848f8c89919d0ac790e5b938a54"
+    },
+    {
+      "bytes": 8716,
+      "path": "apps/windows/Native/TranscriptExport.cs",
+      "sha256": "e74636932bf55dde5f39d4e5d56c1fc46cbc78c2f33af04cba5f161b578ace10"
+    },
+    {
+      "bytes": 7641,
+      "path": "apps/windows/Native/TranslationDraft.cs",
+      "sha256": "772173274ec60c2b6c12c9be8212de29843bb25a440bdda601b848da1b6c62a0"
+    },
+    {
+      "bytes": 6221,
+      "path": "apps/windows/Native/WasapiSource.cs",
+      "sha256": "d681e3c16d14f0fb3cff0ba4fb8aeb49a759122beae15a98a2af3a3c78fe87e5"
+    },
+    {
+      "bytes": 9454,
+      "path": "apps/windows/Native/WorkspaceDirectory.cs",
+      "sha256": "1bd9941b603ca3982488e5f5971aa2e2ad67a5a7eac10bc59911304d495d9e24"
+    },
+    {
+      "bytes": 32648,
+      "path": "apps/windows/SessionManagementPanel.cs",
+      "sha256": "6219ea46ffa93d7a8dec86689e11b90592be4263f566ad130d2310592ed67670"
+    },
+    {
+      "bytes": 2059,
+      "path": "artifacts/code-check/summary.json",
+      "sha256": "1f7d64419f434ca1df5943c7e0563551fc228795e8d595579a7c78e632e7e6a2"
+    },
+    {
+      "bytes": 18291,
+      "path": "artifacts/dependency-inventory.json",
+      "sha256": "98594626cfea7aa4e3c53836e999d9eacfdd3d2e78bef5bf64942b73e62e0606"
+    },
+    {
+      "bytes": 369,
+      "path": "config/python-artifacts.example.json",
+      "sha256": "b745b9438ff31968d442bab581638e5620503e95775cdb24d864cf00af3ab765"
+    },
+    {
+      "bytes": 8839,
+      "path": "contracts/account-security-v1.md",
+      "sha256": "fc98bc4dbb36c27ce57c9e5e94f4307f46b610ae95a7383fb443074e871d3826"
+    },
+    {
+      "bytes": 14033,
+      "path": "contracts/api-v1.md",
+      "sha256": "5571e36139f3bd9aa49a89851d6fe35fdc41fb5a32d6039534bb8c17dc0c67c0"
+    },
+    {
+      "bytes": 11252,
+      "path": "contracts/audio-output-profile-v1.md",
+      "sha256": "1393d3d1c3f44d8d789da57d5aec1ffd05ad528b5a4d00c142c35132811d9409"
+    },
+    {
+      "bytes": 13028,
+      "path": "contracts/capture-admission-gate-v1.md",
+      "sha256": "6819569a509d3394d68505e6d93d8e7c06de57eaa43cb3eb1e965d4c96a2b302"
+    },
+    {
+      "bytes": 7306,
+      "path": "contracts/creation-idempotency-v1.md",
+      "sha256": "e0fa7237ccb4cd79a985574a85908cf7335e1c96f387cc20279b34588dd96c31"
+    },
+    {
+      "bytes": 9570,
+      "path": "contracts/desktop-event-change-detection-v1.md",
+      "sha256": "3c36950d73641f4ba3a1137fc58ccc1b614b1f5c363017adda1576cb6581523f"
+    },
+    {
+      "bytes": 10944,
+      "path": "contracts/desktop-transcript-content-v1.md",
+      "sha256": "dbdc1ae2a30c5277509430bf2e7abe0ca54a150bdafb364d8bcd01cd5fad2a5f"
+    },
+    {
+      "bytes": 12511,
+      "path": "contracts/desktop-transcript-export-v1.md",
+      "sha256": "48a65e0d708d082a732495b05a12eb8f723afa00576850ded40e18942e2acabf"
+    },
+    {
+      "bytes": 11866,
+      "path": "contracts/desktop-workspace-directory-v1.md",
+      "sha256": "7b59140a55e7c554d25fb70084a5a8a1048a376b705b962a0842525bd5af4b46"
+    },
+    {
+      "bytes": 12888,
+      "path": "contracts/draft-translation-v1.md",
+      "sha256": "6c3928fbbfd305e00f5a8973984ebb90e170df929df75101e09436961bb012f9"
+    },
+    {
+      "bytes": 8341,
+      "path": "contracts/extension-role-pages-v1.md",
+      "sha256": "a9659472b1cd0f41e5cf74462718ba0bad7e0d0c9353f4a19f523ad62095c558"
+    },
+    {
+      "bytes": 12352,
+      "path": "contracts/extension-transcript-content-v1.md",
+      "sha256": "625c04de97d74ccc122ab5fd5e73089f25aa825ad02289150c0bab1822190277"
+    },
+    {
+      "bytes": 13918,
+      "path": "contracts/extension-transcript-export-v1.md",
+      "sha256": "1335041acf196983da389542fd45dfb410dcf44e1a05bc97f0f8a218423f0395"
+    },
+    {
+      "bytes": 13703,
+      "path": "contracts/login-inventory-v1.md",
+      "sha256": "40e14d954df37ae896cd031467998cad73f052645d5d757d2e1f013d90c5c85a"
+    },
+    {
+      "bytes": 10339,
+      "path": "contracts/management-directory-pages-v1.md",
+      "sha256": "4e1d15fb9cde74d66939933d72f888e7b38b116c5c04c302dd09ddc90e418570"
+    },
+    {
+      "bytes": 11417,
+      "path": "contracts/mobile-event-change-detection-v1.md",
+      "sha256": "38e1fcb47972cf28042f42c76686ec0206d33ad5260cfae093552a2747b43015"
+    },
+    {
+      "bytes": 12113,
+      "path": "contracts/mobile-transcript-content-v1.md",
+      "sha256": "aed059d3876b14ecadcf7418902e6132d14972a7d3bbce1773902f5c323500a5"
+    },
+    {
+      "bytes": 9151,
+      "path": "contracts/mobile-transcript-export-v1.md",
+      "sha256": "9dd552ebaef55b4a68ab89b3ab7e9dee1d594ae0f688c20258b5b1c162edc1e1"
+    },
+    {
+      "bytes": 11623,
+      "path": "contracts/mobile-workspace-directory-v1.md",
+      "sha256": "c6852be8d643ebb20becc9b7706f9a5d6c73639b90f14a9af331068e1aa1e2b5"
+    },
+    {
+      "bytes": 9462,
+      "path": "contracts/model-asset-policy-v1.md",
+      "sha256": "db2bef355a3dd0cb11c2bd40f6cd732563b4188aa262136342b9e8ba1d921cd9"
+    },
+    {
+      "bytes": 12357,
+      "path": "contracts/native-caption-projection-v1.md",
+      "sha256": "864c6f355c57770c43698c08eb939e08176785bfd40396dc289706ea57d1501d"
+    },
+    {
+      "bytes": 11678,
+      "path": "contracts/native-capture-gate-controls-v1.md",
+      "sha256": "c72e4e96b2b495469f9f014694fe8924dcab3f39c73f3f75655a2eb969bf59d2"
+    },
+    {
+      "bytes": 12165,
+      "path": "contracts/native-role-pages-v1.md",
+      "sha256": "4f3852dcdbe81f61fd51fff32f4feaa57e037c9778b8be149f22444097bb8cff"
+    },
+    {
+      "bytes": 9999,
+      "path": "contracts/native-translation-drafts-v1.md",
+      "sha256": "a10f96ae2d7bda717cdadc1bc32d0b6cf5a06d9ec68c4a2ca7d9137a13c9df6a"
+    },
+    {
+      "bytes": 11716,
+      "path": "contracts/numeric-input-diagnostics-v1.md",
+      "sha256": "aca43d952a1afb538dbd42c6031511bd1d9bf11bfb49f26f07acfb81cb61e198"
+    },
+    {
+      "bytes": 14297,
+      "path": "contracts/offline-evaluation-v1.md",
+      "sha256": "1c0fa445ed9ff599c3d76718da1729977f37fc68902dd35766907ee995f82942"
+    },
+    {
+      "bytes": 9191,
+      "path": "contracts/offline-install-plan-v1.md",
+      "sha256": "fe9dbcd4cb56f5e442179bef5f11a58acb3bf477d85b872ee817b6ffeeab6594"
+    },
+    {
+      "bytes": 11935,
+      "path": "contracts/public-online-pipeline-v1.md",
+      "sha256": "9c1d671480cf6d7beec7eacdffe5eb87d2679dd5eb00cfa354f13d330f24b59c"
+    },
+    {
+      "bytes": 6956,
+      "path": "contracts/remediation-handoff-v1.md",
+      "sha256": "530a79327d29a1ed71f5f30f6a337b4d7bf563d316d75cbd08918ed0fc27f9d5"
+    },
+    {
+      "bytes": 9195,
+      "path": "contracts/same-lease-audio-replay-v1.md",
+      "sha256": "fa98473816f8de9870901c78f4f03450cbefcf0f50753e1d4328872e0f91b13d"
+    },
+    {
+      "bytes": 14065,
+      "path": "contracts/session-management-v1.md",
+      "sha256": "cfec38a19e467765527d6b181a77961b64ece3fa047297abf7a682f6496a9bc9"
+    },
+    {
+      "bytes": 13192,
+      "path": "contracts/source-provenance-v1.md",
+      "sha256": "3ff2b1fc4fcbde3f0206a05b713b7cdb3f0563d6532eb7bbb3be56e05fc0ee90"
+    },
+    {
+      "bytes": 8248,
+      "path": "contracts/transcript-history-pages-v1.md",
+      "sha256": "1f34f127b3110ee6c7f383ec6368d4683cc3ab4e15d81c6e304a813e439675a3"
+    },
+    {
+      "bytes": 198318,
+      "path": "docs/implementation-ledger.json",
+      "sha256": "434acd7fdebf610a9ddaa07b2866feccf0356d1e3ba8ba1609f3ba818cd6461a"
+    },
+    {
+      "bytes": 47177,
+      "path": "docs/implementation-status.md",
+      "sha256": "8529ee2b2602de4af9e3be8db640c2e18aac5dce582fba12dc6cb7c21c4397c6"
+    },
+    {
+      "bytes": 49820,
+      "path": "docs/remediation-status.json",
+      "sha256": "9d232a34e6d817c0f7c9da222b83015716c8e1dee363341eb57b1ad0897813f5"
+    },
+    {
+      "bytes": 108849,
+      "path": "docs/requirements/PRD-V0.1.md",
+      "sha256": "158302dec5edf51397df935c9781e3a9cb266ba8c6c1af4950bf90ee620e4d9c"
+    },
+    {
+      "bytes": 69881,
+      "path": "docs/requirements/requirements.json",
+      "sha256": "b1989e233bffcc0e298fca97521d4346a0f38411e5f510ad03b52880338f82a1"
+    },
+    {
+      "bytes": 711,
+      "path": "package.json",
+      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+    },
+    {
+      "bytes": 121,
+      "path": "packages/audio/package.json",
+      "sha256": "b3beddfd71fe456c3062568834a9e5ac6eb789b5038be63b68cd1bd7767c4dc3"
+    },
+    {
+      "bytes": 1510,
+      "path": "packages/audio/src/audio-core.mjs",
+      "sha256": "8474be1d719b4079ab1b690e3cefe23a12b79ec836f7b1aabd7af629d8c771b3"
+    },
+    {
+      "bytes": 2581,
+      "path": "packages/audio/src/audio-profile.mjs",
+      "sha256": "3d1432b02d7974f6adf29502e6cf8499ed5857e9319b86dabd8153a22db9987b"
+    },
+    {
+      "bytes": 5606,
+      "path": "packages/audio/src/audio.mjs",
+      "sha256": "9f6fcb115ab3dfcd67e21e32be5913791621112a361303951e7644823661c8c3"
+    },
+    {
+      "bytes": 1157,
+      "path": "packages/audio/src/capture-processor.mjs",
+      "sha256": "483b9c26bf352b1d4d500ff2637df006a37507f8deb65a3d352286b447142d5b"
+    },
+    {
+      "bytes": 9531,
+      "path": "packages/audio/src/input-diagnostics.mjs",
+      "sha256": "4266c61ad9c7fdf373c826a8ec37552d8103e77a5b922177e2ce4caadae30647"
+    },
+    {
+      "bytes": 8191,
+      "path": "packages/audio/test/audio-profile.test.mjs",
+      "sha256": "5fe8499333385b08b71fabcfcbbd31b8d376a2af74aa949ec047431c7c651705"
+    },
+    {
+      "bytes": 10098,
+      "path": "packages/audio/test/diagnostic-lifecycle.test.mjs",
+      "sha256": "1b9bf0a5fc09b295dcaed41656f5a851e4318c1faef77794112825c5ec708bc0"
+    },
+    {
+      "bytes": 22871,
+      "path": "packages/audio/test/input-diagnostics.test.mjs",
+      "sha256": "a390e7b9b90cdc18adb6e8146cdfcd72c6294ea9dfb46627338f87c567310525"
+    },
+    {
+      "bytes": 212,
+      "path": "packages/protocol/package.json",
+      "sha256": "1ba00ed43e66c8c338564d50b9e42d33d1614d780d75407d99fedfa2f9ce31bd"
+    },
+    {
+      "bytes": 2048,
+      "path": "packages/protocol/src/creation-key.mjs",
+      "sha256": "d9a53e68964828aa96682b260a8c8e9de4c3db20425710f99026b3d8d81853f0"
+    },
+    {
+      "bytes": 3848,
+      "path": "packages/protocol/src/protocol.mjs",
+      "sha256": "cfdc99c312433b28174560c6cd93df11c573ed717fdd83cd1245a84cd209ed39"
+    },
+    {
+      "bytes": 184,
+      "path": "packages/session-state/package.json",
+      "sha256": "02599ac2098e700adf319eba9453176e7375bc51e9ffe8364397adee229f0e28"
+    },
+    {
+      "bytes": 13573,
+      "path": "packages/session-state/src/event-feed.mjs",
+      "sha256": "9d53a20a4a3daf2da769ecc6470d788190d9e6a4729a6498d55dc89460b25899"
+    },
+    {
+      "bytes": 1820,
+      "path": "packages/session-state/src/session-state.mjs",
+      "sha256": "d3e2eee613f1df161e42b5d65ea5f68474f7b35a465aaecdd94d488e2f4e90aa"
+    },
+    {
+      "bytes": 15432,
+      "path": "packages/session-state/test/event-feed.test.mjs",
+      "sha256": "34a1755c01826e571071aa91bf5d75e909439de0dc93f28d0edd63cc5ff9959e"
+    },
+    {
+      "bytes": 11040,
+      "path": "packages/session-state/test/translation-drafts.test.mjs",
+      "sha256": "574640fb74085aea114d10199a77a4a774780a1808a4e923a7eb878993812aba"
+    },
+    {
+      "bytes": 137,
+      "path": "packages/stream-client/package.json",
+      "sha256": "a125ba335076aa2428d170b0b7be4319e3316ab104d56ac4f62aaade33cea004"
+    },
+    {
+      "bytes": 51,
+      "path": "packages/stream-client/src/audio-profile.mjs",
+      "sha256": "9a870c2a873f4b4dea4dad124f01835ded17345edc1f6cc526a8c376fd46173e"
+    },
+    {
+      "bytes": 18930,
+      "path": "packages/stream-client/src/stream-client.mjs",
+      "sha256": "028fc87ec431c93a33b2858fd27a16f5958d3e57a9a3a107181fb20368f61444"
+    },
+    {
+      "bytes": 14194,
+      "path": "packages/stream-client/test/audio-profile.test.mjs",
+      "sha256": "55b2d61ae04f3a7f3276677189de2abe168274fc19cc7398c745a00bbe78721b"
+    },
+    {
+      "bytes": 21426,
+      "path": "packages/stream-client/test/gap-replay.test.mjs",
+      "sha256": "880b1b9f782680c42964b78c47ceaf0fb4bf47d51736c85bf576cd8aee127415"
+    },
+    {
+      "bytes": 112,
+      "path": "requirements-inference.lock",
+      "sha256": "1f7a6f8b5ed246f8be56f15725d5cdc3a339a67d42cb71dab01c16ba88d00d43"
+    },
+    {
+      "bytes": 328,
+      "path": "requirements.lock",
+      "sha256": "0932e49c39324a2bad6417c6918ab7ef86aec8035756ecc5e74bdcb1f0eccebb"
+    },
+    {
+      "bytes": 86,
+      "path": "requirements.txt",
+      "sha256": "031f365f9d8eab70a0c52e87b521b99c6424c0e3cf1a1481bb4e491b5222e2fc"
+    },
+    {
+      "bytes": 8303,
+      "path": "services/api/access.py",
+      "sha256": "668193ae28ffc7026481884cee804619e76e0d786c387c811e37b0a5a1ddb1e4"
+    },
+    {
+      "bytes": 11837,
+      "path": "services/api/account_security.py",
+      "sha256": "58c32bb7f85da33868d47ad97256e25cb7c4e701026416c8d623245f5cf2fe55"
+    },
+    {
+      "bytes": 39796,
+      "path": "services/api/app.py",
+      "sha256": "be0534de41af5b14cfc9de27c640767e393bf2150aa2333a044069be7f6519a0"
+    },
+    {
+      "bytes": 2824,
+      "path": "services/api/audio.py",
+      "sha256": "7c399824970b66355c0b261efff83fc186862e861bcf1fb48d82ae81bc5b0f35"
+    },
+    {
+      "bytes": 1468,
+      "path": "services/api/audio_profiles.py",
+      "sha256": "4eb43435f33bd2b06c66c4c0bac4a15ab6e8107615f011e5a558a0f189e8a651"
+    },
+    {
+      "bytes": 9119,
+      "path": "services/api/capture_gate.py",
+      "sha256": "62db97467138254b18dea3db3aeb836ac3db472937d2ec821235e2e137e7dd4b"
+    },
+    {
+      "bytes": 18311,
+      "path": "services/api/content.py",
+      "sha256": "24df180c904fee00c06d8214fa5aceaacffd3d7961dddd4a27d99a7b9c514a39"
+    },
+    {
+      "bytes": 9907,
+      "path": "services/api/draft_candidates.py",
+      "sha256": "538d79b9525c8508a28b999f72c12a7ea74f3da8731a491727c96152437155f6"
+    },
+    {
+      "bytes": 7181,
+      "path": "services/api/draft_translation.py",
+      "sha256": "13b8e58aaa2a0989ab04225ab08fb07ddf438252783d03480bab823ace46466f"
+    },
+    {
+      "bytes": 12815,
+      "path": "services/api/events.py",
+      "sha256": "dade3edd8147a38e66ad61321fee3cb4100a9b7ddd392383da2aa09372657722"
+    },
+    {
+      "bytes": 17775,
+      "path": "services/api/glossary.py",
+      "sha256": "5ee07132156b01fa54efd36a9153ff526176c93cdaebd9d4921939caffcd4ae2"
+    },
+    {
+      "bytes": 5544,
+      "path": "services/api/history_pages.py",
+      "sha256": "c9a967207340db0538436fa59185f29017780625bc91c7530d13119340cc6138"
+    },
+    {
+      "bytes": 11129,
+      "path": "services/api/idempotency.py",
+      "sha256": "2f02923657ae2bb22b5584d1f0cc715bf5d784649e276a995523528e06980769"
+    },
+    {
+      "bytes": 13697,
+      "path": "services/api/login_inventory.py",
+      "sha256": "9fca0e25ccf88283cf8f3a7ca9dfce6bb7994ce88b4ae08d198b3db5464b87e5"
+    },
+    {
+      "bytes": 10115,
+      "path": "services/api/management_pages.py",
+      "sha256": "fd11fc6ac4ec65d00c784bb6aa3b39349c442e0aee7d1ce8565223b70f48fc2d"
+    },
+    {
+      "bytes": 8216,
+      "path": "services/api/online_pipeline.py",
+      "sha256": "7877dd52e449bc8c727d877823f5b05a6b2b64eb200e03c93968fdb4f6ac925b"
+    },
+    {
+      "bytes": 16664,
+      "path": "services/api/online_transport.py",
+      "sha256": "844d9c42f8e44026855f19b1dd6b6b821e57589b3a1b0d49465bb13d7bb5806e"
+    },
+    {
+      "bytes": 5356,
+      "path": "services/api/providers.py",
+      "sha256": "4395877552cc4a52af15a48fea4685ae1f2587398fd9de80880f1037be0a41dd"
+    },
+    {
+      "bytes": 84,
+      "path": "services/api/requirements.txt",
+      "sha256": "588d429926905dc610ed6aa09184455f7af4f20fda3d52b2b66a81725ebaba71"
+    },
+    {
+      "bytes": 19203,
+      "path": "services/api/retention.py",
+      "sha256": "2b28bf422b083c6f1170058369485e286258383aedb37a5f39a1c966771dc1cf"
+    },
+    {
+      "bytes": 11245,
+      "path": "services/api/same_lease_replay.py",
+      "sha256": "60be1d9a045cc9aeef500fab27e0893d4e55997d161e8b564639b989c38d5d4e"
+    },
+    {
+      "bytes": 7779,
+      "path": "services/api/security.py",
+      "sha256": "1411a01135839de3c93be1028870bae01562395c46cce327542bea59ffcd9633"
+    },
+    {
+      "bytes": 6751,
+      "path": "services/api/settings.py",
+      "sha256": "d74e43b1d5b1ceb3810f7caedc4c0c8fe3616324d71278868db0e845f6095999"
+    },
+    {
+      "bytes": 7336,
+      "path": "services/api/store.py",
+      "sha256": "cfa00f0dc5be1499f7feb938f9b7d9462aafe9e75b2182dcd334cfa90d0e703a"
+    },
+    {
+      "bytes": 47634,
+      "path": "services/api/streaming.py",
+      "sha256": "abda99f0c21f005a84bc7e2e80eb2c385c9dd6ab270ff4b9b8f92dc2cc628c03"
+    },
+    {
+      "bytes": 5547,
+      "path": "services/api/workspaces.py",
+      "sha256": "16cf9c5171c2ffa6a0e1e3505b9683e79be758707a288be69864f4c1a3687dd7"
+    },
+    {
+      "bytes": 2620,
+      "path": "services/inference-worker/inference_worker/asset_bindings.py",
+      "sha256": "bfb0d644132bc70401e280c85c5832505819268739a52ee98ae982e690afc769"
+    },
+    {
+      "bytes": 20360,
+      "path": "services/inference-worker/inference_worker/model_policy.py",
+      "sha256": "9ddc593bd9a5d4e484bb635668a39f4d4d20c67c27f7f27038034afa86c78775"
+    },
+    {
+      "bytes": 7805,
+      "path": "services/inference-worker/inference_worker/providers.py",
+      "sha256": "f332e19271ed993491c7e5434c7095599110fa8ca5c741e12cfa0c0bcf4e8460"
+    },
+    {
+      "bytes": 10288,
+      "path": "services/inference-worker/inference_worker/runtime.py",
+      "sha256": "0b32c814d040620d6440134ce37be6848918366c4172e7c0b94d2debb1d43d1c"
+    },
+    {
+      "bytes": 5778,
+      "path": "services/inference-worker/inference_worker/terminology.py",
+      "sha256": "4d9fd3a18bdaf647199292b1b9e808698c0d6c53491053f18f951218a9df986c"
+    },
+    {
+      "bytes": 164,
+      "path": "services/inference-worker/requirements.txt",
+      "sha256": "0e5233eee8d2671b9300e5f339de370759c70f52e44cfb0c0871bfac835b037c"
+    },
+    {
+      "bytes": 37215,
+      "path": "tests/api/test_account_security.py",
+      "sha256": "02c6fb408548f81d2afc349d60f70f225df94ff09d4756fadfa17066463c27ce"
+    },
+    {
+      "bytes": 13125,
+      "path": "tests/api/test_account_security_integration.py",
+      "sha256": "21fcbf0065bf9c98098d5927e9c405fc479bdaa22af0fa202a4dd1eb84b8db83"
+    },
+    {
+      "bytes": 17195,
+      "path": "tests/api/test_api.py",
+      "sha256": "03fe2e638ce82ef5216585adbd9369661ce589c63339a73566c9a20a1893797d"
+    },
+    {
+      "bytes": 23935,
+      "path": "tests/api/test_audio_profiles.py",
+      "sha256": "d9850956a8a4249f9130581b5bf5fe7dbc5f8c8897687feec038936b8980693a"
+    },
+    {
+      "bytes": 35414,
+      "path": "tests/api/test_capture_gate.py",
+      "sha256": "540f4e43fe57d6d76e42150c815adc4fe1b839849164e65bff2942542bf48b99"
+    },
+    {
+      "bytes": 22192,
+      "path": "tests/api/test_content.py",
+      "sha256": "0c47a83cbc4ce39deacd80bbc7d6dd38a0852b9a061720c5fa6a511511860afe"
+    },
+    {
+      "bytes": 15453,
+      "path": "tests/api/test_creation_replay.py",
+      "sha256": "5bff4187a11894a96f350c223d325a68cd55d85029e4abf3d78a209ecb953459"
+    },
+    {
+      "bytes": 10623,
+      "path": "tests/api/test_desktop_content_contract.py",
+      "sha256": "020b08c3325918cbf5ee217380ea3af5c7890ca2ae96f0d15246ba975884d249"
+    },
+    {
+      "bytes": 8989,
+      "path": "tests/api/test_desktop_events_contract.py",
+      "sha256": "8f4b24c0d00fd2db59e2fe80d6ade8331d1ef11932e7a2e7f62a764c1d49aa6c"
+    },
+    {
+      "bytes": 6039,
+      "path": "tests/api/test_directory_scope.py",
+      "sha256": "827ac1fdf1e1410598f8e590745620fdc28404961aee26ffa314dc51b2c3ce33"
+    },
+    {
+      "bytes": 22810,
+      "path": "tests/api/test_draft_candidates.py",
+      "sha256": "1e19600ea3b16b0dab2fd9432aabfe9f3b9fcd21eb83fc644c91250b21422aef"
+    },
+    {
+      "bytes": 20185,
+      "path": "tests/api/test_draft_translation.py",
+      "sha256": "829366b0e96b1d00091e8fa18fa89f4626993c6179608ec0258a08a0e3797aae"
+    },
+    {
+      "bytes": 14707,
+      "path": "tests/api/test_gap_replay_integration.py",
+      "sha256": "56f840441d9990802cb6f6a0be631001208d2079a569b518d101fe500c9ca331"
+    },
+    {
+      "bytes": 25782,
+      "path": "tests/api/test_hardening.py",
+      "sha256": "ef816b0cbae0c25386e29e5f2730ab61bcaa4e8059f84631f0402d9c05b0cf6c"
+    },
+    {
+      "bytes": 13514,
+      "path": "tests/api/test_history_pages.py",
+      "sha256": "e885157ceb58455d327e633a605e6817a1a438b595e2f14a4889244e45d493fb"
+    },
+    {
+      "bytes": 23977,
+      "path": "tests/api/test_idempotency_store.py",
+      "sha256": "dbe81d45c2d4224339ffee4a7217dd3bd9af52146ba744ab054cd65e3072af14"
+    },
+    {
+      "bytes": 31057,
+      "path": "tests/api/test_login_inventory.py",
+      "sha256": "9c2c2e8f4dc7a884c9bfacde3e3027c545e50d56a34c340530fd74d24430430d"
+    },
+    {
+      "bytes": 15639,
+      "path": "tests/api/test_login_inventory_integration.py",
+      "sha256": "e0328d17fbc3ccfa0b8821cb7bdf1eb8492e54e86a58df69d374ba5b2c12fe39"
+    },
+    {
+      "bytes": 6980,
+      "path": "tests/api/test_management_directory_integration.py",
+      "sha256": "4f235fbaa920b1c5abe31803f69ccb4b176dd7f50d1931def0479510c9a87498"
+    },
+    {
+      "bytes": 36655,
+      "path": "tests/api/test_management_directory_pages.py",
+      "sha256": "31612cd19029250cb24a5eaf9dff66add5821bcfd56d5f63e2c615cf730dd4bb"
+    },
+    {
+      "bytes": 6642,
+      "path": "tests/api/test_mobile_content_contract.py",
+      "sha256": "ebbb3d9b270a1c41e883b7f7fc398352584359ce5b18006a0a07d0e18f240d4d"
+    },
+    {
+      "bytes": 5493,
+      "path": "tests/api/test_mobile_events_contract.py",
+      "sha256": "60579eb79d0f42ee52649ffa33e4141073fd489a48a194d8b20fa62f3dd0e30e"
+    },
+    {
+      "bytes": 6060,
+      "path": "tests/api/test_native_capture_gate_contract.py",
+      "sha256": "3ba3295c410215bd1f071a8f86109a95a371533134bf77b8fceb21e843dc3616"
+    },
+    {
+      "bytes": 7734,
+      "path": "tests/api/test_native_export_contract.py",
+      "sha256": "e3909796d5547cb3f167d9c8d5c3620d584ca6ae296261b4f3ec9ee76b608313"
+    },
+    {
+      "bytes": 6445,
+      "path": "tests/api/test_native_translation_draft_contract.py",
+      "sha256": "67d5479803dce059abead9c9e4dcf2f6782be12c7e914cc37f9fcca047c07b37"
+    },
+    {
+      "bytes": 10941,
+      "path": "tests/api/test_online_pipeline.py",
+      "sha256": "ec23bb781ab73f2fc12d025b46353a420276ac6113ba5bf3a643ce40658f724a"
+    },
+    {
+      "bytes": 25923,
+      "path": "tests/api/test_online_transport.py",
+      "sha256": "4a8577ad7a9b79461529e5db143f1b491ede1d0fdd198b4eb2e55ccf1d07371f"
+    },
+    {
+      "bytes": 9860,
+      "path": "tests/api/test_online_worker_integration.py",
+      "sha256": "4b11f243f952f9ca46b314757e64336f064acd6dc6eded6eef7f7c59f858c0ca"
+    },
+    {
+      "bytes": 11718,
+      "path": "tests/api/test_product_integration.py",
+      "sha256": "bbaf9891d9bbd13063073bc13bddc4046db2896c274483a548afd9e9dcce46c1"
+    },
+    {
+      "bytes": 19489,
+      "path": "tests/api/test_retention.py",
+      "sha256": "dcea2776e7a264b846b1e7fc5da35cad6e645df625438c9e3829725f278296da"
+    },
+    {
+      "bytes": 21661,
+      "path": "tests/api/test_same_lease_replay.py",
+      "sha256": "f0d63ff1115b999190f5ab889d92fad8e34b1aab86bafe81887d25852944b0ea"
+    },
+    {
+      "bytes": 11928,
+      "path": "tests/api/test_session_management_contract.py",
+      "sha256": "b2cc5db0576820eba2b07ef47523d0e24efb491c21933e86894023e5833763ee"
+    },
+    {
+      "bytes": 9115,
+      "path": "tests/api/test_workspace_switch_isolation.py",
+      "sha256": "933e38107be6b852e78f1710479bc0bec3a66af2f148a95c3037a774c6f0577e"
+    },
+    {
+      "bytes": 4636,
+      "path": "tests/boundaries/audio-profile-wire.test.mjs",
+      "sha256": "f687829c7230e70b8bc4748544e084a165ff1cbec9bcb346408ab8535352b4af"
+    },
+    {
+      "bytes": 1507,
+      "path": "tests/boundaries/audio_profile_wire_fixture.py",
+      "sha256": "c60079abda2c0ddc5908fda61680eedb317cae8d71a851f7c857f16be452a8a6"
+    },
+    {
+      "bytes": 3813,
+      "path": "tests/boundaries/capture-gate-wire.test.mjs",
+      "sha256": "9410f75b29cad83c08b72bbe0b387a706ccca2cefbb7ffc2100fbd8884cfe634"
+    },
+    {
+      "bytes": 3318,
+      "path": "tests/boundaries/capture_gate_wire_fixture.py",
+      "sha256": "1118dfeea6355f1b6a9297b6240064edc715fa5137ef57d3f962bcde24a93b82"
+    },
+    {
+      "bytes": 3579,
+      "path": "tests/boundaries/desktop-event-change-wire.test.mjs",
+      "sha256": "4e7d37811751e02865b092c7d7fb06c98f3ed657a349723403f42689e07b0882"
+    },
+    {
+      "bytes": 2388,
+      "path": "tests/boundaries/desktop_event_change_wire_fixture.py",
+      "sha256": "82bff1f7c2746207403d0e9cc1d12f56ff9cb5c81818c4117f89cf1d400ea357"
+    },
+    {
+      "bytes": 23905,
+      "path": "tests/boundaries/extension-role-pages-wire.test.mjs",
+      "sha256": "4ff05cc654f62f4fed261fef44ac9ae79c87f977648f2b5ad206072e7a2a9e85"
+    },
+    {
+      "bytes": 2868,
+      "path": "tests/boundaries/extension_role_page_reference.py",
+      "sha256": "644beae9f734e79813b486882e830f0dd4277e4f6e032dde5b215227de76cf6e"
+    },
+    {
+      "bytes": 12757,
+      "path": "tests/boundaries/extension_role_pages_wire_fixture.py",
+      "sha256": "262f97506493b53f7ea547d8cfe61ed01babc4d93b92b4e95f8e054a25917da5"
+    },
+    {
+      "bytes": 5807,
+      "path": "tests/boundaries/gap-replay-wire.test.mjs",
+      "sha256": "00663a32093193bd348508e5f1e315c6b31b2707116190f32d64ce334ff53d47"
+    },
+    {
+      "bytes": 2419,
+      "path": "tests/boundaries/gap_replay_wire_fixture.py",
+      "sha256": "82a198c5c0dcada908721aca308f3127124f020d789690562e9d73cf0e108237"
+    },
+    {
+      "bytes": 3666,
+      "path": "tests/boundaries/history-page-wire.test.mjs",
+      "sha256": "ad7c1290c68b40d552a7916182122f031b0e2479dcb5f88483bc4da1ba3adb3b"
+    },
+    {
+      "bytes": 1939,
+      "path": "tests/boundaries/history_page_wire_fixture.py",
+      "sha256": "fcac9899b5cd4297b11ece0650434873deecaffd005f22db0e37c315b322cdd5"
+    },
+    {
+      "bytes": 3781,
+      "path": "tests/boundaries/login-inventory-wire.test.mjs",
+      "sha256": "1ee92f4c5822fe23891d17962081f135bbcefe71623555148b9443cbf160dde7"
+    },
+    {
+      "bytes": 2651,
+      "path": "tests/boundaries/login_inventory_wire_fixture.py",
+      "sha256": "ae6b11b2f6fab5799c1174a5b7cf499bb51cc616c402fdb042ced67d3ccf8df5"
+    },
+    {
+      "bytes": 14769,
+      "path": "tests/boundaries/management-directory-pages-wire.test.mjs",
+      "sha256": "b906c4adf3cc736d115fdc6aec6f94f2f9c3cf88543549085a4d1c71a5da4085"
+    },
+    {
+      "bytes": 14700,
+      "path": "tests/boundaries/management_directory_pages_wire_fixture.py",
+      "sha256": "bd83c7c9ac32233881d296a148d11b4ff0e5287ef0e0a1408412ec44295062c5"
+    },
+    {
+      "bytes": 2689,
+      "path": "tests/boundaries/management_directory_reference.py",
+      "sha256": "9810a999ef44db4232b786a7b4b26d7c1eacc5e57253715e3f31c82fad7c5a16"
+    },
+    {
+      "bytes": 8529,
+      "path": "tests/boundaries/mobile-event-change-wire.test.mjs",
+      "sha256": "8116ea3c837baa10806ab212525389f7c368e7e3d93bea2cd5d1a446eabdcd68"
+    },
+    {
+      "bytes": 7795,
+      "path": "tests/boundaries/mobile_event_change_wire_fixture.py",
+      "sha256": "1cd2e3602d013524ebe5a16ad65c283859b4429d93c36f993063c7d758210ee1"
+    },
+    {
+      "bytes": 14035,
+      "path": "tests/boundaries/native-role-pages-wire.test.mjs",
+      "sha256": "e5063d6249fec0fd3fe70b8e57324777ff79c1a1b4df42bf356abc7ebf4ddbd1"
+    },
+    {
+      "bytes": 11165,
+      "path": "tests/boundaries/native-translation-draft-wire.test.mjs",
+      "sha256": "a3c83eb95ebe32f58e6ab272916c4542c894be84c10a50006129290b468a6bc9"
+    },
+    {
+      "bytes": 4908,
+      "path": "tests/boundaries/native_role_page_reference.py",
+      "sha256": "3dbaa8482d8cd123e512ec874a82515dafb91258b33b873989989cb1a59c5c7e"
+    },
+    {
+      "bytes": 22593,
+      "path": "tests/boundaries/native_role_pages_wire_fixture.py",
+      "sha256": "8f64e0f028455199535564cdef690f4c6a3eae308c6ff2ef983bf595fa2156a4"
+    },
+    {
+      "bytes": 12585,
+      "path": "tests/boundaries/native_translation_draft_wire_fixture.py",
+      "sha256": "f814d1bf61fdc731b9d8268a2d76d6470811be4327cd793ac25b3796a011e505"
+    },
+    {
+      "bytes": 3754,
+      "path": "tests/boundaries/session-management-wire.test.mjs",
+      "sha256": "da25c10168016d657d582d8e7b577e06d1215f28b54aa85c2bd31e929b7780ae"
+    },
+    {
+      "bytes": 1450,
+      "path": "tests/boundaries/session_management_wire_fixture.py",
+      "sha256": "6d87e22f45943c85de5c3461c70a67a0a6f7ae9431e8c93c1317767708a6a116"
+    },
+    {
+      "bytes": 4519,
+      "path": "tests/boundaries/test_extension_role_page_reference.py",
+      "sha256": "bba5e279eb6fedd897bf2ca04d955b02aaac285137d87c503f2ad76c806caa88"
+    },
+    {
+      "bytes": 15878,
+      "path": "tests/boundaries/test_ledger_consistency.py",
+      "sha256": "7895e4f0b0005ccaff09d08486b40ae9d72888711bbb9e8e12760144f050d2cd"
+    },
+    {
+      "bytes": 5178,
+      "path": "tests/boundaries/test_management_directory_reference.py",
+      "sha256": "af4b51680a94c5e1f2ab3f89f0176d66c1de32e10cbaddf34ec9c56112befc26"
+    },
+    {
+      "bytes": 25984,
+      "path": "tests/boundaries/test_model_preflight.py",
+      "sha256": "2ef1f3c632652d31637036e50d600e1beec2937ab0f9ca86386fd4761a026898"
+    },
+    {
+      "bytes": 5352,
+      "path": "tests/boundaries/test_native_role_page_reference.py",
+      "sha256": "da75c12a3692c5e19bb4e704da33d419ed4edb4ae5cc1d05949199d49b2c390a"
+    },
+    {
+      "bytes": 26289,
+      "path": "tests/boundaries/test_remediation_handoff.py",
+      "sha256": "a52bbf397260463273cdb3cdf28288526cdf6e25411666b1cd5f2aa6525659ff"
+    },
+    {
+      "bytes": 6790,
+      "path": "tests/boundaries/test_supervisor_model_gate.py",
+      "sha256": "70b748d072031f0405418e6d1777df188cf57dd642e18c872af0db5b481c4745"
+    },
+    {
+      "bytes": 7143,
+      "path": "tests/evaluation/test_cli.py",
+      "sha256": "0ba5718d5c41f6f3fe150c13eb9783a14dc0d5c90da6da5ee6689fb77b87d494"
+    },
+    {
+      "bytes": 6588,
+      "path": "tests/evaluation/test_input_files.py",
+      "sha256": "43c6f1498a4155b8706d1116f22d83a477f3374b18bb9bda807d8f0b1e79211d"
+    },
+    {
+      "bytes": 12842,
+      "path": "tests/evaluation/test_metrics.py",
+      "sha256": "937667adab8becc49c84e7c0a7c185903651f3f1f5118348a8521917124e6d88"
+    },
+    {
+      "bytes": 10758,
+      "path": "tests/evaluation/test_report.py",
+      "sha256": "6b086ccc91bad8970a04410106fd1b2ba23d32809737d9c9d4edb97c07526c2f"
+    },
+    {
+      "bytes": 27486,
+      "path": "tests/evaluation/test_schema.py",
+      "sha256": "d6befcd669377e2cbf3e881bf9cc419748ba3db8e4460369e0a4e0cda1f9bf3c"
+    },
+    {
+      "bytes": 13488,
+      "path": "tests/extension/audio-profile.test.mjs",
+      "sha256": "7417a8f2af09ce01bf5a0d1e8d05761ac858e5fa56b678ad79363ec281c10a46"
+    },
+    {
+      "bytes": 6870,
+      "path": "tests/extension/caption-feed.test.mjs",
+      "sha256": "8aa430ce564483f7e0f4c86ac42647b20f4e8446ad716c7e55a09701ed460548"
+    },
+    {
+      "bytes": 26544,
+      "path": "tests/extension/capture-gate-panel.test.mjs",
+      "sha256": "1f91088a2646043de5f9f136bd52d5e0a213d54ef278941d8453e1d121ef5718"
+    },
+    {
+      "bytes": 26014,
+      "path": "tests/extension/capture-gate-worker.test.mjs",
+      "sha256": "5316998a28b4aa800bdacb57b3b8b48023d9f9797bf260b261edefd3828542fc"
+    },
+    {
+      "bytes": 15954,
+      "path": "tests/extension/content-host.test.mjs",
+      "sha256": "a7f182207f99b698d8f9c58c69ac57e8606bf82a5b07a46e0f1b5fa5137b244f"
+    },
+    {
+      "bytes": 15100,
+      "path": "tests/extension/content-integration.test.mjs",
+      "sha256": "4720dd54a120e774c097c17491dc68a55f50fff92e0eb6a7c7d0bcd50f77af4a"
+    },
+    {
+      "bytes": 20643,
+      "path": "tests/extension/content-panel.test.mjs",
+      "sha256": "5c2d10c114dd775350ef18190fa05218f63512ba08617e05520e497d233eed70"
+    },
+    {
+      "bytes": 25835,
+      "path": "tests/extension/content-worker.test.mjs",
+      "sha256": "c8d4569e06c2d5d84f2ca5c03646c7c5c84587d31db6a66da47756196f459888"
+    },
+    {
+      "bytes": 17469,
+      "path": "tests/extension/draft-translation.test.mjs",
+      "sha256": "b87b1a125d2c5330e0836376093607f2795239d505566c8a5d89d1fb4aba5102"
+    },
+    {
+      "bytes": 11627,
+      "path": "tests/extension/export-integration.test.mjs",
+      "sha256": "09a995da8951fe9f5d384a341596ba5fc15563565cf9fe92c7f03626741170d5"
+    },
+    {
+      "bytes": 20321,
+      "path": "tests/extension/export-panel.test.mjs",
+      "sha256": "2a962acf819cd35d6a9ee7916e1dcdc1a32bcbbffd817c83b4f27574942ea27c"
+    },
+    {
+      "bytes": 26064,
+      "path": "tests/extension/export-worker.test.mjs",
+      "sha256": "f62bdb84e8edee122a81c1c0fffd949d75f38c75c92a1829b8aaacf383e4f1ed"
+    },
+    {
+      "bytes": 26435,
+      "path": "tests/extension/extension.test.mjs",
+      "sha256": "29d523a67d1ae51e64a86d30f0feaaee82ae2ba04b2376f3f429444344740c10"
+    },
+    {
+      "bytes": 21002,
+      "path": "tests/extension/history-page.test.mjs",
+      "sha256": "b1aa0086fa889e0de1de9de00b335723304676454921cda30cfde4ecaf86d541"
+    },
+    {
+      "bytes": 23998,
+      "path": "tests/extension/input-diagnostics.test.mjs",
+      "sha256": "2eeab481818278f2bd6409f025d708372fb20df9a033cc1c35f2eae1914f73cf"
+    },
+    {
+      "bytes": 11414,
+      "path": "tests/extension/login-inventory-integration.test.mjs",
+      "sha256": "b0e58784c5ef48c2586523881e41a2249bae18a947929a901f5f69c49ed9f095"
+    },
+    {
+      "bytes": 27435,
+      "path": "tests/extension/login-inventory-panel.test.mjs",
+      "sha256": "c31c2b6465674856b8328961914f0d5899330d05038bb5ae1f93c6101746fda1"
+    },
+    {
+      "bytes": 23084,
+      "path": "tests/extension/login-inventory-worker.test.mjs",
+      "sha256": "a6b5fd1f55198d49edde828ffc50cb039fae611e5bf2b269eecea2d6c9ec9535"
+    },
+    {
+      "bytes": 12659,
+      "path": "tests/extension/session-management-integration.test.mjs",
+      "sha256": "f1e5c89a03c4051a7230e3ffacf38c3596a04cc134ab5b10bd145c73cc787149"
+    },
+    {
+      "bytes": 31126,
+      "path": "tests/extension/session-management-panel.test.mjs",
+      "sha256": "d3bd8a8415fb1dd75832bd4edb5f32582d19848395c400126ebc565490f4e855"
+    },
+    {
+      "bytes": 28604,
+      "path": "tests/extension/session-management-worker.test.mjs",
+      "sha256": "99ddd1b63e512d85a63a9f57259452299066db1f9628d67d5e069154e12dd72d"
+    },
+    {
+      "bytes": 8280,
+      "path": "tests/extension/session-role-pages-model.test.mjs",
+      "sha256": "b09193c2f681be708fe8a2c75ec46c6ebd1137e36c9e8d19dce4697deaa4151c"
+    },
+    {
+      "bytes": 26685,
+      "path": "tests/extension/session-role-pages-panel.test.mjs",
+      "sha256": "0a3237391ba437586a08c9afbc1e87670582a3d006fb925b111f85dc71581221"
+    },
+    {
+      "bytes": 28400,
+      "path": "tests/extension/session-role-pages-worker.test.mjs",
+      "sha256": "d3abbeb078fb7e08e569cd5b266733e799643f5cf9f3c035e467cfb3fc93ed25"
+    },
+    {
+      "bytes": 7306,
+      "path": "tests/inference/test_model_gate_runtime.py",
+      "sha256": "2d2d1069ef85e17a99c8a29ee78555fbcfd8d16e6ef180e4aaf711a793e172dd"
+    },
+    {
+      "bytes": 29455,
+      "path": "tests/inference/test_model_policy.py",
+      "sha256": "58bc1372c60982af0eb58190b380cd85c1ab36a765faa53c1d71e0c004abdc80"
+    },
+    {
+      "bytes": 8119,
+      "path": "tests/inference/test_terminology.py",
+      "sha256": "d0019e5fd48d4f5da24c702de172540543eed3cfb0f1cf84e618858de1f16c71"
+    },
+    {
+      "bytes": 2153,
+      "path": "tests/native/audio_profile_reference.py",
+      "sha256": "f51031d9ebdb65229ad0bb5545a5ba1e7e31e8673e657cbdd0101142589f96d6"
+    },
+    {
+      "bytes": 86913,
+      "path": "tests/native/caption-vectors.json",
+      "sha256": "6ea7f2bf1cb6b647165e45dca2095320b6ae7e26e517083a6844875a54013b2f"
+    },
+    {
+      "bytes": 5998,
+      "path": "tests/native/caption_reference.py",
+      "sha256": "05bb4f7cdd7ef18245594f6e999c359a409348d2976e4ab6b4009d3c2192b2dd"
+    },
+    {
+      "bytes": 3070,
+      "path": "tests/native/capture_gate_reference.py",
+      "sha256": "1e92ce1908d4709f566891f39246b9c6c61565727532ffc214b4ae70bfbe09c9"
+    },
+    {
+      "bytes": 6663,
+      "path": "tests/native/desktop_event_reference.py",
+      "sha256": "da08da01a024b74522640f1c9ab7a14508023f26d364816270d4fd9fcc9bba85"
+    },
+    {
+      "bytes": 3312,
+      "path": "tests/native/export_reference.py",
+      "sha256": "06b853e0a944d9307e3db5db4df00e3612e0f91a6fd522fdc60238ebcf71f960"
+    },
+    {
+      "bytes": 5658,
+      "path": "tests/native/history_page_reference.py",
+      "sha256": "61cd8285f592164f3304182fdb78ec6cbcbc6bf87bec82559e5dfacc17d1d0a9"
+    },
+    {
+      "bytes": 5592,
+      "path": "tests/native/login_inventory_reference.py",
+      "sha256": "d2e379ea3dad1c01b7fb58cc66470cecac25add6e4b269c64c41bfd72811d87d"
+    },
+    {
+      "bytes": 1994,
+      "path": "tests/native/mobile_directory_reference.py",
+      "sha256": "cc85300110b0a2317ed5b183e1f2734ec436ec9a4557ed612c35b813610f99fc"
+    },
+    {
+      "bytes": 3644,
+      "path": "tests/native/mobile_event_reference.py",
+      "sha256": "856bb25f95f3b49ac99171adb56a089fd961a3c15163775fb2738554af852009"
+    },
+    {
+      "bytes": 3482,
+      "path": "tests/native/native_gate_reference.py",
+      "sha256": "75bd71d150dd5563e13ac87f87e0d0277f71a207d87791e57cfdcbed2a0d08c4"
+    },
+    {
+      "bytes": 4992,
+      "path": "tests/native/session_management_reference.py",
+      "sha256": "de6d37de0d4f92975788717f36f6a99720e1dbe1912340edc08f9752b9780b79"
+    },
+    {
+      "bytes": 16712,
+      "path": "tests/native/test_android_audio_profile.py",
+      "sha256": "8e5b42b7b690ab256b8f168c036cc8d57d4105bc32f6d578e1903b5d1e7691ce"
+    },
+    {
+      "bytes": 19129,
+      "path": "tests/native/test_android_content.py",
+      "sha256": "25f0d3c5e245f035aef9220f73db34c13d6ed3c0f34a28422ac31eea16897f40"
+    },
+    {
+      "bytes": 20453,
+      "path": "tests/native/test_android_directory.py",
+      "sha256": "438e697948bac1cab02b2de1e33b525e70142337279fb9fe46cacdf0d20dddf5"
+    },
+    {
+      "bytes": 21993,
+      "path": "tests/native/test_android_event_changes.py",
+      "sha256": "371d14c49a4f6bd7aa18cad336e1633adfb65312ac98014dbf10462f5d9d0578"
+    },
+    {
+      "bytes": 26617,
+      "path": "tests/native/test_android_export.py",
+      "sha256": "6b2d617d7a600c80eafec65d20f3bf162e4b37e0914a82e6cfe37ee7626b15b5"
+    },
+    {
+      "bytes": 21669,
+      "path": "tests/native/test_android_gate_controls.py",
+      "sha256": "2e95f888755d98d680ff8ece511c480fbc82f772f0b23121604dd8c44901e9e0"
+    },
+    {
+      "bytes": 18687,
+      "path": "tests/native/test_android_history_page.py",
+      "sha256": "6d897cc46efbdf1614f12a248d33805e00f0acb8c44ff4aacdef03f6f9e6922d"
+    },
+    {
+      "bytes": 23932,
+      "path": "tests/native/test_android_logins.py",
+      "sha256": "28a0f806435db5c03fa7d453b77c7f497ac39e8607924927d0653c468f435449"
+    },
+    {
+      "bytes": 24348,
+      "path": "tests/native/test_android_management.py",
+      "sha256": "5c668b9994740142a08636c720af40d5e188ea727442b9fc3eba6bcb8bbbdb94"
+    },
+    {
+      "bytes": 14864,
+      "path": "tests/native/test_android_partials.py",
+      "sha256": "35279c380894d53ddb53fed6a1dd2247e9e35a296ff2c83ffe704fe6ada314fc"
+    },
+    {
+      "bytes": 17961,
+      "path": "tests/native/test_android_role_deadlines.py",
+      "sha256": "3ec049718aabadfabac0038f9203ccb58b12259274445866159f64e965cbf5ed"
+    },
+    {
+      "bytes": 23184,
+      "path": "tests/native/test_android_role_pages.py",
+      "sha256": "58fe3f6d40fd510a6fc93407a95e5081c4855f7d2fe3a8f1af308b64a0c709d1"
+    },
+    {
+      "bytes": 25551,
+      "path": "tests/native/test_android_translation_drafts.py",
+      "sha256": "19b4ea39596fad655e9a360195c6c2d3658ae87d912a11a13d69d49b8251b52c"
+    },
+    {
+      "bytes": 4930,
+      "path": "tests/native/test_audio_profile_reference.py",
+      "sha256": "74072d001b923cc69dbe88ffe6374048f1629af6780add67569f49faf98b9172"
+    },
+    {
+      "bytes": 16513,
+      "path": "tests/native/test_auth_revocation_cleanup.py",
+      "sha256": "8bc4494fa878e902725f08579933a9a5aeb882ae50f987855bd784087f80efff"
+    },
+    {
+      "bytes": 8116,
+      "path": "tests/native/test_caption_reference.py",
+      "sha256": "9f458dce7db4f7a786af6d505a36494a726b2bfdc5b234dc2aad906edb81d99d"
+    },
+    {
+      "bytes": 4624,
+      "path": "tests/native/test_capture_gate_reference.py",
+      "sha256": "354f39e091e41d30b53ae5f6b1ac7c79e001dcce970d339176d720f47d2feea4"
+    },
+    {
+      "bytes": 13260,
+      "path": "tests/native/test_desktop_capture_gate.py",
+      "sha256": "83873ec110f85182cea14f7414b89638529600f3e90a4383731a6732f692f485"
+    },
+    {
+      "bytes": 5987,
+      "path": "tests/native/test_desktop_event_reference.py",
+      "sha256": "de5552b40a4db41adafc6b080327532f7ab04134db9dfaef26b7a802575b2a7e"
+    },
+    {
+      "bytes": 17188,
+      "path": "tests/native/test_desktop_idempotency.py",
+      "sha256": "5ee9001466896de5646c6965c1c729bba4cf58a7069726c299076723afd3916f"
+    },
+    {
+      "bytes": 5332,
+      "path": "tests/native/test_export_reference.py",
+      "sha256": "e57df2d3c9adf35f5dd9e7f73c04ddd2b105401f5af5bc7cf244b5e7fae36634"
+    },
+    {
+      "bytes": 6970,
+      "path": "tests/native/test_history_page_reference.py",
+      "sha256": "3ce4488ab28452cef78ee8fee92c1babb1dfb2fd95dac4f1876fa55a4d41fd40"
+    },
+    {
+      "bytes": 15703,
+      "path": "tests/native/test_ios_audio_profile.py",
+      "sha256": "983a8a4fd63ca221e6cfca0387e7ae81f010980f0f2e9179d75648bf3bc87b8b"
+    },
+    {
+      "bytes": 25062,
+      "path": "tests/native/test_ios_content.py",
+      "sha256": "bf30783a624c4bc1f585d42b1009a6c2e23de47ebfe6821614dbda54450a769a"
+    },
+    {
+      "bytes": 24604,
+      "path": "tests/native/test_ios_directory.py",
+      "sha256": "f2bc68dba4bd376174f0800a64d4dd90847b5433fbe0a0c029b17b314eb5f760"
+    },
+    {
+      "bytes": 22933,
+      "path": "tests/native/test_ios_event_changes.py",
+      "sha256": "8fe0ce4175e56546b61ebd00776724ab4b5ad9f62f1ba088b10e8d784540aa4d"
+    },
+    {
+      "bytes": 25926,
+      "path": "tests/native/test_ios_export.py",
+      "sha256": "66deeb52dd147d409cfa129ae0085cf1bf0537abb05987d9de8cd58f819c994c"
+    },
+    {
+      "bytes": 27110,
+      "path": "tests/native/test_ios_gate_controls.py",
+      "sha256": "b9067d2f1fb8801ef7522e9aea94ccff945209c7ba03bf67d4adade748c1e185"
+    },
+    {
+      "bytes": 20412,
+      "path": "tests/native/test_ios_history_page.py",
+      "sha256": "34c5aef116b0b46fb95309668512def96fd85f0541f6f79be846143420df267d"
+    },
+    {
+      "bytes": 23743,
+      "path": "tests/native/test_ios_logins.py",
+      "sha256": "e99df460ce804053a0e220991fb89cff909565f9fcf8ea9e2fd0eba265396bb5"
+    },
+    {
+      "bytes": 22420,
+      "path": "tests/native/test_ios_management.py",
+      "sha256": "c97d9efb1f0dd4782a89f553860f9e38bd9ad6f022876e623f69a0544988e439"
+    },
+    {
+      "bytes": 17995,
+      "path": "tests/native/test_ios_partials.py",
+      "sha256": "3f4906d0dcc40b2b41d15c4daff717a87a1df64bf083e05c8801d5b7e908fc56"
+    },
+    {
+      "bytes": 20343,
+      "path": "tests/native/test_ios_role_pages.py",
+      "sha256": "2e0d44466467951b764f1c1e25f14a09887a99ea4830e5f6f5286ef3bee3c230"
+    },
+    {
+      "bytes": 23837,
+      "path": "tests/native/test_ios_translation_drafts.py",
+      "sha256": "149d9af31996330927913844d1ca0eb869309cc88bd826c41341702f0978b081"
+    },
+    {
+      "bytes": 6242,
+      "path": "tests/native/test_login_inventory_reference.py",
+      "sha256": "f541fcd2749e36b41ca90a4a138f31fc18f718855509b100fc95d89b99ee3f48"
+    },
+    {
+      "bytes": 16087,
+      "path": "tests/native/test_macos_audio_profile.py",
+      "sha256": "acfd3c3d267415e972a618b16e22c43b053003c2b6d0fe394770e6dbe9f616bc"
+    },
+    {
+      "bytes": 18828,
+      "path": "tests/native/test_macos_content.py",
+      "sha256": "b641abc8fc5e2a89bfee1c3c319480bedc9f4fcd76d2bbb5e85f16cc18f83de4"
+    },
+    {
+      "bytes": 26600,
+      "path": "tests/native/test_macos_event_changes.py",
+      "sha256": "7c136496d0e9894019f4a81ab8d497d44e6dd5322a5e7e44dca0f4da27790237"
+    },
+    {
+      "bytes": 15520,
+      "path": "tests/native/test_macos_export.py",
+      "sha256": "a1caa5b9a66e34563c3711f5d0e89b88652aba76385994956d066718546790bb"
+    },
+    {
+      "bytes": 21315,
+      "path": "tests/native/test_macos_gate_controls.py",
+      "sha256": "8bc788e924a0a749c6a518fbedb6785172ef9ea7e9e46205b688ab61737bbe10"
+    },
+    {
+      "bytes": 19595,
+      "path": "tests/native/test_macos_history_page.py",
+      "sha256": "dcadd168c59dd2152a898baa924bd764bc314d76000bcbac424e83a9b479bfc8"
+    },
+    {
+      "bytes": 19957,
+      "path": "tests/native/test_macos_logins.py",
+      "sha256": "5e988858fd801012af4708f0b1a229851cfa530636a9f67bc1d4c6d96c13e65e"
+    },
+    {
+      "bytes": 21943,
+      "path": "tests/native/test_macos_management.py",
+      "sha256": "5df5a423e6835e2635cc91c932385c7ccf049f9825763b7a83f613c6b2542c8b"
+    },
+    {
+      "bytes": 18351,
+      "path": "tests/native/test_macos_partials.py",
+      "sha256": "b97c508603f5a85661c329133e6a7877c4308d24b19df45120d7c66f9738f2d5"
+    },
+    {
+      "bytes": 17372,
+      "path": "tests/native/test_macos_role_deadlines.py",
+      "sha256": "47fa63a6a1f23f5b1bbe5bae272bcec4ea1d659b5bf42ba42c0bcd1e62c4545b"
+    },
+    {
+      "bytes": 22334,
+      "path": "tests/native/test_macos_role_pages.py",
+      "sha256": "edb1ec89eb582b90423ae849aacd81964e7f23af192fe063ce1cc7aa0f9a5c6a"
+    },
+    {
+      "bytes": 27694,
+      "path": "tests/native/test_macos_translation_drafts.py",
+      "sha256": "f6e865bc7a6e0e4a69f5060e1f817815b8a53b33ebd5f98fe439c9755beb8f51"
+    },
+    {
+      "bytes": 18502,
+      "path": "tests/native/test_mobile_capture_gate.py",
+      "sha256": "f114f89fff1bb2363eb02aa324a4bd21bae00c8183341c318e66ec2b75a64ec4"
+    },
+    {
+      "bytes": 4964,
+      "path": "tests/native/test_mobile_directory_reference.py",
+      "sha256": "9df7625b8062f07e666911c65fddf64a67dcb8daad97d5cb6ae3d1c28ba24869"
+    },
+    {
+      "bytes": 5625,
+      "path": "tests/native/test_mobile_event_reference.py",
+      "sha256": "00c8d2504fe9eb5cfd649ac90213b4bf48d6d2d72b718cb089132d1cc4f2a742"
+    },
+    {
+      "bytes": 20032,
+      "path": "tests/native/test_mobile_idempotency.py",
+      "sha256": "75739536a3104853ea51ecab1c8e2ee212ca490513b9899a0cfc8ed81c4ce6ac"
+    },
+    {
+      "bytes": 4465,
+      "path": "tests/native/test_native_gate_reference.py",
+      "sha256": "ffe4e1ecccdafab51e4355559b7116fa5b21c0bc5b2b4570b05848e5fd23a191"
+    },
+    {
+      "bytes": 5806,
+      "path": "tests/native/test_session_management_reference.py",
+      "sha256": "c04027678364f8b3148be98542ee8bab9dd482450769992a849a3916c29e8d3f"
+    },
+    {
+      "bytes": 6304,
+      "path": "tests/native/test_transcript_content_reference.py",
+      "sha256": "5d131102b941d6008a57dff63daf7d0f5f616e73cf95c541368df665e851e156"
+    },
+    {
+      "bytes": 6666,
+      "path": "tests/native/test_translation_draft_reference.py",
+      "sha256": "fee5069bd427b5c1e17726c618092a161e44dbee1d17e5fd8e90ccf9bd4c2120"
+    },
+    {
+      "bytes": 15347,
+      "path": "tests/native/test_windows_audio_profile.py",
+      "sha256": "993267e79704691ac423afb8e9eed67f6d46e2d913557fa75c7ccc3f6a2db717"
+    },
+    {
+      "bytes": 18609,
+      "path": "tests/native/test_windows_content.py",
+      "sha256": "5ccb7fe0deec2683f94fee8163f37a3d2ae2dbb2a9996ffdb54c9b1a73a9f3a8"
+    },
+    {
+      "bytes": 24772,
+      "path": "tests/native/test_windows_event_changes.py",
+      "sha256": "a8657cd1d5a1f5bf7078e58fc2ce48a0f9cd6114a109445d2a6bbf4f52ae763a"
+    },
+    {
+      "bytes": 14312,
+      "path": "tests/native/test_windows_export.py",
+      "sha256": "7ec5d4f24e0dcc2b64b7c0de27b2faf71dd3ee839069e5355d91b3c61bb32ce2"
+    },
+    {
+      "bytes": 24720,
+      "path": "tests/native/test_windows_gate_controls.py",
+      "sha256": "70502661a655d21384dbab1ef0404d93b8f3c5e9ae56c3048c85da2a5b176b8e"
+    },
+    {
+      "bytes": 17849,
+      "path": "tests/native/test_windows_history_page.py",
+      "sha256": "b40148f52f2342bb653e1ce21a6865ddfe5752a3a0cf58b16f85ea80164b35dc"
+    },
+    {
+      "bytes": 27642,
+      "path": "tests/native/test_windows_logins.py",
+      "sha256": "c1536e5ebedafc8f31889a88fe008180f07e3a4ffb2dc741221c1b5cbbf6f87d"
+    },
+    {
+      "bytes": 21845,
+      "path": "tests/native/test_windows_management.py",
+      "sha256": "81ee38678a87b431db53d8c1d6f3bb5f4a8146dbdf5dfc9f2a0e44aaa6a97305"
+    },
+    {
+      "bytes": 18573,
+      "path": "tests/native/test_windows_partials.py",
+      "sha256": "9937f0e88ba3469e0104a3bc3b8390fe09586881ffb057881a6f38607a324ec4"
+    },
+    {
+      "bytes": 23606,
+      "path": "tests/native/test_windows_role_pages.py",
+      "sha256": "b1a2a07403aa829cc2ee205cddf453666cd27123148d6c495b32eb3373be9019"
+    },
+    {
+      "bytes": 29775,
+      "path": "tests/native/test_windows_translation_drafts.py",
+      "sha256": "f6d2676a1448bd8c4885620e1ecfd7fd674bed541dd4ac65c8197195569c3339"
+    },
+    {
+      "bytes": 4809,
+      "path": "tests/native/transcript_content_reference.py",
+      "sha256": "a64d43ad080bb4944e1ff7e6bfad40aab6abea60053108e1d1d0161635b613ff"
+    },
+    {
+      "bytes": 4422,
+      "path": "tests/native/translation_draft_reference.py",
+      "sha256": "ef30d35fdd72d1496fa3a3b68f67861a0028d1e8f705f7c166d823b0de69312a"
+    },
+    {
+      "bytes": 25792,
+      "path": "tests/supply_chain/test_declarations.py",
+      "sha256": "7896276bdeb32026624fdb9a433075aff9fe0ca0e995eb01017d3ee9a9f75900"
+    },
+    {
+      "bytes": 14543,
+      "path": "tests/supply_chain/test_install_plan.py",
+      "sha256": "51a14f74a8e68b75302969ff83ac162dcbaad7d6c966ccbcda90882f8e81a48c"
+    },
+    {
+      "bytes": 7805,
+      "path": "tests/supply_chain/test_integration.py",
+      "sha256": "a8136f9cd599f89520301f2dadbc5d2858cab3d0313e7e2a1378a9852ceeb7f9"
+    },
+    {
+      "bytes": 4079,
+      "path": "tests/supply_chain/test_packaging_guards.py",
+      "sha256": "1d53d0ea21649ead0ddf439c6aaf646ef0cf38aadeaa398915ede33cb2b6002e"
+    },
+    {
+      "bytes": 4996,
+      "path": "tests/supply_chain/test_source_files.py",
+      "sha256": "d197084634568ff7766b9cf010b91a8f572ac29c97ef11aefd1ebe3df6cb01ea"
+    },
+    {
+      "bytes": 21733,
+      "path": "tests/supply_chain/test_verify.py",
+      "sha256": "f928cf75cba5ceceb24ab724cdd3ea8baa33bd65d3ae40f87e9253cf2d89bd93"
+    },
+    {
+      "bytes": 30589,
+      "path": "tests/web/account-security.test.mjs",
+      "sha256": "c055b8c85c7d08b71cc95dd616294fc2d5dcc696c4c798e11e807a6c178057fc"
+    },
+    {
+      "bytes": 10613,
+      "path": "tests/web/audio-profile.test.mjs",
+      "sha256": "eff0c170cf2d432dcc77a4995185327a1c97dfc789db42f8875bf44daa187c44"
+    },
+    {
+      "bytes": 30355,
+      "path": "tests/web/capture-gate.test.mjs",
+      "sha256": "634bfe19b816579936e9bc68b79a384fb73b3e1738f655e0417c85e4b95779e3"
+    },
+    {
+      "bytes": 15365,
+      "path": "tests/web/core.test.mjs",
+      "sha256": "0e2a260c08ed4af5ccc65bb32d90a5821164716bf4e918ed5bffd5a76b46b77c"
+    },
+    {
+      "bytes": 20490,
+      "path": "tests/web/draft-translation.test.mjs",
+      "sha256": "0b617d20d8b7284c2621f71446aebc534318e344131ea80e7b6986374d67588d"
+    },
+    {
+      "bytes": 24470,
+      "path": "tests/web/history-page.test.mjs",
+      "sha256": "c8c89ab897354ed5b483e3446440e878212f57439df2bbf2bcbada2298232ac3"
+    },
+    {
+      "bytes": 23593,
+      "path": "tests/web/input-diagnostics.test.mjs",
+      "sha256": "31153a33bcfc781cf4043808a3e53e6b449e1095c9f1ae7a0c021ad64321d339"
+    },
+    {
+      "bytes": 26163,
+      "path": "tests/web/login-inventory.test.mjs",
+      "sha256": "484f3d5bd52a7b8a6d40af2d4d0ad16f28b4055a30bbbc4103d3c7465d51052c"
+    },
+    {
+      "bytes": 11140,
+      "path": "tests/web/management-directory-pages.test.mjs",
+      "sha256": "b983ece8886bf031fe091227792240c63df405714e9edaf033c59ef5e789d0ac"
+    },
+    {
+      "bytes": 29247,
+      "path": "tests/web/management-directory-panel.test.mjs",
+      "sha256": "4234f9da2c3465fdb45ac8018302819982c057f037a0a9b0387ec9be54eed652"
+    },
+    {
+      "bytes": 31985,
+      "path": "tests/web/management-panel.test.mjs",
+      "sha256": "d9a2bdd84a675775875a405be492ad913403e1bf0a131f2b2e9d3617a655df50"
+    },
+    {
+      "bytes": 30359,
+      "path": "tests/web/transcript-manager.test.mjs",
+      "sha256": "4ccf646891b68930dda4d2ccf694d67111756e6f65fe28418090804e781f0dab"
+    },
+    {
+      "bytes": 32478,
+      "path": "tests/web/workbench-integration.test.mjs",
+      "sha256": "10d485c73fd5adc68d6fb03736bfa4a7dca9a104cbf3ee495ae8a308dcde1759"
+    },
+    {
+      "bytes": 11872,
+      "path": "tooling/bootstrap_environment.py",
+      "sha256": "b5ab632b425b9812b7336b153fb616d2bd651853cda74581312ed09df1ea98f8"
+    },
+    {
+      "bytes": 1604,
+      "path": "tooling/build.mjs",
+      "sha256": "ce7c42547d6a6e4fca9f535bdae216ac5ce38a6a252a137c581cb8ba623d8116"
+    },
+    {
+      "bytes": 3445,
+      "path": "tooling/code-check.mjs",
+      "sha256": "52edcc1decba915e3f2823ed832ef7eddf377f5179ae4ce3c1d7bbc676cad9cd"
+    },
+    {
+      "bytes": 3790,
+      "path": "tooling/dependency_inventory.py",
+      "sha256": "4bdcc680a6e24fc8e4f4a8a55092db083fcec49b7027ae16736e99332ad83037"
+    },
+    {
+      "bytes": 2345,
+      "path": "tooling/evaluate_offline.py",
+      "sha256": "1efa7fb8c664736fd1fc1bdcd6f89cc9aab9b89f1ed1ad927198a1bdf5198eb6"
+    },
+    {
+      "bytes": 14536,
+      "path": "tooling/model_preflight.py",
+      "sha256": "3a1dcc8acb3f53fa83120f16c718cfc42944cef99aa05013bcc8e7f4810f76a6"
+    },
+    {
+      "bytes": 6127,
+      "path": "tooling/offline_evaluation/input_files.py",
+      "sha256": "ecf4df100ec54c682f8c6812af90bf4e62feb989467ac5ee75b5e1331264e1b6"
+    },
+    {
+      "bytes": 5802,
+      "path": "tooling/offline_evaluation/metrics.py",
+      "sha256": "7297b878780fb89a6307259f7800fd8def7e79da58a19da1cf9ff079572855a5"
+    },
+    {
+      "bytes": 10201,
+      "path": "tooling/offline_evaluation/report.py",
+      "sha256": "b761fec61231b43e28126b7ca7cce5e448af21a603052b075e958df4b649dad8"
+    },
+    {
+      "bytes": 12121,
+      "path": "tooling/offline_evaluation/schema.py",
+      "sha256": "c8804a6566b6ed7fc243bdd39f58f6a500863ce0a106aa8d73b9d3001ae848de"
+    },
+    {
+      "bytes": 6711,
+      "path": "tooling/package_sources.py",
+      "sha256": "102ad917c768134a73fd226667326fc9aaf8083322c3e5098782214801acb5f6"
+    },
+    {
+      "bytes": 37492,
+      "path": "tooling/remediation_handoff.py",
+      "sha256": "280f0535d0d3bfd6238469350417cab19f9724b65fff57b0c817672d9288e977"
+    },
+    {
+      "bytes": 7551,
+      "path": "tooling/run_local.py",
+      "sha256": "d4ce01df2a00853291dea86e99be47f4ac6f4acca8ee4d516a982054f41854e4"
+    },
+    {
+      "bytes": 365,
+      "path": "tooling/runtime_policy.py",
+      "sha256": "48bebe3baace3659f03e4ef638af49ea8d77fd4f597fcca3597f6331ed877053"
+    },
+    {
+      "bytes": 4346,
+      "path": "tooling/supply_chain/archive.py",
+      "sha256": "5d6e74832b000529fdb431e634e7ee79a0be88c5b6bf2a9fa141b2eb50a5256b"
+    },
+    {
+      "bytes": 26113,
+      "path": "tooling/supply_chain/declarations.py",
+      "sha256": "561e83eea85b1ef52aeaf18c9f9f2f56cfc681e9fc02b08ff542160ba53adacc"
+    },
+    {
+      "bytes": 7311,
+      "path": "tooling/supply_chain/install_plan.py",
+      "sha256": "4fbab47150ec70b0a41f4393249fc8c520144f309bf67ce182d9f34af0469130"
+    },
+    {
+      "bytes": 4075,
+      "path": "tooling/supply_chain/source_files.py",
+      "sha256": "c1b9c618d3fc01a4d3496f4f17b73d21567ee93c4332349e3643fd92a2a481f0"
+    },
+    {
+      "bytes": 21683,
+      "path": "tooling/supply_chain/verify.py",
+      "sha256": "b9236e6676f69476e631e904f4c2aff17889f2c53a0875a2562097931654852a"
+    },
+    {
+      "bytes": 67590,
+      "path": "tooling/update_implementation_ledger.py",
+      "sha256": "8915d1b1fed9c0a92ee23d841b15633927e5f0fdabe21447df39dd4667bfa69a"
+    },
+    {
+      "bytes": 41006,
+      "path": "tooling/update_remediation_status.py",
+      "sha256": "1f3988f68dedbaa2b05879ab7662f9160fb18e82b0d518856467727241ce2dc3"
+    },
+    {
+      "bytes": 3369,
+      "path": "tooling/verify_source_archive.py",
+      "sha256": "f594f17c43d9dde787c8f283677a73ee74d585b030b078d8aae2b844b3576395"
+    }
+  ],
+  "freshness": "Exact selected input/source byte fingerprints and exact current official builder documents; no wall-clock expiry or whole-workspace atomicity claim.",
+  "gate_categories": {
+    "code_work": "Remaining implementation or architecture work; code-only preparation may continue within assigned scope.",
+    "evidence_maintenance": "Keep official mappings and evidence current; this is not independent acceptance or security certification.",
+    "external_evidence": "Operator-reviewed artifacts, assets, platform/provider evidence or independent review remain outstanding.",
+    "future_scope": "Later release scope is postponed; it remains visible and is not represented as runtime-blocked code.",
+    "native_build_authorization": "Later compiler/SDK/platform validation needs separate authorization and a suitable environment.",
+    "policy_decision": "Product, privacy, commercial, legal or scope rules remain to be decided by their owners.",
+    "runtime_authorization": "Later runtime observation needs a separate explicit authorization; this report grants none."
+  },
+  "gate_category_counts": {
+    "code_work": 21,
+    "evidence_maintenance": 1,
+    "external_evidence": 22,
+    "future_scope": 5,
+    "native_build_authorization": 13,
+    "policy_decision": 22,
+    "runtime_authorization": 26
+  },
+  "gate_count_semantics": "nonexclusive distinct task membership per category; overlapping counts must not be summed as thirty tasks",
+  "inputs": [
+    {
+      "bytes": 711,
+      "path": "package.json",
+      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+    },
+    {
+      "bytes": 2059,
+      "path": "artifacts/code-check/summary.json",
+      "sha256": "1f7d64419f434ca1df5943c7e0563551fc228795e8d595579a7c78e632e7e6a2"
+    },
+    {
+      "bytes": 18291,
+      "path": "artifacts/dependency-inventory.json",
+      "sha256": "98594626cfea7aa4e3c53836e999d9eacfdd3d2e78bef5bf64942b73e62e0606"
+    },
+    {
+      "bytes": 49820,
+      "path": "docs/remediation-status.json",
+      "sha256": "9d232a34e6d817c0f7c9da222b83015716c8e1dee363341eb57b1ad0897813f5"
+    },
+    {
+      "bytes": 198318,
+      "path": "docs/implementation-ledger.json",
+      "sha256": "434acd7fdebf610a9ddaa07b2866feccf0356d1e3ba8ba1609f3ba818cd6461a"
+    },
+    {
+      "bytes": 69881,
+      "path": "docs/requirements/requirements.json",
+      "sha256": "b1989e233bffcc0e298fca97521d4346a0f38411e5f510ad03b52880338f82a1"
+    }
+  ],
+  "inventory_claim": "zero conflicts in the supplied declaration inventory; listed declaration hashes match; no installed/transitive/license/CVE/authenticity claim",
+  "kind": "evidence-bound-remediation-handoff",
+  "limitations": [
+    "Only six declared inputs, generator contracts and mapped evidence paths are covered; unselected files and extra private data are outside this report.",
+    "Input caching plus a final selected-file reread detects observed changes best-effort; there is no atomic global filesystem snapshot or multi-file publication transaction.",
+    "Source fingerprints are integrity comparisons, not authenticity, legal/license approval, CVE review, KMS/signature proof or an independent full-path security audit.",
+    "Fixture/source assertions are not real microphone/audio, browser/device, model quality, P95/capacity, actual installation, native ABI/SDK/compiler or product acceptance evidence.",
+    "Gate classifications are overlapping remaining-work metadata and plain-text preparation; they execute nothing, request no approval and grant no present or future permission.",
+    "All thirty tasks remain visible, all ninety-eight requirements remain unaccepted and objective_complete remains false."
+  ],
+  "native_compilation_verified": false,
+  "objective_complete": false,
+  "permissions": {
+    "automatic_execution_allowed": false,
+    "browser_start_allowed": false,
+    "future_continue_grants_permission": false,
+    "installation_allowed": false,
+    "model_load_allowed": false,
+    "native_compilation_allowed": false,
+    "network_allowed": false,
+    "service_start_allowed": false
+  },
+  "phase": "code-build-only",
+  "product_acceptance": "not_evaluated",
+  "product_requirements_accepted": 0,
+  "remaining_task_count": 30,
+  "requirement_count": 98,
+  "requirement_ids": [
+    "CAP-001",
+    "CAP-002",
+    "CAP-003",
+    "CAP-004",
+    "CAP-005",
+    "CAP-006",
+    "CAP-007",
+    "CAP-008",
+    "CAP-009",
+    "CAP-010",
+    "SES-001",
+    "SES-002",
+    "SES-003",
+    "SES-004",
+    "SES-005",
+    "SES-006",
+    "SES-007",
+    "SES-008",
+    "LANG-001",
+    "LANG-002",
+    "LANG-003",
+    "LANG-004",
+    "LANG-005",
+    "RT-001",
+    "RT-002",
+    "RT-003",
+    "RT-004",
+    "RT-005",
+    "RT-006",
+    "RT-007",
+    "UI-001",
+    "UI-002",
+    "UI-003",
+    "UI-004",
+    "EXT-001",
+    "EXT-002",
+    "EXT-003",
+    "EXT-004",
+    "EXT-005",
+    "DSK-001",
+    "DSK-002",
+    "DSK-003",
+    "DSK-004",
+    "MOB-001",
+    "MOB-002",
+    "MOB-003",
+    "MOB-004",
+    "INT-001",
+    "API-001",
+    "API-002",
+    "API-003",
+    "API-004",
+    "API-005",
+    "API-006",
+    "API-007",
+    "API-008",
+    "AUTH-001",
+    "AUTH-002",
+    "AUTH-003",
+    "AUTH-004",
+    "AUTH-005",
+    "AUTH-006",
+    "DATA-001",
+    "DATA-002",
+    "DATA-003",
+    "DATA-004",
+    "DATA-005",
+    "DATA-006",
+    "MOD-001",
+    "MOD-002",
+    "MOD-003",
+    "MOD-004",
+    "MOD-005",
+    "OPS-001",
+    "OPS-002",
+    "OPS-003",
+    "OPS-004",
+    "OPS-005",
+    "SEC-001",
+    "SEC-002",
+    "SEC-003",
+    "SEC-004",
+    "SEC-005",
+    "BILL-001",
+    "BILL-002",
+    "BILL-003",
+    "BILL-004",
+    "BILL-005",
+    "PACK-001",
+    "PACK-002",
+    "PACK-003",
+    "PACK-004",
+    "PACK-005",
+    "QA-001",
+    "QA-002",
+    "QA-003",
+    "QA-004",
+    "QA-005"
+  ],
+  "schema_version": 1,
+  "source_fingerprint": "ad3c644d7c151afbf047258752f33a24aa70f89ecd9aa55cac65d15eacc3f346",
+  "summary_generated_at_observation": "2026-12-02T23:44:40.093Z",
+  "task_count": 30,
+  "tasks": [
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "依据现有锁、已装metadata及Python wrapper/ASGI接口表面静态核对，精确对齐17.4与2.0.3；不是扩大版本范围。",
+      "current_state": "源码声明已修复，运行兼容待验",
+      "evidence_paths": [
+        "services/api/requirements.txt",
+        "services/inference-worker/requirements.txt",
+        "tests/supply_chain/test_integration.py",
+        "tests/supply_chain/test_declarations.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "runtime_authorization",
+        "external_evidence"
+      ],
+      "id": "T01",
+      "next_code_or_prep_step": "Prepare a compatibility checklist for pinned wrappers, native ABI and clean-environment evidence; retain the unresolved runtime boundary.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "原生ABI、真实模型、网络握手及干净环境安装没有执行；不证明全部传递依赖/漏洞/许可。",
+      "runtime_verified": false,
+      "title": "解决两个声明/pin冲突"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "默认只读exact-lock plan；显式执行和独立安装许可、manifest pin、本地wheel逐字节hash匹配、隔离新环境、无index/解析/源码构建。",
+      "current_state": "计划/门禁源码已修复，真实工件与安装待验",
+      "evidence_paths": [
+        "tooling/bootstrap_environment.py",
+        "tooling/supply_chain/install_plan.py",
+        "tests/supply_chain/test_install_plan.py",
+        "config/python-artifacts.example.json"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T02",
+      "next_code_or_prep_step": "Prepare an operator-review checklist for the exact wheel manifest, provenance and installation profile; keep installation postponed.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "未准备或核验真实operator-reviewed wheel清单/工件，也未真实安装；候选Windows CPython3.12/amd64 profile需实际批准与运行验证。",
+      "runtime_verified": false,
+      "title": "锁定安装与hash来源"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "显式online+独立开关默认关闭；观察前缀/最大等待候选每段最多4次、1秒间隔，仅竞争空闲MT且final优先；独立易失草稿绑定当前source revision，final/撤权/结束清除，不进入历史/导出/计费。Web/扩展安全标签与metadata/WS乱序回归已接。0.32补四端原生独立草稿集合与机器快译可修订标签；精确绑定当前原文source_revision/时间/字面前缀，全部候选先验证再过滤，全量定稿优先，Stop/遗漏/完成与整理清除，不改partial未翻译和定稿。实际快照易失布尔包含partials OR drafts，Windows本地drain后手动快照复活草稿已抑制。81原生源码/参考+8oracle+6无socketAPI+2wire共97新方法，不新增模型请求。",
+      "current_state": "六端候选草稿显示部分源码已补，稳定语义/质量/原生验收待补",
+      "evidence_paths": [
+        "contracts/draft-translation-v1.md",
+        "services/api/draft_candidates.py",
+        "services/api/draft_translation.py",
+        "services/api/online_pipeline.py",
+        "services/api/streaming.py",
+        "services/api/events.py",
+        "packages/session-state/src/event-feed.mjs",
+        "apps/web/src/app.mjs",
+        "apps/chrome-extension/src/caption-feed.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "tests/api/test_draft_candidates.py",
+        "tests/api/test_draft_translation.py",
+        "packages/session-state/test/translation-drafts.test.mjs",
+        "tests/web/draft-translation.test.mjs",
+        "tests/extension/draft-translation.test.mjs",
+        "contracts/native-translation-drafts-v1.md",
+        "apps/windows/Native/TranslationDraft.cs",
+        "apps/windows/Native/CaptionProjection.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/TranslationDraft.swift",
+        "apps/macos/Sources/CaptionProjection.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "apps/macos/Sources/App.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/TranslationDraft.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/CaptionProjection.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeStream.kt",
+        "apps/ios/Sources/TranslationDraft.swift",
+        "apps/ios/Sources/CaptionProjection.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/native/test_windows_translation_drafts.py",
+        "tests/native/test_macos_translation_drafts.py",
+        "tests/native/test_android_translation_drafts.py",
+        "tests/native/test_ios_translation_drafts.py",
+        "tests/native/translation_draft_reference.py",
+        "tests/native/test_translation_draft_reference.py",
+        "tests/api/test_native_translation_draft_contract.py",
+        "tests/boundaries/native-translation-draft-wire.test.mjs",
+        "tests/boundaries/native_translation_draft_wire_fixture.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T03",
+      "next_code_or_prep_step": "Specify model-confirmed stable semantics and independent fast/quality scheduling, then add pure boundary cases before any quality measurement.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "观察前缀不等于模型确认stable/语义单元；原生草稿UI源码现已补，但四端编译/真机/可访问性与生命周期验收未执行；独立快/质量模型层、真实质量/P95/吞吐及公平性仍未验/未齐。已运行草稿不可抢占，final可能等它结束；不能标产品完成。",
+      "runtime_verified": false,
+      "title": "稳定前缀/最大等待快译"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "新增默认关闭且双向协商的same-lease-v1，仅同连接/同租约/同epoch保留原识别上下文；2秒/100帧/32000采样、每连接最多3次，客户端复用原缓存字节，future帧不接纳不计费、重复帧不重复计费，ACK后完成，撤权与期限二次检查；20门控+18无socket集成+20JS模拟+2跨语言测试。",
+      "current_state": "同连接同租约补帧部分源码已补，断线与跨重启恢复待补",
+      "evidence_paths": [
+        "contracts/same-lease-audio-replay-v1.md",
+        "services/api/same_lease_replay.py",
+        "services/api/settings.py",
+        "services/api/streaming.py",
+        "services/api/app.py",
+        "packages/stream-client/src/stream-client.mjs",
+        "apps/web/src/capture-stream.mjs",
+        "apps/chrome-extension/src/offscreen-core.mjs",
+        "tests/api/test_same_lease_replay.py",
+        "tests/api/test_gap_replay_integration.py",
+        "packages/stream-client/test/gap-replay.test.mjs",
+        "tests/boundaries/gap-replay-wire.test.mjs",
+        "tests/boundaries/gap_replay_wire_fixture.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T04",
+      "next_code_or_prep_step": "Design explicit reconnect, cross-epoch recovery and native replay contracts with bounded loss and ownership semantics.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "不支持断线重连、30秒恢复窗口、跨进程/跨epoch/租约交接、持久原音或无损恢复；原生四端尚未接入且仍not_built。WebSocket本身有序可靠，本批只验证应用层故意漏帧夹具；真实网络/音源/性能与恢复体验未验，不能称T04已完成。",
+      "runtime_verified": false,
+      "title": "音频续接/gap/重放"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "固定cav1-pcm16le-mono16k-v1七字段descriptor；六端显式请求并在ready/上传前严格校验，旧客户端省略保持兼容、不匹配无自动降级；服务端未知/畸形配置先于supersede/lease/provider拒绝，reap后重新授权。只读各端实际处理链说明，不修改DSP/采集设置，不把输出16k当硬件证明。24API+20共享+14浏览器+80原生源码/参考+10oracle+2跨协议共150新方法，保现有数值观察/重放/续签/计费。",
+      "current_state": "六端输出配置协商与处理链说明源码已补，完整DSP/诊断待补",
+      "evidence_paths": [
+        "contracts/audio-output-profile-v1.md",
+        "contracts/numeric-input-diagnostics-v1.md",
+        "services/api/audio_profiles.py",
+        "services/api/streaming.py",
+        "services/api/app.py",
+        "packages/audio/src/audio-profile.mjs",
+        "packages/stream-client/src/audio-profile.mjs",
+        "packages/stream-client/src/stream-client.mjs",
+        "tooling/build.mjs",
+        "apps/chrome-extension/build.mjs",
+        "apps/web/src/shared/audio-profile.mjs",
+        "apps/chrome-extension/src/shared/audio-profile.mjs",
+        "apps/web/src/capture-stream.mjs",
+        "apps/web/src/app.mjs",
+        "apps/chrome-extension/src/offscreen-core.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "apps/windows/Native/AudioOutputProfile.cs",
+        "apps/windows/Native/AudioStream.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/AudioOutputProfile.swift",
+        "apps/macos/Sources/NativeStream.swift",
+        "apps/macos/Sources/App.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/AudioOutputProfile.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeStream.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/AudioOutputProfile.swift",
+        "apps/ios/Sources/NativeTrack.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/api/test_audio_profiles.py",
+        "packages/audio/test/audio-profile.test.mjs",
+        "packages/stream-client/test/audio-profile.test.mjs",
+        "tests/web/audio-profile.test.mjs",
+        "tests/extension/audio-profile.test.mjs",
+        "tests/native/audio_profile_reference.py",
+        "tests/native/test_audio_profile_reference.py",
+        "tests/native/test_windows_audio_profile.py",
+        "tests/native/test_macos_audio_profile.py",
+        "tests/native/test_android_audio_profile.py",
+        "tests/native/test_ios_audio_profile.py",
+        "tests/boundaries/audio-profile-wire.test.mjs",
+        "tests/boundaries/audio_profile_wire_fixture.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T05",
+      "next_code_or_prep_step": "Specify bounded DSP and layered diagnostics separately from output-format negotiation, including privacy and low-speech fallback cases.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "这只是output_format_only_not_capture_attestation，不是可调声学前处理profile或完整分层诊断。神经VAD、统一降噪/增益/频段、低频/弱语音兜底、原生同等诊断、网络ASR/MT层诊断、演练隔离/同意TTL回听仍未齐；原生未编译/词法parser/真实声学质量和平台验收未验。浏览器权限准备/有限preflight缓存可能先于ready，门禁保证不上传而非全局物理源后启；T05仍部分完成，不能称产品验收通过。",
+      "runtime_verified": false,
+      "title": "版本化音频profile与分层诊断"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "本批不创建原音缓存或模型调用。",
+      "current_state": "待代码及隐私规则",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization"
+      ],
+      "id": "T06",
+      "next_code_or_prep_step": "Draft the consent, role, memory budget and TTL contract for three-stage short replay before implementing a pure cache state machine.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "capture角色受控短缓存、原始/处理/实际模型输入及回听、TTL/同意政策未齐。",
+      "runtime_verified": false,
+      "title": "三阶段短回听与TTL"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "新增独立版本capture-gate，owner/controller可在idle且全部音轨ended后暂停/恢复新音轨准入；CAS与确认、到期/时长不延长，恢复不自动开源不复用旧流。创建含幂等重放在health前及事务内双重拦截；最终快照只mask capture保read/control。Web/扩展显式控制，四端实际选择快照与启动拒绝保护；24API+14Web+17Worker+14panel+24原生源码/参考+8oracle+2跨协议共103新方法，扩展present租户不匹配投影前拒绝专项修复。0.29另补四端原生显式Load/动作/确认/Save/Cancel与read+control接口，128KiB/4096B专用流式JSON，独立300秒加载基线；冲突/不确定/成功均需Reload，恢复不授capture且POST前/回执后切断旧采集缓存，真实GET才能重验。四端81源码/参考+8生命周期oracle+6无socketBearer契约共95新方法；iOS全部音轨ended提示缺口定点修复，Windows角色帮助纠正controller仅read+control。",
+      "current_state": "六端停止后新音轨准入暂停源码已补，运行中暂停/交接/平台验收待补",
+      "evidence_paths": [
+        "contracts/capture-admission-gate-v1.md",
+        "services/api/capture_gate.py",
+        "services/api/app.py",
+        "apps/web/src/capture-gate.mjs",
+        "apps/web/src/management-panel.mjs",
+        "apps/web/src/app.mjs",
+        "apps/web/src/core.mjs",
+        "apps/chrome-extension/src/capture-gate.mjs",
+        "apps/chrome-extension/src/capture-gate-panel.mjs",
+        "apps/chrome-extension/src/worker-core.mjs",
+        "apps/chrome-extension/src/messages.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "apps/windows/Native/WorkspaceDirectory.cs",
+        "apps/macos/Sources/WorkspaceDirectory.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/WorkspaceDirectory.kt",
+        "apps/ios/Sources/WorkspaceDirectory.swift",
+        "apps/ios/Sources/CaptionProjection.swift",
+        "tests/api/test_capture_gate.py",
+        "tests/web/capture-gate.test.mjs",
+        "tests/extension/capture-gate-worker.test.mjs",
+        "tests/extension/capture-gate-panel.test.mjs",
+        "tests/native/capture_gate_reference.py",
+        "tests/native/test_capture_gate_reference.py",
+        "tests/native/test_desktop_capture_gate.py",
+        "tests/native/test_mobile_capture_gate.py",
+        "tests/boundaries/capture-gate-wire.test.mjs",
+        "tests/boundaries/capture_gate_wire_fixture.py",
+        "contracts/native-capture-gate-controls-v1.md",
+        "apps/windows/Native/CaptureGate.cs",
+        "apps/windows/Native/ApiClient.cs",
+        "apps/windows/CaptureGatePanel.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/windows/SessionManagementPanel.cs",
+        "apps/macos/Sources/CaptureGate.swift",
+        "apps/macos/Sources/CaptureGateModel.swift",
+        "apps/macos/Sources/App.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/CaptureGate.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/CaptureGatePanel.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/CaptureGate.swift",
+        "apps/ios/Sources/CaptureGateModel.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/native/test_windows_gate_controls.py",
+        "tests/native/test_macos_gate_controls.py",
+        "tests/native/test_android_gate_controls.py",
+        "tests/native/test_ios_gate_controls.py",
+        "tests/native/native_gate_reference.py",
+        "tests/native/test_native_gate_reference.py",
+        "tests/api/test_native_capture_gate_contract.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T07",
+      "next_code_or_prep_step": "Define live pause, controller handoff and complete CAS/event transitions; cover stop, expiry and reconnect transitions with fixtures.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "仅new_tracks_only/stop-first准入门，不是运行中暂停/强停其他采集者/无损续录或完整状态机。原生Pause/Resume准入控制UI源码现已补齐，但四端编译/真机/可访问性/后台/权限/网络验收未执行；控制权交接、完整CAS/SDK/事件状态、30秒断线跨进程恢复仍未齐。Android既有OS权限弹窗可先于fresh读取，保证不创建音轨/录音而非阻止全部权限请求；真实平台/网络/多端竞态未验，原生not_built，T07仍部分完成，不能称产品验收通过。",
+      "runtime_verified": false,
+      "title": "完整状态机/交接与SDK规则"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "Android/iOS已补八组合受控export与系统提供者保存源码；扩展现补独立Worker/侧栏导出、fresh read+export/expiry、8MiB/32KiB顺序分块、60秒票据/5秒许可、提交前重验及一次性销毁，无新增downloads权限或正文存储。54项扩展mock专项与原生源码/参考证据，不是实际保存验收。",
+      "current_state": "导出入口源码已补，真实平台验收待补",
+      "evidence_paths": [
+        "apps/android/app/src/main/java/local/cantonese/caption/TranscriptExport.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/TranscriptExport.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/native/test_android_export.py",
+        "tests/native/test_ios_export.py",
+        "contracts/extension-transcript-export-v1.md",
+        "apps/chrome-extension/src/transcript-export.mjs",
+        "apps/chrome-extension/src/export-panel.mjs",
+        "apps/chrome-extension/src/worker-core.mjs",
+        "apps/chrome-extension/src/messages.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "tests/extension/export-worker.test.mjs",
+        "tests/extension/export-panel.test.mjs",
+        "tests/extension/export-integration.test.mjs"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "runtime_authorization",
+        "native_build_authorization",
+        "external_evidence"
+      ],
+      "id": "T08",
+      "next_code_or_prep_step": "Prepare the real extension and mobile file-provider validation matrix for cancel, overwrite, callback, expiry and saved-copy boundaries.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "扩展真实Chrome/worker休眠/下载偏好/FSA与Blob阻止策略、文件提供者/覆盖/取消/回调未验；移动SDK编译与提供者真实权限/文件系统未验。iOS仅Save后有protected短缓存，扩展与系统提供者副本均不可保证原子撤回，不能称T08产品验收通过。",
+      "runtime_verified": false,
+      "title": "移动与扩展导出"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "Windows/macOS已补独立owner历史/机器稿只读、人工稿changed-only CAS和literal检索入口；专用8MiB/15秒流式传输含fresh授权预检，当前401优先于取消、同会话已知撤权同步清历史/草稿；409保留草稿和版本并要求显式Reload，不自动重试。20Win+20Mac源码/参考、10独立oracle及8无socketASGI通过。Android/iOS现另补独立同等内容入口，owner+read历史/检索与保存额外edit分离；64KiB编码JSON预检、8MiB响应与前后fresh授权、loaded baseline/nonce绑定、后台/Start清理；20Android+20iOS源码/参考及7无socketAPI边界通过。扩展现补独立Worker/侧栏历史、人审CAS与literal检索，5分钟内存load token、前后fresh owner/read及保存额外edit、64KiB请求/8MiB响应；24Worker+22panel+11模块集成+8宿主共65项Node回归通过，当前撤权先于取消、旧取消错误不清后继草稿，无新增权限或正文存储。六端现接版本化keyset历史分页：每页机器/人工各20条、独立前后翻页、同片段SHA256历史版本绑定，变化409不混页；latest_human_edit独立编辑基线，翻页保草稿、保存后作废旧pin，旧unpaged接口兼容。20API+8独立oracle+20Web+24扩展+四端各20源码/参考+2跨协议测试通过。",
+      "current_state": "六端内容入口与版本化分页源码已补，平台验收待补",
+      "evidence_paths": [
+        "contracts/desktop-transcript-content-v1.md",
+        "services/api/content.py",
+        "apps/windows/Native/TranscriptContent.cs",
+        "apps/windows/Native/ApiClient.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/TranscriptContent.swift",
+        "apps/macos/Sources/TranscriptContentModel.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "apps/macos/Sources/App.swift",
+        "tests/native/test_windows_content.py",
+        "tests/native/test_macos_content.py",
+        "tests/native/transcript_content_reference.py",
+        "tests/native/test_transcript_content_reference.py",
+        "tests/api/test_desktop_content_contract.py",
+        "contracts/mobile-transcript-content-v1.md",
+        "apps/android/app/src/main/java/local/cantonese/caption/TranscriptContent.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/TranscriptContentPanel.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/TranscriptContent.swift",
+        "apps/ios/Sources/TranscriptContentModel.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/native/test_android_content.py",
+        "tests/native/test_ios_content.py",
+        "tests/api/test_mobile_content_contract.py",
+        "contracts/extension-transcript-content-v1.md",
+        "apps/chrome-extension/src/transcript-content.mjs",
+        "apps/chrome-extension/src/content-panel.mjs",
+        "apps/chrome-extension/src/messages.mjs",
+        "apps/chrome-extension/src/worker-core.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "tests/extension/content-worker.test.mjs",
+        "tests/extension/content-panel.test.mjs",
+        "tests/extension/content-integration.test.mjs",
+        "tests/extension/content-host.test.mjs",
+        "contracts/transcript-history-pages-v1.md",
+        "services/api/history_pages.py",
+        "apps/web/src/history-page.mjs",
+        "tests/web/history-page.test.mjs",
+        "tests/extension/history-page.test.mjs",
+        "tests/api/test_history_pages.py",
+        "tests/native/history_page_reference.py",
+        "tests/native/test_history_page_reference.py",
+        "tests/native/test_windows_history_page.py",
+        "tests/native/test_macos_history_page.py",
+        "tests/native/test_android_history_page.py",
+        "tests/native/test_ios_history_page.py",
+        "tests/boundaries/history_page_wire_fixture.py",
+        "tests/boundaries/history-page-wire.test.mjs"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "runtime_authorization",
+        "native_build_authorization",
+        "external_evidence"
+      ],
+      "id": "T09",
+      "next_code_or_prep_step": "Prepare large-history, continuous-edit conflict, accessibility and platform-editor cases while retaining current pagination limitations.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "扩展真实Chrome/Worker休眠/权限、编辑器与DOM布局尚未验证；新版有界历史分页已有六端源码；旧服务/无分页模式仍仅兼容200行，非冻结快照保存，持续修订会冲突并要求显式重载，实际大历史/并发性能待验；字面检索仍每页50行有界offset。四端原生仍not_built，真实解码/并发/WPF/AppKit/UIKit/Android编辑器、键盘/权限/后台/可访问性未验，不能称T09或全产品完成。",
+      "runtime_verified": false,
+      "title": "原生历史/人工编辑/检索"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "扩展与四端原生现补会话owner角色授权/撤销、术语继承/空覆盖及有效future_segments策略、留存CAS/到期元数据读取；1MiB流式响应含授权预检、64KiB请求、独立身份/卡片版本/nonce与显式确认，409和不确定保存保草稿并要求Reload不重试；过期策略GET不读正文，立即到期的成功POST保只读回执并清内容/export。24Worker+24panel+10模块集成+四端各20源码/参考+10oracle+13API+2跨协议共163新增方法。0.33补成员/角色opt-in只读版本绑定分页与Web显式Load/Previous/Next，20行当前页/稀疏rowid游标/SHA目录pin；授权先于查询校验，同一只读快照，过期判断不补写，无查询旧接口和角色写CAS不变。翻页保草稿，保存回执或失败后目录pin/行基线失效，必须显式Reload，无隐藏重读/自动重试。32Web+20API+6实际工厂API+8独立reference+2wire共68新方法。0.34补扩展20行会话角色分页、严格消息/页模型、Worker加载凭据轮换及侧栏显式Previous/Next；翻页不延长原始300秒/auth/content期限，旧token/取消不能清新页，限定相邻游标，失败/保存要求Reload，翻页保输入且成功后重新确认。保无分页旧消息200行兼容，不新增host权限/存储/后台请求。50扩展+8独立reference+2实际协议共60新方法。0.35补四端原生20行严格角色分页与明确Previous/Next，先验当前基线/相邻游标再取消或开始请求，翻页复制原始300秒/content期限而不续期；只有macOS既有已知bearer TTL参与本地期限，其余不虚构auth TTL。翻页保输入，按当前复合键重绑行CAS或页外0，成功后重新确认；失败/保存后要求显式Reload。80原生源码/参考+8独立oracle+2实际协议共90新方法，六端角色分页源码现齐。0.36限定一致性复核确认Android/macOS原始角色加载期限可能在fresh授权读取中跨过后继续派发POST，已在角色POST派发前再次检查并保持消费/Reload；macOS另保留缓存更早内容到期的最小值。12项新增源码/显式时钟有限回归；这是本地cap期限修复，不是服务端鉴权/CAS绕过；合法派发后的迟到只读回执允许保留且不续期，不声称回滚。",
+      "current_state": "五端会话级源码已补；Web成员/角色分页已补，扩展角色分页已补，六端角色分页源码齐备，组织治理/平台验收待补",
+      "evidence_paths": [
+        "contracts/session-management-v1.md",
+        "services/api/workspaces.py",
+        "services/api/glossary.py",
+        "services/api/retention.py",
+        "apps/chrome-extension/src/session-management.mjs",
+        "apps/chrome-extension/src/management-panel.mjs",
+        "apps/chrome-extension/src/messages.mjs",
+        "apps/chrome-extension/src/worker-core.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "apps/windows/Native/SessionManagement.cs",
+        "apps/windows/Native/ApiClient.cs",
+        "apps/windows/SessionManagementPanel.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/SessionManagement.swift",
+        "apps/macos/Sources/SessionManagementModel.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "apps/macos/Sources/App.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/SessionManagement.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/SessionManagementPanel.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/SessionManagement.swift",
+        "apps/ios/Sources/SessionManagementModel.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/api/test_session_management_contract.py",
+        "tests/native/session_management_reference.py",
+        "tests/native/test_session_management_reference.py",
+        "tests/native/test_windows_management.py",
+        "tests/native/test_macos_management.py",
+        "tests/native/test_android_management.py",
+        "tests/native/test_ios_management.py",
+        "tests/extension/session-management-worker.test.mjs",
+        "tests/extension/session-management-panel.test.mjs",
+        "tests/extension/session-management-integration.test.mjs",
+        "tests/boundaries/session-management-wire.test.mjs",
+        "tests/boundaries/session_management_wire_fixture.py",
+        "contracts/management-directory-pages-v1.md",
+        "services/api/management_pages.py",
+        "apps/web/src/management-directory-pages.mjs",
+        "apps/web/src/management-panel.mjs",
+        "tests/api/test_management_directory_pages.py",
+        "tests/api/test_management_directory_integration.py",
+        "tests/web/management-directory-pages.test.mjs",
+        "tests/web/management-directory-panel.test.mjs",
+        "tests/boundaries/management_directory_reference.py",
+        "tests/boundaries/test_management_directory_reference.py",
+        "tests/boundaries/management-directory-pages-wire.test.mjs",
+        "tests/boundaries/management_directory_pages_wire_fixture.py",
+        "contracts/extension-role-pages-v1.md",
+        "apps/chrome-extension/src/role-pages.mjs",
+        "tests/extension/session-role-pages-model.test.mjs",
+        "tests/extension/session-role-pages-worker.test.mjs",
+        "tests/extension/session-role-pages-panel.test.mjs",
+        "tests/boundaries/extension_role_page_reference.py",
+        "tests/boundaries/test_extension_role_page_reference.py",
+        "tests/boundaries/extension-role-pages-wire.test.mjs",
+        "tests/boundaries/extension_role_pages_wire_fixture.py",
+        "contracts/native-role-pages-v1.md",
+        "apps/windows/Native/RolePages.cs",
+        "apps/macos/Sources/RolePages.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/RolePages.kt",
+        "apps/ios/Sources/RolePages.swift",
+        "tests/native/test_windows_role_pages.py",
+        "tests/native/test_macos_role_pages.py",
+        "tests/native/test_android_role_pages.py",
+        "tests/native/test_ios_role_pages.py",
+        "tests/boundaries/native_role_page_reference.py",
+        "tests/boundaries/test_native_role_page_reference.py",
+        "tests/boundaries/native-role-pages-wire.test.mjs",
+        "tests/boundaries/native_role_pages_wire_fixture.py",
+        "tests/native/test_android_role_deadlines.py",
+        "tests/native/test_macos_role_deadlines.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T10",
+      "next_code_or_prep_step": "Specify non-Web organization membership, tenant terminology, complete directory pagination and deletion entries with isolated scope/CAS fixtures.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "会话管理不等于工作区成员/组织治理；非Web组织成员编辑、tenant术语写入、Web成员/角色分页及服务端接口已有源码，扩展会话角色分页源码现已补；四端原生角色分页源码现已补，但未编译/真机验收；扩展/原生组织成员、工作区/会话完整目录分页及完整删除入口仍未齐；原生兼容解析器及兼容旧消息角色列表200行超限拒绝，旧无查询接口仍可全量。目录pin每页O(n)扫描有100000行/32MiB与响应1MiB边界，不是大目录性能保证；未知已完成0天到期时间只读分页拒绝409，不循环延长宽限期，Unicode完整casefold以服务端为准。真实Chrome/原生解码器、编辑器/键盘/后台/可访问性、权限与大数据性能未验，四端仍not_built，不能称T10或产品完成。",
+      "runtime_verified": false,
+      "title": "角色/术语/留存管理入口"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "新增独立随机登录ID、50行keyset、未知旧创建时间与not_attested标签；六端显式加载/选择/密码确认定向撤销，不依赖workspace/SID/字幕权限。仅目标凭据音轨lease/pending清理、其他登录/采集者/观看邀请不受影响，本人回执先于Cancel清原账号且保护新登录；256KiB流式响应/64KiB请求、秘密不存储不重试。服务端24+10无socket、四端80源码/参考、Web20、扩展24+24+10、10oracle、3跨协议，另iOS密码异步捕获定点修复/回归。",
+      "current_state": "六端登录凭据清单及定向撤销源码已补，完整身份治理待补",
+      "evidence_paths": [
+        "contracts/login-inventory-v1.md",
+        "services/api/login_inventory.py",
+        "services/api/app.py",
+        "services/api/account_security.py",
+        "services/api/streaming.py",
+        "apps/web/src/login-inventory.mjs",
+        "apps/web/src/account-security.mjs",
+        "apps/web/src/app.mjs",
+        "apps/chrome-extension/src/login-inventory.mjs",
+        "apps/chrome-extension/src/login-panel.mjs",
+        "apps/chrome-extension/src/messages.mjs",
+        "apps/chrome-extension/src/worker-core.mjs",
+        "apps/chrome-extension/src/service-worker.mjs",
+        "apps/chrome-extension/src/sidepanel.mjs",
+        "apps/chrome-extension/src/sidepanel.html",
+        "apps/windows/Native/LoginInventory.cs",
+        "apps/windows/Native/ApiClient.cs",
+        "apps/windows/LoginInventoryPanel.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/LoginInventory.swift",
+        "apps/macos/Sources/LoginInventoryModel.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "apps/macos/Sources/App.swift",
+        "apps/android/app/src/main/java/local/cantonese/caption/LoginInventory.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/LoginInventoryPanel.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/LoginInventory.swift",
+        "apps/ios/Sources/LoginInventoryModel.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/api/test_login_inventory.py",
+        "tests/api/test_login_inventory_integration.py",
+        "tests/web/login-inventory.test.mjs",
+        "tests/extension/login-inventory-worker.test.mjs",
+        "tests/extension/login-inventory-panel.test.mjs",
+        "tests/extension/login-inventory-integration.test.mjs",
+        "tests/native/login_inventory_reference.py",
+        "tests/native/test_login_inventory_reference.py",
+        "tests/native/test_windows_logins.py",
+        "tests/native/test_macos_logins.py",
+        "tests/native/test_android_logins.py",
+        "tests/native/test_ios_logins.py",
+        "tests/boundaries/login-inventory-wire.test.mjs",
+        "tests/boundaries/login_inventory_wire_fixture.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T11",
+      "next_code_or_prep_step": "Define invitation acceptance, recovery and account/backup deletion flows without treating login credentials as attested physical devices.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "邀请接受、密码找回、账号/备份删除、MFA/SSO/SCIM、企业管理和物理设备认证仍未齐；登录凭据清单不是设备清单/硬件识别。列表并非冻结快照且旧记录时间未知；密码编码传输会短暂存在内存，不保证GC/物理清零。真实浏览器/原生编译/真机/键盘/后台/网络撤权时延未验，四端仍not_built，不能称T11或产品完成。",
+      "runtime_verified": false,
+      "title": "邀请接受/找回/账号删除/设备清单"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "四端保持not_built；本批没有安装SDK或调用编译器。",
+      "current_state": "待明确编译授权及合适环境",
+      "evidence_paths": [
+        "AGENTS.md",
+        "docs/implementation-status.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "native_build_authorization",
+        "external_evidence"
+      ],
+      "id": "T12",
+      "next_code_or_prep_step": "Prepare a per-platform compile/error evidence checklist; defer compiler and SDK inspection or execution until separately authorized.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "需后续明确许可与合适主机构建，sourceassert/oracle不替代类型检查/ABI/SDK。",
+      "runtime_verified": false,
+      "title": "四端原生编译与修编译错误"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "技术门禁和模型profile代码已有，未读取实际权重/审批。",
+      "current_state": "待资产/法务批准及运行授权",
+      "evidence_paths": [
+        "contracts/model-asset-policy-v1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T13",
+      "next_code_or_prep_step": "Prepare the asset, purpose, legal-review and authorized-corpus evidence checklist; defer real model loading and quality claims.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "需实际可核验资产/用途批准及授权语料与真实加载质量证据。",
+      "runtime_verified": false,
+      "title": "批准profile并验证真实粤语链"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "评估工具只分析合成/显式JSON，不自动pass。",
+      "current_state": "待阈值批准及真实运行",
+      "evidence_paths": [
+        "contracts/offline-evaluation-v1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T14",
+      "next_code_or_prep_step": "Draft measurement conditions and candidate thresholds for owner review, separating synthetic timing from real end-to-end P95.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "真实时钟/语料/模型/网络/硬件/并发条件与候选目标需冻结，P95未验。",
+      "runtime_verified": false,
+      "title": "冻结质量与延迟测量"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "Web/扩展原授权cursor轮询/resync和可选易失translation.partial保留。0.30补Windows/macOS事件触发真实快照变更检测：有界8MiB/100事件/64临时投影、canonical signed64字符串游标、完整页校验与两阶段提交；事件/过窗/临时变化/15秒元数据触发原快照路径，静默空页不刷新采集授权，失败不跳游标。实际接受快照临时标记与原事件页合并记忆，macOS限定active事件并保最终整理真实GET。Windows21+macOS22源码/参考、9oracle、8无socketAPI、2跨协议共62新方法，保原caption/gate/账户协议。0.31补Android/iOS同等有界事件变更检测与停止/后台请求归属、当前凭据/资源拒绝的私有证明及真实最终快照；Android代数标记原子prepare修复Stop重置交错，不把旧页误判协议故障；自动非授权读取失败只清live/提案，后续既有1秒tick可再读，无立即重试。Android21+iOS20源码/参考、8生命周期oracle、6无socketBearer与2wire共57新方法。",
+      "current_state": "四端原生事件变更检测源码已补，完整合并/分发SLO待补",
+      "evidence_paths": [
+        "contracts/desktop-event-change-detection-v1.md",
+        "services/api/events.py",
+        "apps/windows/Native/CaptionChangeFeed.cs",
+        "apps/windows/Native/ApiClient.cs",
+        "apps/windows/MainWindow.cs",
+        "apps/macos/Sources/CaptionChangeFeed.swift",
+        "apps/macos/Sources/NativeAPI.swift",
+        "apps/macos/Sources/WorkspaceModel.swift",
+        "tests/native/test_windows_event_changes.py",
+        "tests/native/test_macos_event_changes.py",
+        "tests/native/desktop_event_reference.py",
+        "tests/native/test_desktop_event_reference.py",
+        "tests/api/test_desktop_events_contract.py",
+        "tests/boundaries/desktop-event-change-wire.test.mjs",
+        "tests/boundaries/desktop_event_change_wire_fixture.py",
+        "contracts/mobile-event-change-detection-v1.md",
+        "apps/android/app/src/main/java/local/cantonese/caption/CaptionChangeFeed.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeApi.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/NativeStream.kt",
+        "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+        "apps/ios/Sources/CaptionChangeFeed.swift",
+        "apps/ios/Sources/NativeAPI.swift",
+        "apps/ios/Sources/App.swift",
+        "tests/native/test_android_event_changes.py",
+        "tests/native/test_ios_event_changes.py",
+        "tests/native/mobile_event_reference.py",
+        "tests/native/test_mobile_event_reference.py",
+        "tests/api/test_mobile_events_contract.py",
+        "tests/boundaries/mobile-event-change-wire.test.mjs",
+        "tests/boundaries/mobile_event_change_wire_fixture.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T15",
+      "next_code_or_prep_step": "Specify the complete incremental reducer, stable/gap/usage event families and fair SSE/WS fanout with authorization fixture cases.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "只是native CHANGEDETECTION，不是native字幕事件增量合并/sharedSDK；Android/iOS事件接线及原生草稿UI源码现已补，草稿只从授权完整快照读取；完整事件增量合并/sharedSDK、stable/gap/usage完整事件与SSE/WS订阅分发/公平性仍未齐，原生编译/平台验收未完成。零游标会重复初始快照，有临时原文仍可1秒全量，macOS空闲保持原快照轮询，不宣称所有场景节省带宽/功耗。真实网络/长记录/并发/性能与原生parser/编译/平台验收未验，原生not_built，T15仍部分完成，产品验收不升级。",
+      "runtime_verified": false,
+      "title": "完整事件族与授权分发"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "本批没有启动App/browser/audio/services/models。",
+      "current_state": "待明确运行授权",
+      "evidence_paths": [
+        "AGENTS.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "runtime_authorization",
+        "native_build_authorization",
+        "external_evidence"
+      ],
+      "id": "T16",
+      "next_code_or_prep_step": "Prepare the six-client device, permission, meeting, weak-network and long-session validation matrix without starting a client.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "真实权限、保存、设备/后台/SW/会议/弱网/长时测试未执行。",
+      "runtime_verified": false,
+      "title": "六端真机/浏览器/会议/弱网矩阵"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "默认不持久原音、用户Start和可见指示已有。",
+      "current_state": "待规则/代码整改",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T17",
+      "next_code_or_prep_step": "Draft participant notice, recording-object, opt-in and supplier/region rules, then implement bounded consent and audit state transitions.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "参与者告知、显式录音对象/审计、训练opt-in和供应商/区域限制未齐。",
+      "runtime_verified": false,
+      "title": "参与者同意和供应商/训练治理"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "本地逻辑删除与回执范围明确。",
+      "current_state": "待数据治理/代码及演练",
+      "evidence_paths": [
+        "services/api/retention.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T18",
+      "next_code_or_prep_step": "Design backup tombstones, restore handling and regional deletion coverage, explicitly recording copies outside remote recall.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "备份tombstone/恢复、对象/WAL物理清除和区域合同未齐；用户已另存副本不属可远程召回范围。",
+      "runtime_verified": false,
+      "title": "区域、备份与删除覆盖"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "局部ID/readiness/错误保留。",
+      "current_state": "待代码整改",
+      "evidence_paths": [
+        "services/api/streaming.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "runtime_authorization"
+      ],
+      "id": "T19",
+      "next_code_or_prep_step": "Define trace correlation, clock semantics and bounded diagnostic TTL metadata from capture to render with synthetic cases.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "capture到render链路测量、clock与受控debugTTL未齐。",
+      "runtime_verified": false,
+      "title": "端到端trace与受限诊断"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "有限清理/失败隔离保留。",
+      "current_state": "待架构/代码及故障演练",
+      "evidence_paths": [
+        "services/api/store.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T20",
+      "next_code_or_prep_step": "Specify multi-instance ownership, durable recovery, audit integrity and alarm/runbook contracts before fault exercises.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "多实例/持久恢复、不可篡改审计、告警runbook与真实故障演练未齐。",
+      "runtime_verified": false,
+      "title": "HA/恢复/告警与审计"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "有限轨数/独立槽/有界队列已有。",
+      "current_state": "待代码策略与真实容量验证",
+      "evidence_paths": [
+        "services/api/settings.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T21",
+      "next_code_or_prep_step": "Design tenant fairness and budget accounting with deterministic scheduling fixtures; keep actual GPU capacity and cost unmeasured.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "tenant公平/预算、实际GPU/负载/成本与候选10轨2h未证。",
+      "runtime_verified": false,
+      "title": "公平调度和实际容量成本"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "本批强化本地exact/hash安装计划，保持license/CVE/真实性未验证。",
+      "current_state": "部分门禁已有，审批/审查待补",
+      "evidence_paths": [
+        "contracts/source-provenance-v1.md",
+        "tooling/supply_chain/verify.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence"
+      ],
+      "id": "T22",
+      "next_code_or_prep_step": "Prepare runtime/transitive SBOM and NOTICE coverage, CVE disposition and key/signature policy gaps for independent review.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "runtime/transitiveSBOM、NOTICE/许可/CVE处置、KMS/静态加密/签名真实性尚未齐。",
+      "runtime_verified": false,
+      "title": "完整供应链与密钥策略"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "仅独立源码/Web/扩展静态ZIP，非原生签名发行。",
+      "current_state": "待配置/代码及发行授权",
+      "evidence_paths": [
+        "contracts/source-provenance-v1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization",
+        "native_build_authorization"
+      ],
+      "id": "T23",
+      "next_code_or_prep_step": "Specify migration, upgrade/uninstall and rollout rollback contracts; prepare formal endpoint and signing/store review checklists.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "正式HTTPS/WSS、migration/前滚回滚、商店/公证/升级卸载/灰度未齐。",
+      "runtime_verified": false,
+      "title": "正式入口、安装签名与灰度回滚"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "保留唯一采样和聚合ledger。",
+      "current_state": "待商业规则/代码",
+      "evidence_paths": [
+        "services/api/store.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "policy_decision",
+        "external_evidence"
+      ],
+      "id": "T24",
+      "next_code_or_prep_step": "Draft charging, credit, compensation, payment and reconciliation rules before implementing a pure billing ledger.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "收费口径、credit补偿、支付/账单/组织预算与财务对账未做。",
+      "runtime_verified": false,
+      "title": "计价/补偿/支付/账单"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "桌面当前工作台。",
+      "current_state": "待R2/P1源码",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "future_scope",
+        "native_build_authorization",
+        "runtime_authorization"
+      ],
+      "id": "T25",
+      "next_code_or_prep_step": "Postpone the R2/P1 overlay, global shortcut, multi-display and sleep feature set; draft independent desktop contracts when that scope is selected.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "overlay/快捷键/多屏与休眠仍缺。",
+      "runtime_verified": false,
+      "title": "置顶字幕条/全局快捷键"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "只有track来源，不能编造实名说话者。",
+      "current_state": "待R2/R3/P1源码",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "future_scope",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T26",
+      "next_code_or_prep_step": "Postpone R2/R3 diarization and cited summaries; specify identity uncertainty, source citations and resource isolation when that scope is selected.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "diarization/独立摘要任务与引用原段/忠实度和资源隔离未齐。",
+      "runtime_verified": false,
+      "title": "说话人分离/摘要行动项"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "本地operator gate不等于供应商策略。",
+      "current_state": "待R2/P1策略/代码",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "future_scope",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T27",
+      "next_code_or_prep_step": "Postpone R2/P1 alternatives and approved fallback; draft adapter, region, retention, opt-out and visible compensation contracts.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "允许adapter/区域/留存/用户退出/可见降级与补偿未齐。",
+      "runtime_verified": false,
+      "title": "供应商替代与获准降级"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "基础membership/roles不是完整企业治理。",
+      "current_state": "待R4/P1范围及源码",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "future_scope",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T28",
+      "next_code_or_prep_step": "Postpone R4/P1 enterprise identity; draft SSO/SCIM deactivation synchronization, organization rules and exception evidence.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "企业身份停用同步、组织策略与例外审批未交付。",
+      "runtime_verified": false,
+      "title": "企业SSO/SCIM治理"
+    },
+    {
+      "code_work_remaining": true,
+      "current_code_delivery": "不把系统抓音称官方集成。",
+      "current_state": "待R4/P2独立范围及源码",
+      "evidence_paths": [
+        "docs/requirements/PRD-V0.1.md"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "code_work",
+        "future_scope",
+        "policy_decision",
+        "external_evidence",
+        "runtime_authorization"
+      ],
+      "id": "T29",
+      "next_code_or_prep_step": "Postpone the separate R4/P2 bidirectional, TTS and official meeting integration scope; define platform permissions, disclosure and billing first.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "双向/TTS/bot须新范围、平台/许可/身份告知与计费方案，未实现。",
+      "runtime_verified": false,
+      "title": "双向/TTS/官方会议集成"
+    },
+    {
+      "code_work_remaining": false,
+      "current_code_delivery": "已修RT/roles/history旧结论，QA动态summary只读一次且不累加；98项标签与accepted0保留。0.36新增六份当前输入、8个检查阶段和4套测试计数严格验证，官方台账精确重建比较、唯一证据摘要与末次重读，保T01–T30全部事项及代码/运行授权/规则/外部证据/后续范围的非互斥分类；20项隔离夹具测试，不自动授权或执行。证据路径按序去重，报告输出及同文件别名不进入自身指纹，--check只读拒绝过期/篡改清单。",
+      "current_state": "源码台账与可校验交接清单已补，整体目标未完成",
+      "evidence_paths": [
+        "tooling/update_implementation_ledger.py",
+        "tests/boundaries/test_ledger_consistency.py",
+        "contracts/remediation-handoff-v1.md",
+        "tooling/remediation_handoff.py",
+        "tests/boundaries/test_remediation_handoff.py"
+      ],
+      "execution_authorized": false,
+      "gate_categories": [
+        "evidence_maintenance",
+        "external_evidence"
+      ],
+      "id": "T30",
+      "next_code_or_prep_step": "Maintain exact official mappings and selected-source fingerprints after future changes; prepare independent acceptance review without upgrading zero accepted requirements.",
+      "product_acceptance": "not_evaluated",
+      "remaining": "当前交付仍不代表98项独立全路径合规/安全审计或产品验收；证据覆盖仅映射文件且非全局原子快照，不证明真实性/许可/CVE/签名；后续代码、运行、审批和平台验证仍须继续，不把分类当阻塞或完成。",
+      "runtime_verified": false,
+      "title": "修正台账生成器与验收口径"
+    }
+  ]
+}
