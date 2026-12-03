@@ -3,7 +3,7 @@
   "baseline_version": "0.36.0",
   "code_check": {
     "evidence_limit": "Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence.",
-    "executed_test_assertions": 3076,
+    "executed_test_assertions": 3098,
     "mandatory_steps": [
       "build-independent-clients",
       "client-boundaries",
@@ -17,7 +17,7 @@
     "test_counts": {
       "macos-source-contract": 7,
       "node-unit-and-native-static": 903,
-      "python-no-socket-suites": 2157,
+      "python-no-socket-suites": 2179,
       "windows-source-contract": 9
     }
   },
@@ -190,7 +190,7 @@
     {
       "bytes": 823,
       "path": "apps/chrome-extension/src/manifest.json",
-      "sha256": "05320a8beb86c99df6024da94a6a7f02f8698a0d9c1693ba82f43fd136d85eff"
+      "sha256": "bd3ece70afbb4dc77f3e3946b4cdb0d52c0dcbb317143c027a99b6081b5e82ab"
     },
     {
       "bytes": 12201,
@@ -625,12 +625,12 @@
     {
       "bytes": 2060,
       "path": "artifacts/code-check/summary.json",
-      "sha256": "fc55b2411e218a0c2694b7d9c6783d9cbefb84cde00edec132f2f704b09fc154"
+      "sha256": "2bc31d705f659a6287b0acb2718218af0c94e79ae274e00a3f559ab6989cbdb2"
     },
     {
       "bytes": 18291,
       "path": "artifacts/dependency-inventory.json",
-      "sha256": "98594626cfea7aa4e3c53836e999d9eacfdd3d2e78bef5bf64942b73e62e0606"
+      "sha256": "dc44c2c78608a81077f7a62aa23ad5cdb7a0beda421022b7aea45c43ff45ffb9"
     },
     {
       "bytes": 369,
@@ -805,7 +805,7 @@
     {
       "bytes": 195098,
       "path": "docs/implementation-ledger.json",
-      "sha256": "d3c87430b76472aac928029a5ce44ec041e1e3885c137a0ff9bb0d4042a033f9"
+      "sha256": "cfaa5424b4f2022090663607bc12912e542bc4e02415db8981c76a398c433eb4"
     },
     {
       "bytes": 47177,
@@ -815,7 +815,7 @@
     {
       "bytes": 49028,
       "path": "docs/remediation-status.json",
-      "sha256": "1224ccdcaa7b5fbbd896a03096a31a73f250ca982d3957a959a1a3ba9c6fc21a"
+      "sha256": "87d462911d011e67ba851295c714559764fd462f7f128175496b6f477a2a7738"
     },
     {
       "bytes": 108849,
@@ -2247,22 +2247,22 @@
     {
       "bytes": 2060,
       "path": "artifacts/code-check/summary.json",
-      "sha256": "fc55b2411e218a0c2694b7d9c6783d9cbefb84cde00edec132f2f704b09fc154"
+      "sha256": "2bc31d705f659a6287b0acb2718218af0c94e79ae274e00a3f559ab6989cbdb2"
     },
     {
       "bytes": 18291,
       "path": "artifacts/dependency-inventory.json",
-      "sha256": "98594626cfea7aa4e3c53836e999d9eacfdd3d2e78bef5bf64942b73e62e0606"
+      "sha256": "dc44c2c78608a81077f7a62aa23ad5cdb7a0beda421022b7aea45c43ff45ffb9"
     },
     {
       "bytes": 49028,
       "path": "docs/remediation-status.json",
-      "sha256": "1224ccdcaa7b5fbbd896a03096a31a73f250ca982d3957a959a1a3ba9c6fc21a"
+      "sha256": "87d462911d011e67ba851295c714559764fd462f7f128175496b6f477a2a7738"
     },
     {
       "bytes": 195098,
       "path": "docs/implementation-ledger.json",
-      "sha256": "d3c87430b76472aac928029a5ce44ec041e1e3885c137a0ff9bb0d4042a033f9"
+      "sha256": "cfaa5424b4f2022090663607bc12912e542bc4e02415db8981c76a398c433eb4"
     },
     {
       "bytes": 68212,
@@ -2398,8 +2398,8 @@
     "QA-005"
   ],
   "schema_version": 1,
-  "source_fingerprint": "78b15ca6d918b3aa11c47d9a6059ca305dd4ba882290876f738101a7fcd2472f",
-  "summary_generated_at_observation": "2026-12-03T01:34:07.298Z",
+  "source_fingerprint": "3d5e871d4e93791ee3c47c587ab63994a0c3978e08bfe6d038550fd0d40eb134",
+  "summary_generated_at_observation": "2026-12-03T02:28:21.409Z",
   "task_count": 30,
   "tasks": [
     {

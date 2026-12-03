@@ -1,6 +1,6 @@
 {
   "phase": "code-build-only",
-  "generated_at": "2026-12-03T01:34:07.298Z",
+  "generated_at": "2026-12-03T02:28:21.409Z",
   "service_start_allowed": false,
   "model_load_allowed": false,
   "browser_start_allowed": false,
@@ -9,7 +9,7 @@
     {
       "name": "build-independent-clients",
       "exit_code": 0,
-      "seconds": 3.98,
+      "seconds": 2.49,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -17,7 +17,7 @@
     {
       "name": "client-boundaries",
       "exit_code": 0,
-      "seconds": 0.46,
+      "seconds": 0.67,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -25,7 +25,7 @@
     {
       "name": "static-source-parse",
       "exit_code": 0,
-      "seconds": 11.57,
+      "seconds": 24.76,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -33,7 +33,7 @@
     {
       "name": "declared-dependency-inventory",
       "exit_code": 0,
-      "seconds": 0.16,
+      "seconds": 0.13,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -41,7 +41,7 @@
     {
       "name": "node-unit-and-native-static",
       "exit_code": 0,
-      "seconds": 39.86,
+      "seconds": 28.02,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,
@@ -50,16 +50,16 @@
     {
       "name": "python-no-socket-suites",
       "exit_code": 0,
-      "seconds": 238.08,
+      "seconds": 213.11,
       "passed": true,
       "timeout_ms": 300000,
       "timed_out": false,
-      "tests": 2157
+      "tests": 2179
     },
     {
       "name": "windows-source-contract",
       "exit_code": 0,
-      "seconds": 0.12,
+      "seconds": 0.18,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,
@@ -68,7 +68,7 @@
     {
       "name": "macos-source-contract",
       "exit_code": 0,
-      "seconds": 0.14,
+      "seconds": 0.11,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,
@@ -76,6 +76,6 @@
     }
   ],
   "passed": true,
-  "executed_test_assertions": 3076,
+  "executed_test_assertions": 3098,
   "evidence_limit": "Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence."
 }
