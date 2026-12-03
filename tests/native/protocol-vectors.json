@@ -1,0 +1,21 @@
+{
+  "protocol": "CAV1",
+  "vectors": [
+    {
+      "name": "first_two_samples",
+      "epoch": 1,
+      "sequence": "0",
+      "pts_samples": "0",
+      "pcm_hex": "0000ff7f",
+      "expected_hex": "434156310100002800000001000000000000000000000000000000000000000200000004000000000000ff7f"
+    },
+    {
+      "name": "uint64_not_json_number",
+      "epoch": 4294967295,
+      "sequence": "9007199254740993",
+      "pts_samples": "18446744073709551615",
+      "pcm_hex": "0080",
+      "expected_hex": "4341563101000028ffffffff0020000000000001ffffffffffffffff0000000100000002000000000080"
+    }
+  ]
+}

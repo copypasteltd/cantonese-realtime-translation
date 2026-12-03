@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "approval": "pending",
+  "target": {
+    "os": "windows",
+    "arch": "amd64",
+    "python": "cp312"
+  },
+  "lock_sha256": {
+    "requirements.lock": "0000000000000000000000000000000000000000000000000000000000000000",
+    "requirements-inference.lock": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "wheels": []
+}

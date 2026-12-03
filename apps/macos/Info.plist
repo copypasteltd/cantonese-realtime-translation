@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleIdentifier</key><string>local.cantonese.caption.macos</string>
+  <key>CFBundleName</key><string>CantoneseCaptionMac</string>
+  <key>CFBundleExecutable</key><string>CantoneseCaptionMac</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>NSMicrophoneUsageDescription</key><string>Only after you press Start, capture microphone audio for the selected authenticated caption session. Stop immediately disables input before flushing the final audio tail.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Only after you press Start, ScreenCaptureKit captures selected system audio for your authenticated caption session. No display image output is registered or retained.</string>
+  <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+</dict></plist>

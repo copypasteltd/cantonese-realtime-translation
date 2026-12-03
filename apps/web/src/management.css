@@ -1,0 +1,87 @@
+/* Reuse the existing paper / blue / teal palette; no global styles or remote assets. */
+#management-panel,
+.management-panel {
+  margin-block: 24px;
+  padding: clamp(16px, 2vw, 24px);
+  color: var(--ink, #1c3345);
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #d6e1e6);
+  border-radius: var(--radius, 12px);
+  font: inherit;
+  line-height: 1.6;
+  min-width: 0;
+}
+#management-panel *,
+.management-panel * { box-sizing: border-box; }
+.management-heading { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.5; color: var(--ink, #1c3345); }
+.management-panel > .management-heading { font-size: 1.25rem; }
+.management-note { margin: 0 0 12px; color: var(--muted, #546a79); font-size: .9375rem; overflow-wrap: anywhere; }
+.management-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; min-width: 0; }
+.management-section { min-width: 0; border-top: 3px solid var(--blue, #274e68); padding: 16px 0 4px; }
+.management-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 12px 0; font-weight: 600; font-size: .9375rem; }
+.management-label { display: block; overflow-wrap: anywhere; }
+.management-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--muted, #546a79);
+  border-radius: 8px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1c3345);
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+}
+textarea.management-input { min-height: 132px; resize: vertical; white-space: pre-wrap; tab-size: 4; }
+.management-check { display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.management-check .management-input,
+.management-input[type="checkbox"] { width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0; accent-color: var(--teal, #0d6c63); flex: 0 0 44px; }
+.management-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 14px 0 4px; min-width: 0; }
+.management-button {
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 9px 15px;
+  border: 1px solid var(--blue, #274e68);
+  border-radius: 8px;
+  background: var(--blue, #274e68);
+  color: #fff;
+  font: inherit;
+  font-size: .9375rem;
+  line-height: 1.5;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.management-button:hover:not(:disabled) { background: var(--teal, #0d6c63); border-color: var(--teal, #0d6c63); }
+.management-button:disabled,
+.management-input:disabled { opacity: .65; cursor: not-allowed; }
+.management-input[aria-invalid="true"] { border: 2px solid var(--danger, #a43737); }
+.management-status { min-height: 1.6em; margin: 12px 0; padding: 8px 10px; border-left: 3px solid var(--teal, #0d6c63); background: var(--teal-soft, #e7f3f0); color: var(--ink, #1c3345); font-size: .9375rem; overflow-wrap: anywhere; }
+.management-error,
+.management-conflict { border-left-color: var(--danger, #a43737); color: var(--danger, #a43737); background: var(--warning-bg, #fff7e5); }
+.management-list { margin: 12px 0; padding-inline-start: 22px; color: var(--ink, #1c3345); overflow-wrap: anywhere; }
+.management-list:empty { display: none; }
+.management-list-item { padding-block: 6px; }
+.management-list li + li { border-top: 1px solid var(--line, #d6e1e6); }
+.management-history { margin-block: 12px; border: 1px solid var(--line, #d6e1e6); border-radius: 8px; padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.management-input:focus-visible,
+.management-button:focus-visible,
+.management-status:focus,
+.management-history:focus-visible,
+.management-panel [tabindex]:focus-visible { outline: 3px solid var(--focus, #086d9c); outline-offset: 4px; }
+#management-panel[hidden],
+.management-panel[hidden],
+.management-panel [hidden] { display: none !important; }
+@media (max-width: 520px) {
+  #management-panel, .management-panel { padding: 16px; }
+  .management-row { align-items: stretch; }
+  .management-row > .management-button { flex: 1 1 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .management-button { transition: none; }
+}
