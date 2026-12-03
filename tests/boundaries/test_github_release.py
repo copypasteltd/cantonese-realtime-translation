@@ -14,9 +14,9 @@ from urllib.error import HTTPError, URLError
 from tooling import github_release as release
 
 COMMIT = "a" * 40
-CONTEXT = {"repository": release.REPOSITORY, "version": "0.36.0", "tag": "v0.36.0", "source_commit": COMMIT}
+CONTEXT = {"repository": release.REPOSITORY, "version": "0.36.1", "tag": "v0.36.1", "source_commit": COMMIT}
 ENV = {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted", "GITHUB_EVENT_NAME": "push",
-       "GITHUB_REPOSITORY": release.REPOSITORY, "GITHUB_REF": "refs/tags/v0.36.0", "RELEASE_TAG": "v0.36.0",
+       "GITHUB_REPOSITORY": release.REPOSITORY, "GITHUB_REF": "refs/tags/v0.36.1", "RELEASE_TAG": "v0.36.1",
        "RELEASE_COMMIT": COMMIT, "GITHUB_SHA": COMMIT}
 
 
@@ -34,8 +34,8 @@ class FakeClient:
         self.bad_upload = self.fail_upload = self.readback = None
         self.remote_commit, self.annotated, self.patches = COMMIT, False, 0
         if existing:
-            self.release = {"id": 23, "tag_name": "v0.36.0", "target_commitish": COMMIT,
-                            "name": "v0.36.0 — Source, Web & Chrome Extension / 源码及 Web 与扩展构建",
+            self.release = {"id": 23, "tag_name": "v0.36.1", "target_commitish": COMMIT,
+                            "name": "v0.36.1 — Source, Web & Chrome Extension / 源码及 Web 与扩展构建",
                             "body": assets["RELEASE-NOTES.md"].decode(), "draft": True, "prerelease": False}
 
     def asset(self, name):
@@ -45,10 +45,10 @@ class FakeClient:
 
     def request(self, method, url, document=None, *, payload=None, **options):
         self.calls.append((method, url, copy.deepcopy(document), payload, options))
-        if method == "GET" and url == release.API + "/releases/tags/v0.36.0":
+        if method == "GET" and url == release.API + "/releases/tags/v0.36.1":
             return copy.deepcopy(self.release)
-        if method == "GET" and url == release.API + "/git/ref/tags/v0.36.0":
-            return {"ref": "refs/tags/v0.36.0", "object": {
+        if method == "GET" and url == release.API + "/git/ref/tags/v0.36.1":
+            return {"ref": "refs/tags/v0.36.1", "object": {
                 "type": "tag" if self.annotated else "commit", "sha": "b" * 40 if self.annotated else self.remote_commit}}
         if method == "GET" and url == release.API + "/git/tags/" + "b" * 40:
             return {"sha": "b" * 40, "object": {"type": "commit", "sha": self.remote_commit}}
@@ -90,12 +90,12 @@ class GitHubReleaseTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory(dir=release.ROOT / "tests/boundaries")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        self.put("package.json", b'{"version":"0.36.0"}')
-        self.put("apps/chrome-extension/src/manifest.json", b'{"version":"0.36.0"}')
+        self.put("package.json", b'{"version":"0.36.1"}')
+        self.put("apps/chrome-extension/src/manifest.json", b'{"version":"0.36.1"}')
         self.folder = self.root / "assets"
         self.folder.mkdir()
         self.manifest = {key: CONTEXT[key] for key in ("version", "tag", "source_commit")}
-        self.assets = {name: ("fixture bytes " + name).encode() for name in release._names("0.36.0")}
+        self.assets = {name: ("fixture bytes " + name).encode() for name in release._names("0.36.1")}
         self.assets["release-manifest.json"] = json.dumps(self.manifest).encode()
         self.assets["RELEASE-NOTES.md"] = "# 中文 / English\nSource/Web/extension fixtures; native not_built.\n".encode()
         for name, payload in self.assets.items():
@@ -129,7 +129,7 @@ class GitHubReleaseTests(unittest.TestCase):
                 self.assertEqual(git.call_count, 4)
                 arguments = [call.args[0] for call in git.call_args_list]
                 self.assertIn("HEAD^{commit}", arguments[0])
-                self.assertIn("refs/tags/v0.36.0^{commit}", arguments[1])
+                self.assertIn("refs/tags/v0.36.1^{commit}", arguments[1])
                 self.assertIn("refs/remotes/origin/main^{commit}", arguments[2])
                 self.assertEqual(arguments[3][-4:], ["merge-base", "--is-ancestor", commit, "refs/remotes/origin/main"])
                 child_env = git.call_args.kwargs["env"]
@@ -139,8 +139,8 @@ class GitHubReleaseTests(unittest.TestCase):
     def test_context_rejects_ref_injection_wrong_sha_versions_head_and_ancestry(self):
         invalid = [("GITHUB_REPOSITORY", "other/project"), ("GITHUB_EVENT_NAME", "pull_request"),
                    ("GITHUB_ACTIONS", "false"), ("RUNNER_ENVIRONMENT", "self-hosted"),
-                   ("RELEASE_TAG", "v0.36.0;touch injected"), ("RELEASE_TAG", "v0.36.0-rc.1"),
-                   ("RELEASE_TAG", "v00.36.0"), ("GITHUB_REF", "refs/heads/main"),
+                   ("RELEASE_TAG", "v0.36.1;touch injected"), ("RELEASE_TAG", "v0.36.1-rc.1"),
+                   ("RELEASE_TAG", "v00.36.1"), ("GITHUB_REF", "refs/heads/main"),
                    ("GITHUB_SHA", "b" * 40), ("RELEASE_COMMIT", "a" * 39), ("RELEASE_COMMIT", "z" * 40)]
         for key, value in invalid:
             with self.subTest(key=key, value=value), self.assertRaises(release.ReleaseError):
@@ -149,7 +149,7 @@ class GitHubReleaseTests(unittest.TestCase):
             self.put(relative, b'{"version":"0.35.0"}')
             with self.assertRaises(release.ReleaseError):
                 release.release_context(self.root, ENV)
-            self.put(relative, b'{"version":"0.36.0"}')
+            self.put(relative, b'{"version":"0.36.1"}')
         for outcomes in (["b" * 40], [COMMIT, "b" * 40], [COMMIT, COMMIT, "b" * 40],
                          [COMMIT, COMMIT, COMMIT, release.ReleaseError("failed")]):
             with patch.object(release, "_git", side_effect=outcomes), self.assertRaises(release.ReleaseError):
@@ -164,7 +164,7 @@ class GitHubReleaseTests(unittest.TestCase):
         with patch.object(release, "release_context", return_value=CONTEXT), patch.object(release.os, "environ", TokenGuard()), patch.object(
                 release, "GitHubClient", side_effect=AssertionError("No client in preflight")), patch("sys.stdout", stdout), patch("sys.stderr", stderr):
             self.assertEqual(release.main(["--preflight"]), 0)
-        self.assertEqual(json.loads(stdout.getvalue()), {"tag": "v0.36.0", "source_commit": COMMIT})
+        self.assertEqual(json.loads(stdout.getvalue()), {"tag": "v0.36.1", "source_commit": COMMIT})
         self.assertEqual(stderr.getvalue(), "")
         for argv in (["--unexpected-private-token"], ["--publish"], ["--preflight", "--artifacts", "private/path"]):
             stdout, stderr = io.StringIO(), io.StringIO()
@@ -179,7 +179,7 @@ class GitHubReleaseTests(unittest.TestCase):
     def test_creates_201_draft_uploads_exact_six_bytes_then_publishes_and_reads_back(self):
         client = FakeClient(self.assets)
         result = self.publish(client)
-        self.assertEqual(client.calls[0][:2], ("GET", release.API + "/releases/tags/v0.36.0"))
+        self.assertEqual(client.calls[0][:2], ("GET", release.API + "/releases/tags/v0.36.1"))
         creation = next(call for call in client.calls if call[:2] == ("POST", release.API + "/releases"))
         self.assertTrue(creation[2]["draft"])
         self.assertFalse(creation[2]["prerelease"])
@@ -192,7 +192,7 @@ class GitHubReleaseTests(unittest.TestCase):
         self.assertFalse(client.release["draft"])
         self.assertEqual(client.calls[-2][:2], ("GET", release.API + "/releases/23"))
         self.assertEqual(client.calls[-1][:2], ("GET", release.API + "/releases/23/assets?per_page=100"))
-        self.assertEqual(result["tag"], "v0.36.0")
+        self.assertEqual(result["tag"], "v0.36.1")
         self.assertEqual(result["source_commit"], COMMIT)
         self.assertEqual(result["assets"], [{"name": name, "sha256": hashlib.sha256(payload).hexdigest(),
                                              "bytes": len(payload)} for name, payload in self.assets.items()])
@@ -272,7 +272,7 @@ class GitHubReleaseTests(unittest.TestCase):
         with patch.object(release, "MAX_ASSET", 16), self.assertRaises(release.ReleaseError):
             self.publish(client)
         self.assertEqual(client.calls, [])
-        self.put("package.json", b'{"version":"0.36.0","version":"0.36.0"}')
+        self.put("package.json", b'{"version":"0.36.1","version":"0.36.1"}')
         with self.assertRaises(release.ReleaseError):
             release.release_context(self.root, ENV)
         if hasattr(Path, "symlink_to"):
@@ -308,7 +308,7 @@ class GitHubReleaseTests(unittest.TestCase):
     def test_http_exact_hosts_headers_refused_redirects_safe_json_and_error_redaction(self):
         client = release.GitHubClient("fixture-token")
         client._opener = Mock()
-        url = release.API + "/releases/tags/v0.36.0"
+        url = release.API + "/releases/tags/v0.36.1"
         invalid = [url.replace("https:", "http:"), url.replace("api.github.com", "api.github.com.evil.test"),
                    url.replace("api.github.com", "fixture-token@api.github.com"), url + "?token=fixture-token",
                    url.replace("api.github.com", "api.github.com:443"), url.replace(release.REPOSITORY, "other/project"),
