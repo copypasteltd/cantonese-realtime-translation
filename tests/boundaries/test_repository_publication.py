@@ -88,11 +88,16 @@ class RepositoryPublicationTests(unittest.TestCase):
                     "apps/web/dist/config.json", "docs/recording.mp4", "docs/release.zip", "services/models/weights.gguf",
                     "tests/corpora/private.txt", "evaluation-inputs/private.json", ".runtime/state.json",
                     ".worktrees/web/README.md", ".publication/plan.json", "vfs/hidden.txt",
-                    "artifacts/code-check/source.log", "artifacts/reviews/report.md", "artifacts/packages/release.zip"]
+                    "artifacts/code-check/source.log", "artifacts/reviews/report.md", "artifacts/packages/release.zip",
+                    ".github/workflows/unreviewed.yml", ".github/private.txt"]
         for relative in excluded:
             self.put(relative, "private fixture")
+        self.put(".github/workflows/release.yml", "name: Verified release\non: push\n")
         plan = self.plan()
         self.assertTrue(self.paths(plan).isdisjoint(excluded))
+        self.assertIn(".github/workflows/release.yml", self.paths(plan, "main"))
+        for branch in publication.BRANCHES[1:]:
+            self.assertNotIn(".github/workflows/release.yml", self.paths(plan, branch))
         self.assertIn("config/local-models.example.json", self.paths(plan))
         self.assertEqual({p for p in self.paths(plan) if p.startswith("artifacts/")}, publication.EVIDENCE)
         self.assertTrue(plan["exclusion_counts"])

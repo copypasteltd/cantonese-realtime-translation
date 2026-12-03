@@ -4,9 +4,9 @@ Code-build-only remaining-work classification. 30 tasks remain; 98 requirements,
 
 No service, browser, audio, model, compiler/SDK, install or network authorization is granted. Future continue is not a grant.
 
-Summary generated_at (quoted observation only): 2026-12-03T01:34:07.298Z
+Summary generated_at (quoted observation only): 2026-12-03T02:28:21.409Z
 
-Source fingerprint: 78b15ca6d918b3aa11c47d9a6059ca305dd4ba882290876f738101a7fcd2472f
+Source fingerprint: 3d5e871d4e93791ee3c47c587ab63994a0c3978e08bfe6d038550fd0d40eb134
 
 Exact selected input/source byte fingerprints and exact current official builder documents; no wall-clock expiry or whole-workspace atomicity claim.
 
@@ -55,9 +55,9 @@ Gate counts overlap by distinct task membership; do not sum them as a task total
 | T29 双向/TTS/官方会议集成 | 待R4/P2独立范围及源码 / 不把系统抓音称官方集成。 | 双向/TTS/bot须新范围、平台/许可/身份告知与计费方案，未实现。 | true | code_work, future_scope, policy_decision, external_evidence, runtime_authorization | Postpone the separate R4/P2 bidirectional, TTS and official meeting integration scope; define platform permissions, disclosure and billing first. |
 | T30 修正台账生成器与验收口径 | 源码台账与可校验交接清单已补，整体目标未完成 / 已修RT/roles/history旧结论，QA动态summary只读一次且不累加；98项标签与accepted0保留。0.36新增六份当前输入、8个检查阶段和4套测试计数严格验证，官方台账精确重建比较、唯一证据摘要与末次重读，保T01–T30全部事项及代码/运行授权/规则/外部证据/后续范围的非互斥分类；20项隔离夹具测试，不自动授权或执行。证据路径按序去重，报告输出及同文件别名不进入自身指纹，--check只读拒绝过期/篡改清单。 | 当前交付仍不代表98项独立全路径合规/安全审计或产品验收；证据覆盖仅映射文件且非全局原子快照，不证明真实性/许可/CVE/签名；后续代码、运行、审批和平台验证仍须继续，不把分类当阻塞或完成。 | false | evidence_maintenance, external_evidence | Maintain exact official mappings and selected-source fingerprints after future changes; prepare independent acceptance review without upgrading zero accepted requirements. |
 
-Current code-test assertion total: 3076
+Current code-test assertion total: 3098
 
-Four source/fixture test counts (not native acceptance): {"macos-source-contract": 7, "node-unit-and-native-static": 903, "python-no-socket-suites": 2157, "windows-source-contract": 9}
+Four source/fixture test counts (not native acceptance): {"macos-source-contract": 7, "node-unit-and-native-static": 903, "python-no-socket-suites": 2179, "windows-source-contract": 9}
 
 Evidence manifest stores relative paths, SHA-256 and byte counts only. JSON carries the complete selected manifest.
 
