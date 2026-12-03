@@ -1,18 +1,16 @@
-# macOS｜粤语实时字幕 · 0.36.0 源码基线
+# macOS｜粤语实时字幕 · v0.36.1
 
 **简体中文** · [English](<README.en.md>)
 
-独立 SwiftUI 麦克风 / 系统双轨客户端。此目录独占入口、权限、采集、协议适配和构建配置，不从其他 App 导入私有实现。
+使用独立 SwiftUI 客户端管理授权会话，并通过麦克风与 ScreenCaptureKit 系统音频双轨接入字幕服务。
 
-> **not_built / runtime-unverified：只有源码，没有已验收原生应用。** [能力声明](<capabilities.json>)和[实施状态](<../../docs/implementation-status.md>)不把源码检查当原生编译、JSON 解码器/UI/设备执行或粤语质量证据。0.36.0 是产品源码基线，不表示所有原生 bundle 版本都已更新；98项需求仍 **0项产品验收完成**。本次任务只允许额外的本地 NON-MODEL Web 页面演示，不授权本端 SDK/编译器/App、安装、音源或模型；此 README 编辑未执行任何这些操作。
+![依据当前控件源码绘制的 macOS 界面示意](<../../docs/media/previews/macos-ui-preview.png>)
 
-## 仓库、发布与媒体
+依据当前控件源码绘制的界面示意；**NOT BUILT、非实机/非运行截图**。
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[源码下载与发布](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [画廊](<../../docs/media/README.md>) · [构建](<#构建要求与命令>) · [权限](<#用户流程与权限>) · [能力声明](<capabilities.json>)
 
-目标 `git@github.com:copypasteltd/cantonese-realtime-translation.git`；组件分支和本地 worktree 按[官方发布流程](<../../docs/publishing/README.md>)从 main 生成，**不直接在组件分支手改代码**。发布器负责根 README 展示副本的链接重写，本文件按实际 App 路径链接。
-
-[集中媒体索引](<../../docs/media/README.md>)是截图/视频的唯一证据入口；**本端原生界面捕获 PENDING**，不能拿 Web 演示或设计图当 WPF/SwiftUI/Android 运行截图。当前无已验证的 **DMG / notarized .app**；也没有跨端 EXE/DMG/APK/IPA 验收包。
+**状态：** not_built / runtime-unverified；原生编译、签名和真机验证尚未完成，当前无已验证 DMG / notarized .app。见[实施状态](<../../docs/implementation-status.md>)。
 
 ## 架构与音源边界
 
@@ -26,9 +24,11 @@ SCK 系统音 / AVAudioEngine 或明确 SCK15mic → 每源 AVAudioConverter / m
 
 [本地采集](<Sources/NativeCapture.swift>)与[转换器](<Sources/PCMConverter.swift>)每源保留 AVAudioConverter/尾段，20ms=320 样本包；不逐 buffer 创建 Task。超过250ms输入、非有限值、格式改变或>50ms源时间断裂拒绝，不假补静音。待发送+未 ACK 每轨≤12秒，in-flight≤2秒；4秒ready、15秒独立 watchdog、180秒drain 都只是源码边界。
 
-音频始终来自**获授权访客客户端**；服务器不枚举、打开或代录声卡。ToDesk 只是远程操作，不是音源或本项目传输后端。本地诊断同样需要未来明确采集授权，丢弃 PCM、不分配网络轨；不是短回听、神经VAD或完整诊断系统。
+音频始终来自**获授权访客客户端**；服务器不枚举、打开或代录声卡。ToDesk 只是远程操作，不是音源或本项目传输后端。本地诊断同样需要明确采集同意，丢弃 PCM、不分配网络轨；不是短回听、神经VAD或完整诊断系统。
 
 ## 源码入口
+
+本目录独占入口、权限、原生采集、协议适配和构建配置，不从其他 App 导入私有实现。
 
 | 模块 | 路径 |
 |---|---|
@@ -39,7 +39,7 @@ SCK 系统音 / AVAudioEngine 或明确 SCK15mic → 每源 AVAudioConverter / m
 | 账户与准入 | [登录凭据清单](<Sources/LoginInventory.swift>) · [新轨准入门](<Sources/CaptureGate.swift>) |
 | 字幕与同步 | [投影](<Sources/CaptionProjection.swift>) · [易失快译](<Sources/TranslationDraft.swift>) · [事件变更检测](<Sources/CaptionChangeFeed.swift>) |
 
-## 用户流程与权限（未来独立获准运行）
+## 用户流程与权限
 
 1. 登录已授权 API origin；bearer 仅内存，密码不进入 URL/日志/持久偏好。生产 HTTPS/WSS、拒重定向/跨 origin ws_url、无 TLS 绕过。仅允许明确 loopback 的 HTTP/WS 开发例外。
 2. 明确 Refresh/Pick/Select 工作区及已有会话，或有权创建会话。元数据列表各≤200行，无自动抢选；切换先清字幕/草稿/pending key并停源，再单次POST+实际GET对账，结果不明则 UNCERTAIN、禁建会话/轨道，需显式刷新。见[目录契约](<../../contracts/desktop-workspace-directory-v1.md>)。
@@ -76,9 +76,9 @@ CAV1为40字节大端头+PCM16LE单声道16k载荷，seq/PTS从0连续；authent
 
 [隐私声明](<Info.plist>)与[沙盒权限](<permissions.entitlements>)限定源与网络能力；不更改系统音频设置。原生bearer、正文/人审草稿/role-page基线不进偏好文件、URL或日志，私密状态内存清理是尽力而为，非OS/JVM/Swift物理清零保证。合法PCM会上网并经过有界worker缓冲，服务端不持久原音录音对象，但定稿、修订、账户和metadata写SQLite。候选默认30天/可配0..365；**0天完成后60秒宽限、仍会落SQLite，不是纯RAM**。local_sqlite_content删除不覆盖WAL/空闲页、备份、对象存储或保存/提供者副本，也没有地区/法务/物理擦除保证。见[留存](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>)与[整改状态](<../../docs/remediation-status.md>)。
 
-## 构建（未来独立授权，本次未运行）
+## 构建要求与命令
 
-需要已具备 macOS、**Xcode16+/macOS15+ SDK**，部署目标仍为13；[SwiftPM 配置](<Package.swift>)声明 tools5.9/Swift5，无外部包。[打包脚本](<build.sh>)检查 Darwin/SDK，构建后装配 .app、复制隐私 plist/entitlements、只做本地 ad-hoc codesign 和 verify，不启动应用。未来独立获准后从仓库根：
+需要已具备 macOS、**Xcode16+/macOS15+ SDK**，部署目标仍为13；[SwiftPM 配置](<Package.swift>)声明 tools5.9/Swift5，无外部包。[打包脚本](<build.sh>)检查 Darwin/SDK，构建后装配 .app、复制隐私 plist/entitlements、只做本地 ad-hoc codesign 和 verify，不启动应用。具备上述依赖后，从仓库根执行：
 
 ```sh
 cd apps/macos
@@ -91,7 +91,7 @@ bash build.sh
 
 ## 无原生工具链的源码检查
 
-以下从**完整main仓库根**运行；组件分支仅保证投影内实际存在的目标，不具备跨客户端统一检查。命令已按脚本/测试源码核实，**此次文档修改未执行**、未把旧结果升级为新证据。Python需已有解释器，Node入口需已有Node22+，不安装任何依赖：
+从**完整 main 仓库根**运行，使用已有 Python；Node 入口需要 Node 22+。组件投影只保留自身目标，不含跨客户端全套检查。下列命令检查源码/参考逻辑，原生构建与真机验证仍需单独完成：
 
 ```sh
 python -B apps/macos/check_static.py
@@ -99,10 +99,16 @@ python -X utf8 -B -m unittest discover -s tests/native -p "test_macos_*.py" -v
 bash -n apps/macos/build.sh
 ```
 
-入口：[check_static.py](<check_static.py>) · [role-page checks](<../../tests/native/test_macos_role_pages.py>) · [deadline checks](<../../tests/native/test_macos_role_deadlines.py>)。这些检查使用文本断言、合成JSON/PCM小夹具和独立Python oracle，**不运行C#/Swift/Kotlin、平台JSON库、native UI、网络、音源或模型**。完整统一基线参见[实施状态](<../../docs/implementation-status.md>)，不将历史计数当本次重跑。
+入口：[check_static.py](<check_static.py>) · [role-page checks](<../../tests/native/test_macos_role_pages.py>) · [deadline checks](<../../tests/native/test_macos_role_deadlines.py>)。这些检查使用文本断言、合成JSON/PCM小夹具和独立Python oracle，**不运行C#/Swift/Kotlin、平台JSON库、native UI、网络、音源或模型**。完整统一基线参见[实施状态](<../../docs/implementation-status.md>)，与原生验收分开记录。
 
 ## 仍需实施/验证
 
-原生编译/依赖ABI、签名/公证/商店分发、真实权限/设备/保存提供者/网络、取消与后台时序、键盘/IME/读屏/布局、长时性能/能耗、真实粤语质量/P95都未验。组织成员同意/邀请、非Web tenant术语写入、完整工作区/会话分页和删除治理、完整事件分发/恢复、完整诊断/神经VAD与快慢质量分层仍未完成；不能把全部剩余归因于禁止运行。当前**无已验证DMG / notarized .app**，四原生目标not_built保持不变。
+原生编译/依赖ABI、签名/公证/商店分发、真实权限/设备/保存提供者/网络、取消与后台时序、键盘/IME/读屏/布局、长时性能/能耗、真实粤语质量/P95都未验。组织成员同意/邀请、非Web tenant术语写入、完整工作区/会话分页和删除治理、完整事件分发/恢复、完整诊断/神经VAD与快慢质量分层仍未完成；当前**无已验证DMG / notarized .app**，四原生目标not_built保持不变。
 
 组件投影额外保留 `services/api/content.py`，仅作为既有源码契约检查读取的协议参考，并保留共享有限测试夹具；这不表示原生分支可部署服务端，完整服务端仍在 main/server。
+
+## 仓库与分支
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+组件分支通过[官方发布流程](<../../docs/publishing/README.md>)从 main 生成，不直接手改；发布器负责根 README 展示副本的相对链接重写。

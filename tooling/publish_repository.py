@@ -337,7 +337,9 @@ def _project(raw, branch):
                        "# Documentation projection: no runtime/build command." if branch == "docs" else
                        "# Native SDK/toolchain builds remain unverified; inspect the app README and capabilities.")
             fence = chr(96) * 3
-            result[output] = (heading + notice + fence + "text\n" + command + "\n" + fence + "\n\n").encode() + (raw[source] if source else b"")
+            appendix = ("\n\n<details>\n<summary>" + ("分支维护与定向检查" if language == "zh" else "Branch maintenance and targeted checks")
+                        + "</summary>\n\n" + notice + fence + "text\n" + command + "\n" + fence + "\n\n</details>\n")
+            result[output] = heading.encode() + (raw[source] if source else b"") + appendix.encode()
             sources[output] = source or output
     if ".gitignore" in result:
         ignored = result[".gitignore"].decode("utf-8")
@@ -587,9 +589,17 @@ def _author(root, name, email):
 
 
 def _worktree_inventory(root):
-    output = _git(root, "worktree", "list", "--porcelain", "-z")[1]
+    code, output = _git(root, "worktree", "list", "--porcelain", "-z", allowed=(0, 129))
+    if code == 129:  # Git before 2.36 has no NUL-delimited worktree listing.
+        output = _git(root, "-c", "core.quotepath=false", "worktree", "list", "--porcelain")[1]
+        text = output.decode("utf-8")
+        fields = text.splitlines()
+        if any(field.startswith('worktree "') or "\x00" in field for field in fields):
+            raise PublicationError("unsupported_worktree_path_encoding")
+    else:
+        fields = output.decode("utf-8").split("\x00")
     records, record = [], {}
-    for field in output.decode("utf-8").split("\x00"):
+    for field in fields:
         if not field:
             if record:
                 records.append(record)
