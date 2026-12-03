@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "release_url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1",
+  "release_id": 467187079,
+  "tag": "v0.36.1",
+  "source_commit": "e89758143cf843c41eaf4e6dd5b40d5ea069007a",
+  "published_at": "2026-12-03T02:50:53Z",
+  "verified_at": "2026-12-03T02:51:49.354Z",
+  "draft": false,
+  "prerelease": false,
+  "workflow_run_id": 47022890583,
+  "workflow_url": "https://github.com/copypasteltd/cantonese-realtime-translation/actions/runs/47022890583",
+  "workflow_conclusion": "success",
+  "local_checks": 3098,
+  "hosted_node_checks": 878,
+  "hosted_release_tool_tests": 22,
+  "all_downloads_equal_local_build": true,
+  "assets": [
+    {
+      "name": "canto-chrome-extension-0.36.1.zip",
+      "bytes": 392060,
+      "sha256": "0a46876da0edb6f12e507313a68adb22aae66da8ceaccb371bd1e5ba107793ac",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/canto-chrome-extension-0.36.1.zip"
+    },
+    {
+      "name": "canto-product-0.36.1-source.zip",
+      "bytes": 30317437,
+      "sha256": "145214c8b4a643f715c986c42d3d78a42494e4cd5b0f075de260c5c253aa3b12",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/canto-product-0.36.1-source.zip"
+    },
+    {
+      "name": "canto-web-0.36.1.zip",
+      "bytes": 318283,
+      "sha256": "ac0abca65590383b3ab50b5bc3b95db24e7e89679cc45ba408a540cda8c0162a",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/canto-web-0.36.1.zip"
+    },
+    {
+      "name": "release-manifest.json",
+      "bytes": 97549,
+      "sha256": "1d9fcbd0f88fbfee3987745bb39e4796852280307adc8b9b8f313784faad5b0f",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/release-manifest.json"
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "bytes": 18784,
+      "sha256": "c1987efba93e28faefd86035e77d2cbc42ab7254fceb49a55849722a452bc31f",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/RELEASE-NOTES.md"
+    },
+    {
+      "name": "SHA256SUMS",
+      "bytes": 456,
+      "sha256": "344d450a6f64114bb234af64a2c26a4a935b21f384ed3de00f59887963d8247a",
+      "download_verified": true,
+      "url": "https://github.com/copypasteltd/cantonese-realtime-translation/releases/download/v0.36.1/SHA256SUMS"
+    }
+  ],
+  "native_built": false
+}
