@@ -6,7 +6,7 @@
 
 ## 当前记录
 
-**currentRelease：** [v0.36.1 — Source, Web & Chrome Extension / 源码及Web与扩展构建（完整中英正文）](<v0.36.1.md>) · [下载、使用与正式发布指南](<RELEASE.md>) · [English guide](<RELEASE.en.md>)。范围为 SOURCE + WEB + EXT，目标为普通非 prerelease；资产核验前保留 draft，实际 OID、检查和公开状态由发布负责人补入。四端原生仍 not_built，产品 accepted0 不变。
+**currentRelease：** [v0.36.1 正式 Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [完整中英说明](<v0.36.1.md>) · [中文资产指南](<RELEASE.md>) · [English guide](<RELEASE.en.md>) · [成功发布与下载摘要收据](<v0.36.1-verification.json>)。2026-12-03 已正式发布（draft=false、prerelease=false），Actions成功；六份附件实际下载与本地构建逐字节一致。四端原生仍not_built，产品验收状态不变。
 
 | 基线 | 记录 | 已知证据 | 公开状态 |
 | --- | --- | --- | --- |

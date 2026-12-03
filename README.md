@@ -121,7 +121,7 @@ python -B tooling/run_python_tests.py
 
 ## 正式 Release
 
-[下载 v0.36.1](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)提供源码、Web 静态构建、Chrome 扩展解压包及 SHA-256 清单；具体资产和安装／核验步骤见[正式发布指南](<docs/releases/RELEASE.md>)。Windows／macOS／Android／iOS 不包含已编译安装包，模型和运行凭据不随包发布。发布状态以 Release 页面及 Actions 的实际结果为准。
+[下载 v0.36.1](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)提供源码、Web 静态构建、Chrome 扩展解压包及 SHA-256 清单；具体资产和安装／核验步骤见[正式发布指南](<docs/releases/RELEASE.md>)。Windows／macOS／Android／iOS 不包含已编译安装包，模型和运行凭据不随包发布。发布状态以 Release 页面及 Actions 的实际结果为准。 **已验证发布成功**：Actions通过，六份附件实际下载与本地构建摘要一致，见[发布收据](<docs/releases/v0.36.1-verification.json>)。
 
 ## 演示与媒体
 
