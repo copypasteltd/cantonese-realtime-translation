@@ -32,7 +32,16 @@
     "web_projection_build": true,
     "web_projection_tests": 258,
     "extension_projection_build": true,
-    "extension_projection_tests": 469
+    "extension_projection_tests": 469,
+    "native_projection_source_checks": {
+      "windows": 235,
+      "macos": 245,
+      "android": 241,
+      "ios": 240,
+      "compiled": false,
+      "app_executed": false
+    },
+    "projection_dependency_note": "Native source-contract suites retain services/api/content.py as a readonly protocol reference; generated native apps remain independent."
   },
   "cleanup": {
     "owned_demo_stopped": true,
