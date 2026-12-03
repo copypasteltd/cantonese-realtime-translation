@@ -6,6 +6,8 @@
 
 ## 当前记录
 
+**currentRelease：** [v0.36.0 — Source, Web & Chrome Extension / 源码及Web与扩展构建（完整中英正文）](<v0.36.0.md>) · [下载、使用与正式发布指南](<RELEASE.md>) · [English guide](<RELEASE.en.md>)。范围为 SOURCE + WEB + EXT，目标为普通非 prerelease；资产核验前保留 draft，实际 OID、检查和公开状态由发布负责人补入。四端原生仍 not_built，产品 accepted0 不变。
+
 | 基线 | 记录 | 已知证据 | 公开状态 |
 | --- | --- | --- | --- |
 | 0.36.0 | [首次公开准备记录](<0.36.0-publication.md>) | 既有源码／历史代码检查 3052 项；新增双语文档、投影工具与本次媒体须各自记录新证据 | 待协调者完成本次检查、plan／apply／push／verify 并更新实际摘要／远端回读 |
