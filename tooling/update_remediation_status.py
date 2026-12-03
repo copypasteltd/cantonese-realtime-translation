@@ -65,7 +65,7 @@ def build_status(root=ROOT):
 
 def main(root=ROOT):
     root=Path(root);value=build_status(root)
-    (root/'docs/remediation-status.json').write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (root/'docs/remediation-status.json').write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     lines=['# T01–T30系统整改闭环｜'+VERSION,'',
            '> 当前为分批代码重交付，整体objective_complete=false。源码处理、真实验证与审批分别列示；没有把未处理事项删除或虚报关闭。','',
            '| 任务 | 事项 | 当前处理状态 | 本批已处理 | 剩余/关闭边界 | 证据 |','|---|---|---|---|---|---|']
@@ -74,7 +74,7 @@ def main(root=ROOT):
         lines.append('| '+' | '.join([row['id'],row['title'],row['state'],row['code_delivery'],row['remaining'],links])+' |')
     lines+=['','统一代码/模拟/源码断言：'+str(value['code_check_assertions'])+'项；需求产品验收：0项。真实安装、原生编译、模型/音源/browser/服务运行均未执行。',
             '继续按证据绑定交接清单处理剩余代码与外部前提：六端角色/历史分页及导出入口已有源码但组织成员/tenant术语/完整目录、真实大数据和平台验收未完；音频恢复、完整事件分发、DSP/诊断、身份治理仍有代码工作。实际资产批准、真实质量/P95/容量、安装/原生编译、商用法务与签名发行均未获自动授权，不能把所有剩余归因于禁止运行。','']
-    (root/'docs/remediation-status.md').write_text('\n'.join(lines),encoding='utf-8')
+    (root/'docs/remediation-status.md').write_text('\n'.join(lines),encoding='utf-8',newline='\n')
     print(json.dumps({key:value[key]for key in ('baseline_version','task_count','code_check_assertions','dependency_declaration_conflicts','product_requirements_accepted','objective_complete')},ensure_ascii=False,indent=2))
     return value
 
