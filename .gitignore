@@ -13,6 +13,7 @@ __pycache__/
 !.env.example
 artifacts/local/
 artifacts/packages/
+artifacts/reviews/
 config/local-models.json
 config/model-assets.json
 config/model-approval.json
