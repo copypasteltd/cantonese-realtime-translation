@@ -1,0 +1,25 @@
+{
+  "sampled_at": "2026-12-01T17:54:33+08:00",
+  "windows": {
+    "command": "dotnet.exe build apps/windows/CantoneseCaption.Windows.csproj -c Release",
+    "exit_code": 2147516561,
+    "result": "No .NET SDKs were found",
+    "host_version": "6.0.11",
+    "build_succeeded": false
+  },
+  "macos": {
+    "compiled": false,
+    "reason": "Swift/Xcode absent"
+  },
+  "ios": {
+    "compiled": false,
+    "reason": "Swift/Xcode absent"
+  },
+  "android": {
+    "compiled": false,
+    "java": "OpenJDK21.0.11",
+    "reason": "gradle unavailable; SDK not installed"
+  },
+  "physical_capture_tested": false,
+  "network_integration_tested": false
+}
