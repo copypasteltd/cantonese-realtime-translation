@@ -6,7 +6,7 @@ No service, browser, audio, model, compiler/SDK, install or network authorizatio
 
 Summary generated_at (quoted observation only): 2026-12-03T02:43:31.299Z
 
-Source fingerprint: c52a30e7ff3d16f510da1d6864bbccdd71e3a86376df72a258815dcfe621e487
+Source fingerprint: 59eb44803c1070a9686f9d47669139b5b13ffa2bbc1dcdae2baced93d589aa39
 
 Exact selected input/source byte fingerprints and exact current official builder documents; no wall-clock expiry or whole-workspace atomicity claim.
 

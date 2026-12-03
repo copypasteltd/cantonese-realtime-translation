@@ -1,16 +1,14 @@
-> Publication branch: **server**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
-
-```text
-python -B -m unittest discover -s tests/api -p test_*.py
-```
-
 # API · 会话、授权与字幕内容
 
-**独立回环工作区 pilot · 源码基线 0.36.0 · 默认推理禁用**
+**独立回环工作区 pilot · 0.36.1 · 默认推理禁用**
 
 **简体中文** | [English](<README.en.md>) · [项目首页](<README.md>) · [worker](<services/inference-worker/README.md>) · [API 契约](<contracts/api-v1.md>)
 
-> 本服务是**单进程 SQLite 源码 pilot**，不是生产 SaaS、企业 SSO 或 HA 集群。Web 字幕和管理面板属于同一个工作台，没有独立、已完成的生产 Admin App。0.36.0 历史全仓检查为 **3052 项测试断言**，不是本次发布后新结果；产品验收 **0/98**。四端原生均 **NOT BUILT**，无已验证 EXE/DMG/APK/IPA。
+![实际Web管理页](<docs/media/screenshots/admin-role-page-1.png>)
+
+*服务驱动的实际 Web 管理界面，来自 NON-MODEL 演示；不是独立 API GUI，也不是生产运行证明。*
+
+> **单进程 SQLite 工作区 pilot**，字幕与管理共享 Web 工作台。0.36.1 [Release 已公开](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)，含 6 项资产；当前源码检查 **3098 项断言**。产品验收 **0/98**，四端原生 **NOT BUILT**；生产 SaaS、企业 SSO 与 HA 尚未完成。
 
 ## 职责与边界
 
@@ -18,7 +16,7 @@ python -B -m unittest discover -s tests/api -p test_*.py
 
 **音频来自经过授权的访客客户端**；服务端不打开/枚举声卡、不录服务器麦克风，也不借 ToDesk/远程桌面声音代替访客音源。不导入 prototype 或 App 私有代码。私有推理 worker 与 MT 服务独立，默认不启动。
 
-默认 CODE BUILD ONLY。本次仓库发布只额外授权临时、回环、内存数据库、无模型页面演示与媒体采集；不授权音频、模型/真实 provider、原生 App、SDK 安装或编译，禁止 Docker/WSL。普通持久 API 与 worker 的未来运行需新的明确授权。
+默认 **CODE BUILD ONLY**。持久 API、worker、音频、模型/真实 provider、原生 App、SDK 安装或编译均需明确授权；禁止 Docker/WSL/虚拟化。非模型页面演示仅限临时回环服务、内存数据库与页面媒体，不授予采集或推理权限。
 
 ## 源码检查与未来入口
 
@@ -32,7 +30,7 @@ python -B -m unittest discover -s tests/api -p "test_*.py" -v
 node tooling/code-check.mjs
 ```
 
-以下仅记录**未来得到明确运行授权后**的实际入口，不属于本次非模型演示指令：
+以下为**明确运行授权后**的实际入口：
 
 ```text
 # 先由操作员在进程环境中设置 CANTO_RUNTIME_AUTHORIZED=1
@@ -42,7 +40,12 @@ python -B -m services.api
 
 [模块入口](<services/api/__main__.py>)在缺少精确 `CANTO_RUNTIME_AUTHORIZED=1` 时先退出；一个 Uvicorn worker，默认 **127.0.0.1:18930**，拒绝非回环 bind。环境 flag 只是防误启锁，既不是人的运行许可，也不是 ASR 模式或模型资产批准。`CAV_WEBDIST` 可挂载已构建 Web 静态目录，`/view` 使用同一壳；不启动另一个生产后台。
 
-本次无模型页面演示使用协调者维护的[专用演示工具](<tooling/demo_site.py>)，不把普通 API 的持久数据库配置当内存演示。已有 Web/扩展静态构建后，在进程环境设置 `CANTO_DEMO_AUTHORIZED=1` 并从工程根目录执行 `python -X utf8 -B -m tooling.demo_site --authorized-demo --host 127.0.0.1 --port 18780`；模块 CLI 已由协调者确认，仅用于本次明确授权的非模型任务。此工具不构建 App，硬禁用 provider 并拒绝采集准入；命令文本不等于已录制媒体。状态见[媒体索引](<docs/media/README.md>)，合成正文不是识别/翻译结果。
+<details>
+<summary>非模型页面演示工具与媒体来源</summary>
+
+[专用演示工具](<tooling/demo_site.py>)使用内存数据库，硬禁用 provider 并拒绝采集准入；普通 API 使用持久 SQLite。演示仍需明确授权与已有 Web/扩展静态构建：在进程环境设置 `CANTO_DEMO_AUTHORIZED=1`，从工程根目录执行 `python -X utf8 -B -m tooling.demo_site --authorized-demo --host 127.0.0.1 --port 18780`。工具不构建 App；合成正文不是识别/翻译结果，命令不是媒体证据，来源见[媒体索引](<docs/media/README.md>)。
+
+</details>
 
 ## 环境配置
 
@@ -139,6 +142,18 @@ Web 管理在原工作台内；扩展与四端原生有会话 owner 角色/术�
 
 ## 证据与运维缺口
 
-无监听 ASGI、临时 SQLite、mock WS/provider、有限时间/源码断言只验证合同。历史 0.36.0 全仓 **3052**（Node 903 + Python 2133 + Windows 源码 9 + macOS 源码 7）见[保留报告](<artifacts/code-check/summary.json>)，生成于 2026-12-02T22:10:29.137Z；**不是本次文档/发布后检查**。既有 Starlette/httpx 弃用 warning 不通过临时装包掩盖。
+当前[保留检查报告](<artifacts/code-check/summary.json>)为 **3098** 项断言（Node 903 + Python 2179 + Windows 源码 9 + macOS 源码 7），生成于 **2026-12-03T02:43:31.299Z（UTC）**。无监听 ASGI、临时 SQLite、mock WS/provider 和源码断言仅验证合同；本次文档编辑未重跑测试。[发布核验](<docs/releases/v0.36.1-verification.json>)记录 0.36.1 已公开及 6 项资产的下载摘要。既有 Starlette/httpx 弃用 warning 不通过临时装包掩盖。
 
 尚无生产 HTTPS/WSS/证书、verified signup/密码找回/SSO、完整组织策略、区域/备份擦除、持久音频恢复、分布式 worker/HA、完整不可篡改审计、真实 CPU/GPU 容量、Cantonese 质量或 P95 认证。许可证未决定，模型许可不继承软件包许可。见[实施状态](<docs/implementation-status.md>)、[T01–T30](<docs/remediation-status.md>)、[更新记录](<CHANGELOG.md>)；产品验收保持 **0/98**。
+
+
+<details>
+<summary>分支维护与定向检查</summary>
+
+> Publication branch: **server**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
+
+```text
+python -B -m unittest discover -s tests/api -p test_*.py
+```
+
+</details>

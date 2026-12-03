@@ -1,12 +1,19 @@
 # Inference Worker · Private ASR & Translation Adapters
 
-**CPU phrase / explicit online foundation · Loopback only · Source baseline 0.36.0**
+**CPU phrase / explicit online foundation · Loopback only · 0.36.1**
 
 [简体中文](<README.md>) | **English** · [Project](<../../README.en.md>) · [API](<../api/README.en.md>) · [Private online contract](<../../contracts/private-online-asr-v1.md>)
 
-> Independent FastAPI worker fixed at **127.0.0.1:18931**, called by the product API. ASR and MT both default to `disabled` and must remain **`ready:false` / `not_ready`**. There is no production mock provider. Source is not an approved model, real Cantonese-quality result or real-time performance proof.
->
-> The default remains CODE BUILD ONLY. This publication task’s temporary non-model Web/API demo **does not authorize starting this worker or MT service**, audio, real weight reading/loading, native Apps, SDK installation or compilation. Docker/WSL are forbidden. Four native clients are **NOT BUILT**; product acceptance is **0/98**.
+```mermaid
+flowchart LR
+    API[Product API] --> Worker[Private worker · 127.0.0.1:18931]
+    Worker --> ASR[ASR · default disabled]
+    Worker --> MT[MT · default disabled]
+```
+
+*Source structure diagram, not an inference screenshot or deployment proof. ASR/MT default to `disabled` and return `ready:false`/`not_ready`; there is no production mock provider.*
+
+> The 0.36.1 [Release is public](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) with 6 assets; the current source check records **3098** assertions. Model quality and real-time performance remain unaccepted, four native clients are **NOT BUILT**, and product acceptance is **0/98**. Default **CODE BUILD ONLY**: worker/MT operation, audio, real-weight reading/loading, native Apps and SDK installation/compilation need explicit authorization. A non-model Web demo grants none of these permissions. Docker/WSL/virtualization are forbidden.
 
 ## Narrow responsibility
 
@@ -28,7 +35,7 @@ python -B tooling/bootstrap_environment.py --profile inference
 
 Real installation needs separate authorization, operator-reviewed local wheels, independent manifest SHA-256 and exact locks; see the [offline-install contract](<../../contracts/offline-install-plan-v1.md>). There is no ordinary `pip install` shortcut; templates intentionally remain pending. Installation capability is not model/product runtime permission.
 
-The following is the real entry **only after future explicit authorization and complete configuration**, not a command for this demo:
+The real entry below requires **explicit authorization and complete configuration**:
 
 ```text
 # Operator first sets CANTO_RUNTIME_AUTHORIZED=1 in the separate process environment
@@ -116,6 +123,6 @@ The [MT adapter](<inference_worker/providers.py>) uses the `cantonese-translator
 
 Tests use unittest, httpx ASGITransport, temporary tiny assets/synthetic PCM, fake adapters and injected clocks. They exercise disabled/auth/format/budget/two-document admission, expiry/concurrency/cancellation and sanitized errors. **No listener, real weights, downloads or real audio source is used; these are not model-runtime or legal-review evidence.**
 
-The [historical 0.36.0 summary](<../../artifacts/code-check/summary.json>) records **3052** repository assertions (Node 903 + Python 2133 + Windows source 9 + macOS source 7), generated at 2026-12-02T22:10:29.137Z. It is not the latest check after this documentation/publication change. Native source/reference oracles do not prove C#/Swift/Kotlin compilation. See [implementation status](<../../docs/implementation-status.md>), [remediation ledger](<../../docs/remediation-status.md>) and [changelog](<../../CHANGELOG.en.md>).
+The current [retained check summary](<../../artifacts/code-check/summary.json>) records **3098** assertions (Node 903 + Python 2179 + Windows source 9 + macOS source 7) at **2026-12-03T02:43:31.299Z (UTC)**; tests were not rerun for these documentation edits. [Publication verification](<../../docs/releases/v0.36.1-verification.json>) records the public 0.36.1 Release and downloaded hashes of 6 assets. Native source/reference oracles do not prove C#/Swift/Kotlin compilation. See [implementation status](<../../docs/implementation-status.md>), [remediation ledger](<../../docs/remediation-status.md>) and [changelog](<../../CHANGELOG.en.md>).
 
 Real asset/purpose/commercial approval, actual online models/human-corpus quality, end-to-end P95, CPU/GPU capacity, TLS/certificates, native compilation/devices, durable recovery, HA/operations and formal distribution are not accepted. Offline evaluation only analyzes explicit JSON and never automatically passes product/release gates. Product acceptance remains **0/98**; a narrow technical gate is not whole-system compliance or quality certification.
