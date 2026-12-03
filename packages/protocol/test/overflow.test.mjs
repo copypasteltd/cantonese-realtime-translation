@@ -1,0 +1,3 @@
+import test from'node:test';import assert from'node:assert/strict';import{encodeAudioFrame,decodeAudioFrame,MAX_U64,streamUrl}from'../src/protocol.mjs';
+test('PTS plus duration fits uint64 on encode and decode',()=>{assert.throws(()=>encodeAudioFrame({epoch:1,seq:0n,ptsSamples:MAX_U64,samples:new Int16Array(1)}),/overflows/);const b=encodeAudioFrame({epoch:1,seq:0n,ptsSamples:0n,samples:new Int16Array(1)});new DataView(b).setBigUint64(20,MAX_U64);assert.throws(()=>decodeAudioFrame(b),/overflows/);});
+test('remote plaintext WS is not a permitted production route',()=>{assert.throws(()=>streamUrl('http://remote.example'),/WSS/);assert.equal(streamUrl('https://remote.example'),'wss://remote.example/v1/streams');});

@@ -1,0 +1,13 @@
+{
+  "name": "@cantonese-caption/web",
+  "private": true,
+  "version": "0.11.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test ../../tests/web/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

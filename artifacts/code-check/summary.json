@@ -1,0 +1,81 @@
+{
+  "phase": "code-build-only",
+  "generated_at": "2026-12-02T23:44:40.093Z",
+  "service_start_allowed": false,
+  "model_load_allowed": false,
+  "browser_start_allowed": false,
+  "native_compilation_verified": false,
+  "steps": [
+    {
+      "name": "build-independent-clients",
+      "exit_code": 0,
+      "seconds": 1.66,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false
+    },
+    {
+      "name": "client-boundaries",
+      "exit_code": 0,
+      "seconds": 0.33,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false
+    },
+    {
+      "name": "static-source-parse",
+      "exit_code": 0,
+      "seconds": 2.06,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false
+    },
+    {
+      "name": "declared-dependency-inventory",
+      "exit_code": 0,
+      "seconds": 0.12,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false
+    },
+    {
+      "name": "node-unit-and-native-static",
+      "exit_code": 0,
+      "seconds": 31.12,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false,
+      "tests": 903
+    },
+    {
+      "name": "python-no-socket-suites",
+      "exit_code": 0,
+      "seconds": 217.01,
+      "passed": true,
+      "timeout_ms": 300000,
+      "timed_out": false,
+      "tests": 2156
+    },
+    {
+      "name": "windows-source-contract",
+      "exit_code": 0,
+      "seconds": 0.11,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false,
+      "tests": 9
+    },
+    {
+      "name": "macos-source-contract",
+      "exit_code": 0,
+      "seconds": 0.12,
+      "passed": true,
+      "timeout_ms": 120000,
+      "timed_out": false,
+      "tests": 7
+    }
+  ],
+  "passed": true,
+  "executed_test_assertions": 3075,
+  "evidence_limit": "Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence."
+}

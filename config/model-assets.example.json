@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "profile": "canto-funasr-nano-int8-cpu4-hymt2-phrase-terms-v2",
+  "assets": [
+    {
+      "id": "REVIEW-ASR-1",
+      "role": "asr",
+      "path": "encoder_adaptor.int8.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-2",
+      "role": "asr",
+      "path": "llm.int8.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-3",
+      "role": "asr",
+      "path": "embedding.int8.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-4",
+      "role": "asr",
+      "path": "Qwen3-0.6B/tokenizer.json",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-5",
+      "role": "asr",
+      "path": "Qwen3-0.6B/tokenizer_config.json",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-6",
+      "role": "asr",
+      "path": "Qwen3-0.6B/vocab.json",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-ASR-7",
+      "role": "asr",
+      "path": "Qwen3-0.6B/merges.txt",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-ASR-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-MT",
+      "role": "mt",
+      "path": "Hy-MT2-7B-Q4_K_M.gguf",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-MT-WEIGHTS"
+    },
+    {
+      "id": "REVIEW-RUNTIME",
+      "role": "runtime",
+      "path": "llama-server.exe",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "REVIEW-RUNTIME-EXE"
+    }
+  ]
+}

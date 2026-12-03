@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' wss: ws://127.0.0.1:* ws://localhost:*; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="color-scheme" content="light">
+  <title>粤语字幕 · 实时工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/management.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至字幕工作台</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="粤语字幕工作台首页"><span class="brand-mark" aria-hidden="true">粤</span><span>粤语字幕<span class="brand-sub">实时工作台</span></span></a>
+    <div class="header-actions"><span id="identity-label" class="identity">未登录</span><button id="logout" class="button quiet" hidden>退出登录</button><span class="pilot-label">本机试用版</span></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section id="viewer-banner" class="viewer-banner" hidden><span class="eyebrow">只读观看</span><h1>粤语原文与中文译文</h1><p>此页面只读显示获邀会话的原文与译文，不采集音频、不提供会话控制。刷新后需要重新打开邀请链接。</p></section>
+    <section id="auth-panel" class="auth-panel" hidden aria-labelledby="auth-heading">
+      <div class="auth-intro"><span class="eyebrow">清晰听见，准确记录</span><h1 id="auth-heading">让原文先抵达，<br>让交流不断线。</h1><p>粤语识别与简体中文翻译分开呈现。授权后才会采集本机麦克风，停止即释放音源。</p><ul class="principles"><li>音源与权限始终可见</li><li>原文先行，译文随后补齐</li><li>会话按角色授权，导出仅限所有者</li></ul></div>
+      <div class="auth-box"><div class="auth-tabs" role="group" aria-label="账户操作"><button id="login-tab" class="tab active" aria-pressed="true">登录</button><button id="register-tab" class="tab" aria-pressed="false">注册账户</button></div><h2 id="auth-form-heading">登录工作台</h2><p class="muted">普通浏览器会话使用安全 Cookie，不在本地保存访问令牌。</p><form id="auth-form"><div id="display-name-field" hidden><label for="display-name">姓名</label><input id="display-name" name="display_name" autocomplete="name" maxlength="80"></div><label for="email">电子邮箱</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"><label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="256"><p id="auth-error" class="field-error" role="alert"></p><button id="auth-submit" class="button primary full" type="submit">登录</button></form><p id="registration-note" class="small muted" hidden>注册仅用于本机试用，尚未开放邮箱验证与公开注册服务。</p></div>
+    </section>
+    <section id="account-security" class="management-panel" aria-label="账户安全" hidden></section>
+    <section id="management-panel" class="management-panel" aria-label="工作区、术语与留存管理" hidden></section>
+    <div id="owner-workspace" class="workspace" hidden>
+      <aside class="session-sidebar" aria-labelledby="sessions-heading"><div class="sidebar-heading"><h2 id="sessions-heading">我的会话</h2><button id="refresh-sessions" class="button quiet" aria-label="刷新会话列表">刷新</button></div><form id="create-session-form"><label for="session-title">会话名称</label><input id="session-title" name="title" required maxlength="120" placeholder="输入本次会话名称"><label for="session-scenario">使用场景</label><select id="session-scenario"><option value="conversation">日常交流</option><option value="meeting">会议记录</option></select><button id="create-session" class="button secondary full" type="submit">新建会话</button></form><p id="session-list-empty" class="small muted">尚无会话。新建后可查看音源与模型状态。</p><ul id="session-list" class="session-list" aria-label="会话列表"></ul><div class="sidebar-note"><span class="eyebrow">隐私边界</span><p>网页仅提供本机麦克风音轨。浏览器标签页及系统音频请使用对应客户端，不会自动混入当前会话。</p></div></aside>
+      <section class="workbench" aria-labelledby="session-heading"><div class="session-heading"><div><span class="eyebrow">粤语 → 简体中文</span><h1 id="session-heading">请选择或创建会话</h1><p id="session-meta" class="muted">字幕来自实际音源，不提供预置演示字幕。</p></div><span id="session-state" class="status-tag">尚未选择</span></div>
+        <section id="model-card" class="model-card" aria-labelledby="model-heading"><div><h2 id="model-heading">模型服务</h2><p id="model-status">正在检查模型状态…</p></div><button id="refresh-capabilities" class="button quiet">重新检查</button></section>
+        <section id="mic-permission-card" class="mic-card" aria-labelledby="mic-heading"><div class="mic-title"><div><span class="eyebrow">当前音源轨</span><h2 id="mic-heading">本机麦克风</h2></div><span id="capture-state" class="status-tag">未采集</span></div><dl class="signal-grid"><div><dt>音源权限</dt><dd id="mic-permission">尚未申请 · 点击开始后由浏览器询问</dd></div><div><dt>音轨标识</dt><dd id="track-label">尚未建立</dd></div><div><dt>传输积压</dt><dd id="backlog-status">尚未开始</dd></div><div><dt>采样格式</dt><dd>16 kHz · 单声道 PCM</dd></div></dl><div aria-labelledby="input-diagnostics-heading"><h3 id="input-diagnostics-heading">输入诊断</h3><p id="input-diagnostics" role="status" aria-live="polite" aria-atomic="true" aria-describedby="input-diagnostics-help">未采集；仅在明确授权并开始后观察处理后PCM，不回听、不保存原音。</p><p id="input-diagnostics-help" class="small muted">仅观察重采样、浏览器处理后的 PCM 数值；音频上下文率不是硬件实际采样率证明。这不是语音检测或权限诊断，不能证明声音来自预期来源。不回听、不保存原音，不会自动申请权限、切换来源或重启采集；停止或切换身份后立即清空。</p></div><p id="recording-reason" class="small muted">请先创建或选择会话。</p><div class="capture-actions"><button id="start-mic" class="button primary" disabled>开始麦克风</button><button id="stop-mic" class="button danger" disabled>停止采集</button><span id="capture-feedback" class="small muted" role="status" aria-live="polite">不会在后台自动请求权限。</span></div><p class="small privacy-note">点击停止后立即释放麦克风，再等待已接收音频处理结束。网络确认不代表字幕已经识别完成。</p></section>
+        <section class="owner-actions" aria-label="会话所有者操作"><button id="complete-session" class="button secondary" disabled>完成会话</button><div class="export-actions"><label for="export-format" class="sr-only">导出格式</label><select id="export-format"><option value="txt">纯文本 TXT</option><option value="json">结构化 JSON</option></select><button id="export-session" class="button quiet" disabled>导出字幕</button></div><button id="invite-viewer" class="button quiet" disabled>创建观看邀请</button><button id="delete-session" class="button danger" aria-describedby="delete-reason" disabled>删除空闲会话</button></section><p id="delete-reason" class="small muted">仅会话所有者可删除空闲会话。</p><div id="invite-result" class="invite-result" hidden><label for="invite-link">只读邀请链接（仅向可信任的人提供）</label><div class="invite-link-row"><input id="invite-link" type="text" readonly autocomplete="off"><button id="copy-invite" class="button secondary">复制链接</button></div><p class="small muted">有效期 1 小时。秘密仅位于链接片段；观看者兑换后立即从地址栏移除。</p></div><ul id="invite-list" class="invite-list" aria-label="本页创建的观看邀请" hidden></ul><p class="small muted">可撤销本页创建的邀请，同时使已兑换的观看授权失效。退出或刷新会清除此处列表；邀请仍按有效期失效。</p>
+      </section>
+    </div>
+    <section id="transcript-panel" class="transcript-panel" hidden aria-labelledby="transcript-heading"><div class="transcript-heading"><div><span class="eyebrow" id="transcript-eyebrow">原文先行 · 译文随后补齐</span><h2 id="transcript-heading">实时字幕</h2></div><div class="poll-status"><span class="status-dot" aria-hidden="true"></span><span id="snapshot-status" role="status">等待会话</span></div></div><div class="transcript-columns" id="transcript-column-headings"><span>粤语原文</span><span>简体中文译文</span></div><p id="transcript-empty" class="transcript-empty">尚无字幕。模型就绪并开始采集后，识别出的原文将在此出现。</p><ol id="segments" class="segments" aria-label="字幕片段" aria-live="polite" aria-relevant="additions text"></ol><p id="viewer-refresh-note" class="small muted" hidden>观看授权仅保存在当前页面内存中；刷新或关闭页面会清除。</p></section>
+    <section id="transcript-manager" class="management-panel" aria-label="字幕检索、修订与导出" hidden></section>
+  </main>
+  <footer>音频由授权客户端采集 · 原文识别后独立翻译 · 模型未就绪时不生成字幕</footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic_example_not_a_corpus",
+  "kind": "synthetic",
+  "authorization": {
+    "basis": "synthetic"
+  },
+  "normalization": "nfc-drop-whitespace-v1",
+  "items": [
+    {
+      "id": "good",
+      "split": "holdout",
+      "speaker_id": "synthetic_speaker_good",
+      "source_group": "synthetic_source_good",
+      "strata": [
+        "near_field"
+      ],
+      "reference_status": "scorable",
+      "source_text": "甲乙丙",
+      "duration_ms": 1000,
+      "latency_group": "warm"
+    },
+    {
+      "id": "failed",
+      "split": "holdout",
+      "speaker_id": "synthetic_speaker_failed",
+      "source_group": "synthetic_source_failed",
+      "strata": [
+        "near_field"
+      ],
+      "reference_status": "scorable",
+      "source_text": "丁戊",
+      "duration_ms": 1000,
+      "latency_group": "cold"
+    },
+    {
+      "id": "overlap",
+      "split": "holdout",
+      "speaker_id": "synthetic_speaker_overlap",
+      "source_group": "synthetic_source_overlap",
+      "strata": [
+        "overlap"
+      ],
+      "reference_status": "unintelligible",
+      "source_text": null,
+      "duration_ms": 1000,
+      "latency_group": "short"
+    },
+    {
+      "id": "disputed",
+      "split": "holdout",
+      "speaker_id": "synthetic_speaker_disputed",
+      "source_group": "synthetic_source_disputed",
+      "strata": [
+        "near_field"
+      ],
+      "reference_status": "scorable",
+      "source_text": "否定示例",
+      "duration_ms": 1000,
+      "latency_group": "warm"
+    },
+    {
+      "id": "dev",
+      "split": "development",
+      "speaker_id": "synthetic_speaker_dev",
+      "source_group": "synthetic_source_dev",
+      "strata": [
+        "near_field"
+      ],
+      "reference_status": "scorable",
+      "source_text": "開發例",
+      "duration_ms": 1000,
+      "latency_group": "warm"
+    }
+  ]
+}

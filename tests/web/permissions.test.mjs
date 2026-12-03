@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{recordingGate}from'../../apps/web/src/core.mjs';
+const base={viewer:false,user:{id:'u'},session:{id:'s',state:'idle'},capabilities:{ready:true,provider_ready:true},secure:true,supported:true,phase:'idle'};
+test('scope and expiry gates are enforced before requesting user microphone',()=>{assert.equal(recordingGate({...base,session:{...base.session,permissions:{read:true,capture:false}}}).allowed,false);assert.equal(recordingGate({...base,session:{...base.session,expires_at:Date.now()/1000-1}}).allowed,false);assert.equal(recordingGate({...base,session:{...base.session,permissions:{read:true,capture:true}}}).allowed,true);});
