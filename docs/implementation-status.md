@@ -21,7 +21,7 @@
 | 模块 | 已有实现 | 仍需完成/验证 |
 |---|---|---|
 | [会话与鉴权](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/README.md>) | scrypt账号、团队membership与会话scope、修改密码/全账户凭据和本人观看邀请撤销、登录纪元竞态护栏、精确Origin/Host/CSP及容量边界 | verified signup/OIDC/SSO、完整组织策略/原生端管理、生产安全及多实例HA |
-| [字幕内容](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/content.py>) | 机器历史触发器、人工稿append-only CAS、literal检索、machine/reviewed TXT/JSON/SRT/VTT一致快照导出与X-Result-Version | Web编辑/检索已接但未浏览器验收；其他端入口、大型记录性能和正式产品验收未完成 |
+| [字幕内容](<../services/api/content.py>) | 机器历史触发器、人工稿append-only CAS、literal检索、machine/reviewed TXT/JSON/SRT/VTT一致快照导出与X-Result-Version | Web编辑/检索已接但未浏览器验收；其他端入口、大型记录性能和正式产品验收未完成 |
 | [术语](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/glossary.py>) | tenant/session版本、继承/override、50条/4000字符预算、段入队固定、MT用户JSON数据上下文、segment版本/hash | 六端会话术语编辑已有源码；非Web tenant术语写入、真实模型质量和正式法务/质量门禁未完成 |
 | [留存删除](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>) | 候选30天/可配0..365天、0天完成后60秒TTL、过期拒读/拒音、idle限批回收、local_sqlite_content删除回执 | 0天不是纯RAM；备份/下载副本/对象存储/物理WAL擦除和区域合同未实现 |
 | [事件](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/events.py>) | 授权增量轮询、60秒/1000事件、严格cursor、过窗快照、读取后重授权和viewer净化 | Web/扩展均已接bounded增量轮询，15秒/显式mutation补元数据；非SSE/WS fanout，瞬态失败不一定有持久事件 |
