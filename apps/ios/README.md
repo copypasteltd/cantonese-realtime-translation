@@ -100,3 +100,5 @@ python -X utf8 -B -m unittest discover -s tests/native -p "test_ios_*.py" -v
 ## 仍需实施/验证
 
 原生编译/依赖ABI、签名/公证/商店分发、真实权限/设备/保存提供者/网络、取消与后台时序、键盘/IME/读屏/布局、长时性能/能耗、真实粤语质量/P95都未验。组织成员同意/邀请、非Web tenant术语写入、完整工作区/会话分页和删除治理、完整事件分发/恢复、完整诊断/神经VAD与快慢质量分层仍未完成；不能把全部剩余归因于禁止运行。当前**无已验证IPA / signed device app**，四原生目标not_built保持不变。
+
+组件投影额外保留 `services/api/content.py`，仅作为既有源码契约检查读取的协议参考，并保留共享有限测试夹具；这不表示原生分支可部署服务端，完整服务端仍在 main/server。
