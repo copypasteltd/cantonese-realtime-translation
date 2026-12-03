@@ -483,7 +483,7 @@
         "unknown_graph"
       ],
       "path": "apps/chrome-extension/src/manifest.json",
-      "sha256": "bd3ece70afbb4dc77f3e3946b4cdb0d52c0dcbb317143c027a99b6081b5e82ab"
+      "sha256": "30064e27919406252635af9f6f3c4360b3f20652e2e26099554fb9fe6b721d96"
     },
     {
       "bytes": 400,
@@ -537,7 +537,7 @@
       "sha256": "912b2408107b191485e521bdf265f958c8c5d47726fb4c0cc9207c06268b3217"
     },
     {
-      "bytes": 711,
+      "bytes": 712,
       "coverage": "narrow-parsed",
       "format": "npm-package-json",
       "limitations": [
@@ -547,7 +547,7 @@
         "source_declarations_only"
       ],
       "path": "package.json",
-      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+      "sha256": "229ea3f87d136cc4df427df0a9e3fa0be83bfefd02cbbeede9f64958b1de28b7"
     },
     {
       "bytes": 121,

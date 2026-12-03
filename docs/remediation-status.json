@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "baseline_version": "0.36.0",
+  "baseline_version": "0.36.1",
   "phase": "code-build-only-remediation",
   "source_gap_report_version": "0.16.0",
   "tasks": [

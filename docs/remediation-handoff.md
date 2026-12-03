@@ -1,12 +1,12 @@
-# Evidence-bound remediation handoff | 0.36.0
+# Evidence-bound remediation handoff | 0.36.1
 
 Code-build-only remaining-work classification. 30 tasks remain; 98 requirements, accepted 0; objective_complete=false.
 
 No service, browser, audio, model, compiler/SDK, install or network authorization is granted. Future continue is not a grant.
 
-Summary generated_at (quoted observation only): 2026-12-03T02:28:21.409Z
+Summary generated_at (quoted observation only): 2026-12-03T02:43:31.299Z
 
-Source fingerprint: 3d5e871d4e93791ee3c47c587ab63994a0c3978e08bfe6d038550fd0d40eb134
+Source fingerprint: c52a30e7ff3d16f510da1d6864bbccdd71e3a86376df72a258815dcfe621e487
 
 Exact selected input/source byte fingerprints and exact current official builder documents; no wall-clock expiry or whole-workspace atomicity claim.
 
