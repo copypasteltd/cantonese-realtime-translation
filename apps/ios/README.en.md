@@ -97,6 +97,8 @@ python -X utf8 -B -m unittest discover -s tests/native -p "test_ios_*.py" -v
 
 Entry evidence: [Node source checks](<static-contract.test.mjs>) · [role pages](<../../tests/native/test_ios_role_pages.py>) · [export checks](<../../tests/native/test_ios_export.py>). These inspect text, synthetic JSON/PCM fixtures and independent Python oracles; **they do not execute C#/Swift/Kotlin, platform JSON libraries/UI, network, audio or models**. Consult the [implementation status](<../../docs/implementation-status.md>) for the historical integrated baseline, not a new rerun.
 
+Component projections keep `services/api/content.py` solely as a read-only protocol/source-contract fixture used by existing Windows checks, together with shared finite test fixtures. It does not turn a native branch into a deployable server; the complete server source lives on main/server.
+
 ## Remaining implementation and validation
 
 Native compilation/dependency ABI, signing/notarization/store distribution, actual permissions/devices/save providers/network, cancellation/background timing, keyboard/IME/accessibility/layout, long-run performance/power and real Cantonese quality/P95 remain unverified. Organization consent/invitations, non-Web tenant glossary writing, complete workspace/session paging/deletion governance, full event fanout/recovery, full diagnostics/neural VAD and fast/quality model tiers remain unfinished. Not all remaining work is merely blocked by runtime restrictions. **No verified IPA / signed device app is delivered; all four native targets remain not_built.**
