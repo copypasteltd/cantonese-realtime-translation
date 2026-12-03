@@ -1,10 +1,14 @@
 # API · Sessions, Authorization & Caption Content
 
-**Independent loopback workspace pilot · Source baseline 0.36.0 · Inference disabled by default**
+**Independent loopback workspace pilot · 0.36.1 · Inference disabled by default**
 
 [简体中文](<README.md>) | **English** · [Project](<../../README.en.md>) · [Worker](<../inference-worker/README.en.md>) · [API contract](<../../contracts/api-v1.md>)
 
-> This is a **single-process SQLite source pilot**, not production SaaS, enterprise SSO or an HA cluster. Captions and administration share one Web workbench; there is no separate completed production Admin App. The historical 0.36.0 repository check recorded **3052 test assertions**, not a new post-publication result. Product acceptance is **0/98**. Four native clients remain **NOT BUILT**; no validated EXE/DMG/APK/IPA is delivered.
+![Actual Web administration page](<../../docs/media/screenshots/admin-role-page-1.png>)
+
+*An actual service-driven Web administration page from a NON-MODEL demo. It is not a standalone API GUI or evidence of production operation.*
+
+> **Single-process SQLite workspace pilot** with captions and administration in one Web workbench. The 0.36.1 [Release is public](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) with 6 assets; the current source check records **3098 assertions**. Product acceptance is **0/98**, four native clients remain **NOT BUILT**, and production SaaS, enterprise SSO and HA are unfinished.
 
 ## Responsibility & boundary
 
@@ -12,7 +16,7 @@ The [application factory](<app.py>) assembles account/tenant membership, session
 
 **Audio comes from an authorized visitor client.** The server never opens/enumerates sound devices, records a server microphone, or substitutes ToDesk/remote-desktop audio for visitor audio. It imports no prototype or private App code. The private inference worker and MT service are separate and are not started by default.
 
-The default is CODE BUILD ONLY. This repository-publication task adds only a temporary loopback, in-memory, non-model page demo/media exception. It does not authorize audio, models/real providers, native Apps, SDK installation or compilation. Docker/WSL are forbidden. Future operation of the normal persistent API/worker needs a new explicit request.
+The default is **CODE BUILD ONLY**. Persistent API/worker operation, audio, models/real providers, native Apps, SDK installation and compilation require explicit authorization. Docker/WSL/virtualization are forbidden. Non-model page demos are limited to temporary loopback services, in-memory databases and page media; they grant no capture or inference permission.
 
 ## Source checks & future entry point
 
@@ -26,7 +30,7 @@ python -B -m unittest discover -s tests/api -p "test_*.py" -v
 node tooling/code-check.mjs
 ```
 
-The following documents the actual entry **only after future explicit runtime authorization**. It is not an instruction for this non-model demo:
+The actual entry below requires **explicit runtime authorization**:
 
 ```text
 # Operator first sets CANTO_RUNTIME_AUTHORIZED=1 in the process environment
@@ -36,7 +40,12 @@ python -B -m services.api
 
 The [module entry](<__main__.py>) exits unless `CANTO_RUNTIME_AUTHORIZED=1` exactly. It uses one Uvicorn worker, defaults to **127.0.0.1:18930**, and rejects non-loopback binds. That flag only prevents accidental startup: it is not human permission, an ASR mode or model-asset approval. `CAV_WEBDIST` optionally mounts an already built Web distribution; `/view` shares the shell, not another production admin app.
 
-For this task, use the coordinator’s [dedicated demo tool](<../../tooling/demo_site.py>), not the normal API’s persistent DB. With existing Web/extension static builds, set `CANTO_DEMO_AUTHORIZED=1` in the process environment and run `python -X utf8 -B -m tooling.demo_site --authorized-demo --host 127.0.0.1 --port 18780` from the project root. The coordinator confirmed this module CLI for this explicitly authorized non-model task only. It never builds Apps, hard-disables providers and rejects capture admission. Command text does not prove recorded media. See the [media index](<../../docs/media/README.en.md>); synthetic seeded text is not recognition/translation output.
+<details>
+<summary>Non-model page demo tool and media provenance</summary>
+
+The [dedicated demo tool](<../../tooling/demo_site.py>) uses an in-memory DB, hard-disables providers and rejects capture admission; the normal API uses persistent SQLite. It requires explicit demo authorization and existing Web/extension static builds: set `CANTO_DEMO_AUTHORIZED=1` in the process environment, then run `python -X utf8 -B -m tooling.demo_site --authorized-demo --host 127.0.0.1 --port 18780` from the project root. The tool does not build Apps. Seeded text is synthetic, not recognition/translation output; commands are not recorded-media evidence. See the [media index](<../../docs/media/README.en.md>).
+
+</details>
 
 ## Environment configuration
 
@@ -133,6 +142,6 @@ Deletion cascades local content/history/invitations/session roles/terms. Hash-on
 
 ## Evidence & operational gaps
 
-No-listener ASGI, temporary SQLite, mock WS/providers and bounded time/source assertions verify contracts only. Historical 0.36.0 repository total **3052** (Node 903 + Python 2133 + Windows source 9 + macOS source 7) is in the [retained report](<../../artifacts/code-check/summary.json>), generated at 2026-12-02T22:10:29.137Z. **It is not a check after these documentation/publication changes.** Existing Starlette/httpx deprecation warnings are not hidden by installing packages.
+The current [retained check report](<../../artifacts/code-check/summary.json>) records **3098** assertions (Node 903 + Python 2179 + Windows source 9 + macOS source 7) at **2026-12-03T02:43:31.299Z (UTC)**. No-listener ASGI, temporary SQLite, mock WS/providers and source assertions verify contracts only; tests were not rerun for these documentation edits. [Publication verification](<../../docs/releases/v0.36.1-verification.json>) records the public 0.36.1 Release and downloaded hashes of 6 assets. Existing Starlette/httpx deprecation warnings are not hidden by installing packages.
 
 Production HTTPS/WSS/certificates, verified signup/password recovery/SSO, complete organization policies, region/backup erasure, durable audio recovery, distributed workers/HA, tamper-resistant audit, real CPU/GPU capacity, Cantonese quality and P95 certification are unfinished. The project license is undecided; model licenses do not inherit package licenses. See [implementation status](<../../docs/implementation-status.md>), [T01–T30](<../../docs/remediation-status.md>) and [changelog](<../../CHANGELOG.en.md>). Product acceptance remains **0/98**.

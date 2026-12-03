@@ -1,48 +1,67 @@
-# Actual UI media index
+# Product gallery and interface previews
 
-[简体中文](<README.md>) · [Provenance and SHA-256 manifest](<publication-manifest.json>) · [Publishing workflow](<../publishing/README.en.md>)
+[简体中文](<README.md>) · [Project home](<../../README.en.md>) · [All media sources and SHA-256](<publication-manifest.json>)
 
-> Captured 2026-12-03, Asia/Taipei, during the explicitly authorized local **NON-MODEL** demo. Actual [Web source](<../../apps/web/src/index.html>) / [API factory](<../../services/api/app.py>) use synthetic RAM fixtures. This is not recorded speech, recognition/model quality, production or native acceptance. All images/recordings retain the LOCAL DEMO banner and SYNTHETIC text.
+![Actual Web workbench, administration and extension-module screenshot overview](<previews/product-overview.png>)
 
-## Available media
+This gallery shows **actual page screenshots, recordings, screenshot compositions and source-informed interface studies**, each with its origin. Demo text is synthetic; no audio was captured and no model was invoked.
 
-| Scope | Screenshots | Short video | GIF | Evidence boundary |
-|---|---|---|---|---|
-| Web login | [PNG](<screenshots/web-login.png>) | [Raw recording](<recordings/web-admin-demo-raw.mp4>) | — | Actual production UI, PUBLIC disposable demo identity, masked password |
-| Caption workbench | [PNG](<screenshots/web-workbench.png>) | Raw video covers login/management | — | Seeded bilingual text, not model output |
-| Embedded administration/role pages | [Roles](<screenshots/admin-role-page-1.png>), [terms/retention](<screenshots/admin-overview.png>) | [4× MP4](<recordings/web-admin-demo.mp4>) | [GIF](<gifs/web-admin-demo.gif>) | Administration is inside the workbench, not a separately shipped admin App |
-| Transcript review/history | [PNG](<screenshots/web-transcript-history.png>) | — | — | Real loading of separate readonly machine/human histories; synthetic fixtures |
-| Extension management UI harness | [PNG](<screenshots/extension-harness-role-page.png>) | [4× MP4](<recordings/extension-harness-demo.mp4>) | [GIF](<gifs/extension-harness-demo.gif>) | Actual sidepanel HTML/CSS and panel/manager modules plus real local API; mocked Chrome messaging, **NOT a loaded MV3 extension** |
-| Windows/macOS/Android/iOS | Not captured | Not captured | Not fabricated | **NOT BUILT**; no SDK installation, compiler or native App execution |
+## Actual Web pages
 
-![Synthetic caption workbench](<screenshots/web-workbench.png>)
+![Bilingual caption workbench](<screenshots/web-workbench.png>)
 
-![Administration role page](<screenshots/admin-role-page-1.png>)
+*Original Web capture: Cantonese source, Chinese translation and an independent human edition.*
 
-![Extension UI harness, not MV3 execution](<screenshots/extension-harness-role-page.png>)
+| Login | Session roles |
+| --- | --- |
+| ![Actual login page](<screenshots/web-login.png>) | ![Actual session-role management](<screenshots/admin-role-page-1.png>) |
 
-## Observed actions and derivation
+| Terminology and retention | History and review |
+| --- | --- |
+| ![Actual terminology/retention controls](<screenshots/admin-overview.png>) | ![Actual transcript history loading](<screenshots/web-transcript-history.png>) |
 
-- Web: actual login → explicit first20-row role Load → Next to remaining7. Caption workbench and explicit segment-history loading were also observed. No Start/capture/audio permission/model invocation.
-- Extension harness: explicit Connect → Load roles returned20rows. The loaded capability later expired; the final fill was readonly and not executed. **No successful flip or Save is claimed.** Its recording reached the180-second cap, not the entire task.
-- [Raw Web MP4](<recordings/web-admin-demo-raw.mp4>):183.666s,1424×848,silent,BrowserSkill complete/user_stopped.
-- [Raw harness MP4](<recordings/extension-harness-demo-raw.mp4>):180s,1084×848,silent,complete/duration_limit.
-- Short MP4/GIF: Web source115–183s; harness100–179s. Local FFmpeg trim, **4× speed**, resampling and downscaling, nonessential metadata removed. No inserted or redrawn UI frames. Looping GIFs are previews, not realtime performance evidence.
-- Actual byte lengths, SHA-256, sources and transform ranges are in the [manifest](<publication-manifest.json>). Hashes are not signed authenticity or comprehensive security evidence.
+Administration and captions share one Web workbench. [Web guide](<../../apps/web/README.en.md>) · [API guide](<../../services/api/README.en.md>).
 
-## Reproducible safe demo
+## Watch the workflow
 
-The [demo tool](<../../tooling/demo_site.py>) binds only127.0.0.1:18780 with a RAM database. Provider stays not_ready; track POSTs and stream WebSockets are refused. It serves existing static builds and never builds them itself.
+![Actual Web role-page recording at4x speed](<gifs/web-admin-demo.gif>)
 
-```bash
-node tooling/build.mjs
-CANTO_DEMO_AUTHORIZED=1 python -X utf8 -B -m tooling.demo_site --authorized-demo
-```
+*Explicit role loading and Next; silent GIF preview at4× speed. [Original-speed MP4](<recordings/web-admin-demo-raw.mp4>) · [Short MP4](<recordings/web-admin-demo.mp4>)*
 
-PUBLIC fixture identity demo@example.test and its source-defined public password are disposable local-demo data, not production secrets. Harness URL: http://127.0.0.1:18780/_demo/extension.
+## Chrome extension module demo
 
-Recording, task Agent Windows and unused task tabs were closed; the managed demo process was stopped and its termination collected. Unrelated applications were untouched. Exported media remain independent files, not remote-recall or physical-erasure evidence.
+![Actual extension management module in a UI harness](<screenshots/extension-harness-role-page.png>)
 
-## Maintenance
+![Extension module connecting and loading roles, at4x speed](<gifs/extension-harness-demo.gif>)
 
-On relevant UI changes, update both language READMEs, media provenance and release notes together. Recapture only within authorized scope, then use publisher --include-media to plan/apply/non-force push/verify. Native and real extension lifecycle acceptance remain outstanding; harnesses, placeholders and generated images must never impersonate runtime evidence.
+Actual sidepanel HTML/CSS and management modules connect to the real local API; the harness mocks Chrome messaging. **This is not a loaded MV3 extension or capture validation.** Only successful Connect/Load roles are claimed, not Save or page navigation. [Original-speed MP4](<recordings/extension-harness-demo-raw.mp4>) · [Short MP4](<recordings/extension-harness-demo.mp4>) · [Extension guide](<../../apps/chrome-extension/README.en.md>).
+
+## Native interface studies
+
+![Windows, macOS, Android and iOS source-interface studies, not running applications](<previews/native-previews.png>)
+
+These studies are drawn from current control source: **NOT BUILT, not device photographs or runtime screenshots**. Permanent Chinese/English labels remain inside each image. Controls are regrouped for explanation; actual OS layout may differ. The illustrated idle state has empty captions and no fabricated recognition result.
+
+| Desktop source studies | Mobile source studies |
+| --- | --- |
+| [![Windows](<previews/windows-ui-preview.png>)](<previews/windows-ui-preview.png>) | [![Android](<previews/android-ui-preview.png>)](<previews/android-ui-preview.png>) |
+| [![macOS](<previews/macos-ui-preview.png>)](<previews/macos-ui-preview.png>) | [![iOS](<previews/ios-ui-preview.png>)](<previews/ios-ui-preview.png>) |
+
+[Control sources, reviewed ranges and generator provenance](<previews/native-preview-provenance.json>) records reference-file hashes. The images establish no SDK/type checking, signing, device or performance validation.
+
+<details>
+<summary>Capture and transformation record</summary>
+
+- Actual screenshots/recordings:2026-12-03, Asia/Taipei. The [isolated demo factory](<../../tooling/demo_site.py>) serves actual Web/API modules with synthetic RAM data; provider remains not_ready, track creation and stream WebSockets are refused.
+- Web: login → load20 roles → Next to remaining7; captions and explicit segment-history loading also observed. Raw video:183.666s,1424×848,silent.
+- Extension harness: Connect → Load roles returned20 rows. The capability later expired, making the final fill readonly and unexecuted. Raw video:180s,1084×848,stopped at its duration limit, not an entire-task recording.
+- Short MP4/GIF: Web115–183s, harness100–179s, local FFmpeg4× speed/downscale/resample, without inserted or redrawn UI. Screenshot composition only arranges/resizes original captures, which are retained.
+- Native studies use Pillow and reviewed control source, with no App execution, native build, SDK installation, browser, audio or model invocation.
+- The [media manifest](<publication-manifest.json>) records18 image/video files with actual lengths, SHA-256 and type. Hashes verify integrity, not signatures or authenticity.
+- Demo, recording and task browser windows were closed.
+
+</details>
+
+## Maintaining these views
+
+Update both README languages, media provenance and relevant version notes with UI changes. Recapture within the current runtime authorization. Preserve original captures and label source studies explicitly; verify before synchronizing through the [publishing workflow](<../publishing/README.en.md>).

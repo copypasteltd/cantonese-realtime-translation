@@ -1,12 +1,19 @@
 # Inference Worker · 私有识别与翻译适配
 
-**CPU 分句 / 显式在线基础 · 仅回环 · 源码基线 0.36.0**
+**CPU 分句 / 显式在线基础 · 仅回环 · 0.36.1**
 
 **简体中文** | [English](<README.en.md>) · [项目首页](<../../README.md>) · [API](<../api/README.md>) · [私有在线契约](<../../contracts/private-online-asr-v1.md>)
 
-> 独立 FastAPI worker，固定 **127.0.0.1:18931**，由产品 API 调用。ASR 与 MT 默认均 `disabled`，必须保持 **`ready:false` / `not_ready`**；没有生产 mock provider。源码不是获准模型、实际粤语质量或实时性能证据。
->
-> 默认 CODE BUILD ONLY。本次仓库发布的临时无模型 Web/API 演示**不授权启动此 worker 或 MT 服务**，不授权任何音频、权重读取/加载、原生 App、SDK 安装或编译。禁止 Docker/WSL。四端原生均 **NOT BUILT**；产品验收 **0/98**。
+```mermaid
+flowchart LR
+    API[产品 API] --> Worker[私有 worker · 127.0.0.1:18931]
+    Worker --> ASR[ASR · 默认 disabled]
+    Worker --> MT[MT · 默认 disabled]
+```
+
+*源码结构图，不是推理截图或部署证明。ASR／MT 默认 `disabled`，返回 `ready:false`／`not_ready`；无生产 mock provider。*
+
+> 0.36.1 [Release 已公开](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)，含 6 项资产；当前源码检查 **3098** 项断言。模型质量与实时性能尚未验收，四端原生 **NOT BUILT**，产品验收 **0/98**。默认 **CODE BUILD ONLY**；worker／MT、音频、真实权重读取／加载、原生 App、SDK 安装／编译均需明确授权，非模型 Web 演示不授予这些权限；禁止 Docker／WSL／虚拟化。
 
 ## 最小职责，明确不做什么
 
@@ -28,7 +35,7 @@ python -B tooling/bootstrap_environment.py --profile inference
 
 真实安装必须另行授权并核验 operator-reviewed 本地 wheels、清单独立 SHA-256 与精确锁，见[离线安装契约](<../../contracts/offline-install-plan-v1.md>)。没有普通 `pip install` 快捷路径；模板故意 pending。安装能力与模型/产品运行许可不同。
 
-以下仅为**未来明确授权并完成配置后**的真实入口，本次演示不得执行：
+以下为**明确授权并完成配置后**的真实入口：
 
 ```text
 # 操作员先在独立进程环境设置 CANTO_RUNTIME_AUTHORIZED=1
@@ -116,6 +123,6 @@ Nano 调用 `OfflineRecognizer.from_funasr_nano`，CPU / 4 threads / max_new_tok
 
 测试使用 unittest、httpx ASGITransport、临时小资产/合成 PCM、fake adapters 与 injected clocks。它们验证 disabled/auth/格式/预算/双文档门禁、到期/并发/取消与 sanitized errors，**不启动监听、不读真实权重、不下载、不采真实音源、不代表模型运行或法务审核**。
 
-[历史 0.36.0 摘要](<../../artifacts/code-check/summary.json>)记录全仓 **3052**（Node 903 + Python 2133 + Windows 源码 9 + macOS 源码 7），生成于 2026-12-02T22:10:29.137Z；不是本次文档/发布后的最新检查。原生源码/参考 oracle 不证明 C#/Swift/Kotlin 编译。见[实施状态](<../../docs/implementation-status.md>)、[整改台账](<../../docs/remediation-status.md>)、[更新记录](<../../CHANGELOG.md>)。
+当前[保留检查摘要](<../../artifacts/code-check/summary.json>)为 **3098** 项断言（Node 903 + Python 2179 + Windows 源码 9 + macOS 源码 7），生成于 **2026-12-03T02:43:31.299Z（UTC）**；本次文档编辑未重跑测试。[发布核验](<../../docs/releases/v0.36.1-verification.json>)记录 0.36.1 已公开及 6 项资产的下载摘要。原生源码/参考 oracle 不证明 C#/Swift/Kotlin 编译。见[实施状态](<../../docs/implementation-status.md>)、[整改台账](<../../docs/remediation-status.md>)、[更新记录](<../../CHANGELOG.md>)。
 
 真实资产/用途/商用许可、实际在线模型与人工语料质量、端到端 P95、CPU/GPU 容量、TLS/证书、原生编译/真机、持久恢复、HA/运维与正式分发均未验收。离线评估工具只分析明确 JSON，始终不自动判产品或发布通过。产品验收保持 **0/98**；不要把局部技术门禁当全系统合规/质量证明。

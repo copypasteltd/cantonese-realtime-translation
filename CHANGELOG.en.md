@@ -4,6 +4,13 @@
 
 Compiled from existing source documentation, the [0.36.0 implementation status](<docs/implementation-status.md>) and [remediation ledger](<docs/remediation-status.md>). Versions below are **internal source baselines**, not claims of existing GitHub tags, store versions, binary releases or remote commit history. Unverified release dates/commits are intentionally omitted. The project license is undecided; do not assume MIT/Apache.
 
+## README visual showcase update (published assets unchanged)
+
+- Move actual screenshot overview to line7 in both home pages; embed workbench, login, administration, review and workflow GIFs, with clearer downloads, setup, client and documentation paths.
+- Add matching PNGs and explicit captions to all six client guides. New native source-interface studies permanently show NOT BUILT / NOT A RUNNING APP and are not device/model evidence. Expand provenance from12 to18 media files while preserving original capture bytes.
+- Move projection notices and targeted commands into a closing disclosure, retaining source-use limits without obscuring the opening visual. Also support Git2.35 worktree listings while rejecting ambiguously quoted paths; all17 publisher regressions pass.
+- Align documentation and service guides with currentv0.36.1 delivery, replacing stale extension-version/pending-media statements. Release tags and public assets remain immutable.
+
 ## v0.36.1 release workflow fix
 
 - Correct hosted execution of wire suites requiring a locally provisioned Python/ASGI environment. Hosted builds retain dependency-free shared/Web/extension regressions and standard-library release tests; full local-suite evidence is recorded separately.

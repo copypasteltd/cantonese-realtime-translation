@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "evidence": "source-informed-interface-illustration-not-runtime",
+  "description": "Hand-authored Pillow illustrations informed by reviewed repository source; no application was run or captured.",
+  "permanent_image_disclosures": [
+    "源码界面示意",
+    "SOURCE UI STUDY • NOT A RUNNING APP",
+    "非运行应用",
+    "not_built"
+  ],
+  "layout_notice": "Actual layout is determined by the OS. Selected source controls are regrouped for explanation, not reproduced pixel for pixel. Desktop source/translation fields are arranged as two illustrative columns; source renders them within a text snapshot or vertical rows.",
+  "illustrated_state": "Not signed in; no workspace/session selected; sources off; empty server captions. No transcription, waveform, latency, quality or throughput result is invented.",
+  "execution": {
+    "tool": "Pillow",
+    "app_execution": false,
+    "native_build": false,
+    "sdk_installation": false,
+    "model_inference": false,
+    "audio_capture": false,
+    "container": false,
+    "browser": false
+  },
+  "source_control_map": {
+    "Windows": {
+      "ui_source": "apps/windows/MainWindow.cs",
+      "ranges": [
+        [
+          89,
+          125
+        ],
+        [
+          138,
+          149
+        ]
+      ],
+      "controls": [
+        "Workspace and Session ComboBox",
+        "Refresh sessions",
+        "Select session",
+        "Microphone endpoint selector",
+        "System WASAPI endpoint selector",
+        "Start mic upload",
+        "Stop mic now",
+        "Start system upload",
+        "Stop system now",
+        "Authenticated subtitle snapshot; source/translated text fields"
+      ]
+    },
+    "macOS": {
+      "ui_source": "apps/macos/Sources/App.swift",
+      "ranges": [
+        [
+          44,
+          89
+        ],
+        [
+          116,
+          155
+        ]
+      ],
+      "controls": [
+        "Workspace and Session Picker",
+        "Refresh sessions",
+        "Select session",
+        "Microphone toggle",
+        "System audio toggle",
+        "Start selected sources",
+        "Stop sources & drain tail",
+        "Authenticated caption snapshot; source/translation fields"
+      ]
+    },
+    "Android": {
+      "ui_source": "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+      "ranges": [
+        [
+          75,
+          82
+        ],
+        [
+          96,
+          142
+        ],
+        [
+          184,
+          195
+        ]
+      ],
+      "controls": [
+        "Vertical LinearLayout",
+        "Refresh workspaces",
+        "Pick workspace",
+        "Pick session",
+        "Select session",
+        "Start microphone → live captions",
+        "Stop microphone now → flush and wait for ended",
+        "Microphone peak bar (empty)",
+        "Refresh server snapshot",
+        "Captions TextView (empty server projection)"
+      ]
+    },
+    "iOS": {
+      "ui_source": "apps/ios/Sources/App.swift",
+      "ranges": [
+        [
+          758,
+          824
+        ]
+      ],
+      "controls": [
+        "NavigationStack with Form sections",
+        "Workspace Picker",
+        "Session Picker",
+        "Select session",
+        "Start microphone → captions",
+        "Stop mic now → flush → wait ended",
+        "Microphone ProgressView (empty)",
+        "Refresh authenticated snapshot",
+        "Server captions (empty projection)"
+      ]
+    }
+  },
+  "reviewed_sources": [
+    {
+      "path": "apps/windows/MainWindow.cs",
+      "sha256": "3f964b74803481988ff883cdd501c7dfff2c41150e3ace67c7971b9614e0c689",
+      "bytes": 62798,
+      "reviewed_line_ranges": [
+        [
+          1,
+          44
+        ],
+        [
+          87,
+          209
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 1,
+          "end": 44,
+          "sha256_utf8_lf": "0877fbea73c9f631dc9bd637aaa6e0b8af0338071ba7fd3a6e2f4d941d587be1"
+        },
+        {
+          "start": 87,
+          "end": 209,
+          "sha256_utf8_lf": "542f5e79c818bb1ad594d66388b63603ce54e9d1f30ff4dd065544cba269cf7d"
+        }
+      ]
+    },
+    {
+      "path": "apps/macos/Sources/App.swift",
+      "sha256": "e82fc81c77875e9de833cdc28d0b141df94f409d38d15a70ed88a55bfe5473bb",
+      "bytes": 42369,
+      "reviewed_line_ranges": [
+        [
+          12,
+          199
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 12,
+          "end": 199,
+          "sha256_utf8_lf": "bbb0642e44c04f20f7a4ed5aed14f532db368ee1f1b5d0a3ad6e76d81862e602"
+        }
+      ]
+    },
+    {
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/MainActivity.kt",
+      "sha256": "5b9927cf671a9fd5c7af1463804cafc931d08fde0f6f3ad6f72f7893fcc8be58",
+      "bytes": 37607,
+      "reviewed_line_ranges": [
+        [
+          1,
+          211
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 1,
+          "end": 211,
+          "sha256_utf8_lf": "ee234206d8679572ed062dcfdaa07b12901c7ac35b878d2b55b19e3ce9e68edc"
+        }
+      ]
+    },
+    {
+      "path": "apps/ios/Sources/App.swift",
+      "sha256": "58a99bb6d31380b6460f3c0c8119db78dd604fc844686adae4a6170e05b5f221",
+      "bytes": 59046,
+      "reviewed_line_ranges": [
+        [
+          1,
+          200
+        ],
+        [
+          758,
+          831
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 1,
+          "end": 200,
+          "sha256_utf8_lf": "bf7a16ec63fc94c780da8e2843c6011cb35d16006bc56756f2a8f16cbf3cfa7b"
+        },
+        {
+          "start": 758,
+          "end": 831,
+          "sha256_utf8_lf": "6ac51b10709173dedecaa877827a21813c87ca5504a42f3ea015e7a731ea17a9"
+        }
+      ]
+    },
+    {
+      "path": "apps/windows/Native/CaptionProjection.cs",
+      "sha256": "db6a6c979e0727eeee275b7045562c87e03ab5b7bbf99fb71d21183a629628d5",
+      "bytes": 11227,
+      "reviewed_line_ranges": [
+        [
+          1,
+          44
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 1,
+          "end": 44,
+          "sha256_utf8_lf": "80871e09923e457400fb7906ed70780905026a643c69799b356349514ce90777"
+        }
+      ]
+    },
+    {
+      "path": "apps/android/app/src/main/java/local/cantonese/caption/CaptionProjection.kt",
+      "sha256": "3433f631eb1a11fa2208b90ae2e334629eaebf7aef36792d572ca6c505804de0",
+      "bytes": 9893,
+      "reviewed_line_ranges": [
+        [
+          1,
+          32
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 1,
+          "end": 32,
+          "sha256_utf8_lf": "9f2e9ce8a8adc03ef5f9ccd872399f6447947102ef5fa1be7ca6ffa3786c1f8f"
+        }
+      ]
+    },
+    {
+      "path": "apps/ios/Sources/CaptionProjection.swift",
+      "sha256": "e808582f6a2aeeea9abc8083a6b7fae62c81069e7bcb11ad33dd8da48645af17",
+      "bytes": 16838,
+      "reviewed_line_ranges": [
+        [
+          253,
+          281
+        ]
+      ],
+      "reviewed_excerpt_hashes": [
+        {
+          "start": 253,
+          "end": 281,
+          "sha256_utf8_lf": "ff60e6f1738da564a9c48a43b0964efe2757cac69a30d596c73b5aa3b43f6b06"
+        }
+      ]
+    }
+  ],
+  "fonts": [
+    {
+      "path": "C:/Windows/Fonts/msyh.ttc",
+      "sha256": "d79c55e68b1131eea0cc1c47be4f572d964f28c682e143db2ad09c1e4cb07a3f"
+    },
+    {
+      "path": "C:/Windows/Fonts/msyhbd.ttc",
+      "sha256": "4508821b3dffe01f0ef5e5326a3e60df705a44633858811f67b6982dce3f6ee6"
+    }
+  ],
+  "generator": {
+    "path": ".publication/render_native_previews.py",
+    "sha256": "98fa7562b7df1a298d4614f474e2a284627008901052236fddd787ee60753a60"
+  },
+  "files": [
+    {
+      "path": "docs/media/previews/windows-ui-preview.png",
+      "sha256": "c02ac376a57469fa8360cebe1c9ae534eca326703f7e1bc1fbf8a75fc33af046",
+      "bytes": 127147,
+      "dimensions": [
+        1440,
+        960
+      ],
+      "evidence": "source-informed-interface-illustration-not-runtime",
+      "native_build_status": "not_built"
+    },
+    {
+      "path": "docs/media/previews/macos-ui-preview.png",
+      "sha256": "05916519bb72c5482f91505a918498aea05f6f1f99948ac14dfcb0766d95364f",
+      "bytes": 118872,
+      "dimensions": [
+        1440,
+        960
+      ],
+      "evidence": "source-informed-interface-illustration-not-runtime",
+      "native_build_status": "not_built"
+    },
+    {
+      "path": "docs/media/previews/android-ui-preview.png",
+      "sha256": "70cb5e92bc0b6658dcf07aa84dcb1c9df0776e8a6dd30a6cce50c7c8ff908868",
+      "bytes": 105746,
+      "dimensions": [
+        900,
+        1440
+      ],
+      "evidence": "source-informed-interface-illustration-not-runtime",
+      "native_build_status": "not_built"
+    },
+    {
+      "path": "docs/media/previews/ios-ui-preview.png",
+      "sha256": "0999b5f66a6d5f920b5df47325664975a0628bb9c6429f648e490ce4ebbb6c65",
+      "bytes": 104940,
+      "dimensions": [
+        900,
+        1440
+      ],
+      "evidence": "source-informed-interface-illustration-not-runtime",
+      "native_build_status": "not_built"
+    },
+    {
+      "path": "docs/media/previews/native-previews.png",
+      "sha256": "2cfdf09591d154812953dade4554116d08297c39382ff98f88cbbc7c3c845c9b",
+      "bytes": 584444,
+      "dimensions": [
+        2400,
+        1400
+      ],
+      "evidence": "source-informed-interface-illustration-not-runtime",
+      "native_build_status": "not_built"
+    }
+  ],
+  "total_png_bytes": 1041149,
+  "size_limit_bytes": 3145728
+}
