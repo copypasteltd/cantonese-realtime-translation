@@ -138,9 +138,9 @@
       "sha256": "8da70384aa5c7281da13ccd625d29e772f1455979bd60d4e22361ae114c04b35"
     },
     {
-      "bytes": 15433,
+      "bytes": 15280,
       "path": "apps/chrome-extension/README.md",
-      "sha256": "bb230843eb6d3e3f95de1ae938cf7f3bf19f8a7c6606734b52b1470ad87f4c62"
+      "sha256": "cde904921189efe73c9b481a19345c74debce6ebf486e25e25730ed0a003a001"
     },
     {
       "bytes": 910,
@@ -2398,7 +2398,7 @@
     "QA-005"
   ],
   "schema_version": 1,
-  "source_fingerprint": "c52a30e7ff3d16f510da1d6864bbccdd71e3a86376df72a258815dcfe621e487",
+  "source_fingerprint": "59eb44803c1070a9686f9d47669139b5b13ffa2bbc1dcdae2baced93d589aa39",
   "summary_generated_at_observation": "2026-12-03T02:43:31.299Z",
   "task_count": 30,
   "tasks": [

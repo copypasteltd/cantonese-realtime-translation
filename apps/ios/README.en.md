@@ -1,18 +1,16 @@
-# iOS | Cantonese live captions · 0.36.0 source baseline
+# iOS | Cantonese live captions · v0.36.1
 
 [简体中文](<README.md>) · **English**
 
-Independent SwiftUI microphone client. This directory owns its entry, permissions, capture, protocol adapter and build configuration; it imports no private implementation from another app.
+Manage authorized sessions in an independent SwiftUI client using the app microphone; telephone and cross-app system audio are unsupported.
 
-> **not_built / runtime-unverified: source, not an accepted native application.** [Capabilities](<capabilities.json>) and [implementation status](<../../docs/implementation-status.md>) distinguish source checks from native compilation, JSON decoder/UI/device execution and Cantonese quality. 0.36.0 is the product source baseline, not a claim that all native bundle versions changed. **0 of 98 requirements are product-accepted.** The task's additional local NON-MODEL Web demo permission does not authorize this SDK/compiler/App, installation, audio or models. This documentation edit executed none of them.
+![iOS interface schematic based on current UI controls](<../../docs/media/previews/ios-ui-preview.png>)
 
-## Repository, publication and media
+Interface schematic drawn from current UI control source; **NOT BUILT**, not a device or running-app screenshot.
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[Source downloads and release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [Gallery](<../../docs/media/README.en.md>) · [Build](<#build-requirements-and-commands>) · [Permissions](<#user-flow-and-permissions>) · [Capabilities](<capabilities.json>)
 
-Target: `git@github.com:copypasteltd/cantonese-realtime-translation.git`. Component branches and local worktrees are generated from main by the [official publishing workflow](<../../docs/publishing/README.md>); **do not manually edit component-branch code**. The publisher rewrites links in root README render copies; this document links actual app-relative paths.
-
-The [central media index](<../../docs/media/README.md>) is the screenshot/video evidence entry. **Native capture for this app is PENDING.** A Web demo or design image is not a running WPF/SwiftUI/Android screenshot. There is no verified **IPA / signed device app**, nor a cross-platform accepted EXE/DMG/APK/IPA set.
+**Status:** not_built / runtime-unverified. Native compilation, signing and device validation remain unverified; no verified IPA / signed device app. See [implementation status](<../../docs/implementation-status.md>).
 
 ## Architecture and audio boundary
 
@@ -26,9 +24,11 @@ Explicit Start / iOS microphone permission → AVAudioEngine / AVAudioConverter 
 
 Independent API/account/session and startup generations fence late permission/connection/results from replacement identities. A fresh snapshot verifies read/capture/expiry/provider before mic-track allocation and strict ready precedes capture. Packets are≤100 ms, in-flight≤2 seconds, total queue/in-flight/mailbox≤12 seconds; overflow stops input rather than drops a middle frame.
 
-Audio always originates at the **authorized visitor client**. Servers never enumerate/open/record sound devices. ToDesk is remote control, not this product's source or transport backend. Even a local diagnostic requires separate future capture authorization; it discards PCM and allocates no network track. It is not playback, neural VAD or full diagnostics.
+Audio always originates at the **authorized visitor client**. Servers never enumerate/open/record sound devices. ToDesk is remote control, not this product's source or transport backend. Local diagnostics also require explicit capture consent; they discard PCM and allocate no network track. These do not provide playback, neural VAD or full diagnostics.
 
 ## Source entry points
+
+This directory owns its entry, permissions, native capture, protocol adapter and build configuration; it imports no private implementation from another app.
 
 | Module | Path |
 |---|---|
@@ -39,7 +39,7 @@ Audio always originates at the **authorized visitor client**. Servers never enum
 | Account/admission | [Login inventory](<Sources/LoginInventory.swift>) · [Capture gate](<Sources/CaptureGate.swift>) |
 | Captions/sync | [Projection](<Sources/CaptionProjection.swift>) · [Volatile drafts](<Sources/TranslationDraft.swift>) · [Change feed](<Sources/CaptionChangeFeed.swift>) |
 
-## User flow and permissions, only after separate authorization
+## User flow and permissions
 
 1. Sign in to the approved API origin. Bearers remain in memory; passwords never enter URLs/logs/preferences. Production requires HTTPS/WSS, no redirects/cross-origin ws_url or TLS bypass. HTTP/WS is DEBUG-loopback-only. Phone loopback is the phone, not the PC; no adb reverse or tunnel has been configured here.
 2. Explicitly Refresh/Pick/Select a workspace and existing session, or create an authorized session. Each metadata list caps at 200 rows, without automatic selection. Switching clears captions/drafts/pending keys and stops sources before one POST and real GET reconciliation. Uncertainty blocks session/track creation until explicit refresh. See the [directory contract](<../../contracts/mobile-workspace-directory-v1.md>).
@@ -76,9 +76,9 @@ CAV1 uses a 40-byte big-endian header and mono16k PCM16LE payload, continuous ze
 
 [privacy and ATS configuration](<Info.plist>) declare source/network boundaries; system audio settings are unchanged. Native bearers, private text/review drafts/role-page baselines stay out of preference files, URLs and logs. Best-effort memory clearing is not OS/JVM/Swift physical zeroization. Authorized PCM crosses the network and bounded worker buffers. No original-audio recording object is persisted, but finals/revisions/accounts/metadata use server SQLite. Candidate retention defaults to 30 days/configurable 0..365; **zero days still writes SQLite and retains completion plus 60 seconds, not RAM-only**. local_sqlite_content deletion excludes WAL/free pages, backups, object stores and saved/provider copies; regional/legal/physical-erasure guarantees remain unfinished. See [retention](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>) and [remediation](<../../docs/remediation-status.md>).
 
-## Build: future separate authorization, not run here
+## Build requirements and commands
 
-Requires already available macOS, Xcode/iOS Simulator SDK and XcodeGen. [project.yml](<project.yml>) declares iOS 16.0, Swift 5, Automatic signing and iPhone+iPad. The [script](<build.sh>) generates an independent project and builds unsigned Debug simulator output, without launching or installing tools. After separate approval, from repository root:
+Requires already available macOS, Xcode/iOS Simulator SDK and XcodeGen. [project.yml](<project.yml>) declares iOS 16.0, Swift 5, Automatic signing and iPhone+iPad. The [script](<build.sh>) generates an independent project and builds unsigned Debug simulator output, without launching or installing tools. With these prerequisites, from repository root:
 
 ```sh
 bash apps/ios/build.sh
@@ -88,17 +88,23 @@ It generates CantoneseCaptionIOS.xcodeproj and runs xcodebuild with iphonesimula
 
 ## Source-only checks without native toolchains
 
-Run below from the **complete main checkout root**. Component projections provide only targets actually retained there, not the cross-client unified suite. Commands were verified from source/configuration, **not executed for this documentation change** and not promoted from old results. Use existing Python and Node 22+ for Node entries; install nothing:
+Run from the **complete main checkout root**, using existing Python and Node 22+ for Node entries. Component projections retain only their own targets and do not include the full cross-client suite. These commands inspect source/reference logic; native builds and device validation remain separate:
 
 ```sh
 node --test apps/ios/static-contract.test.mjs
 python -X utf8 -B -m unittest discover -s tests/native -p "test_ios_*.py" -v
 ```
 
-Entry evidence: [Node source checks](<static-contract.test.mjs>) · [role pages](<../../tests/native/test_ios_role_pages.py>) · [export checks](<../../tests/native/test_ios_export.py>). These inspect text, synthetic JSON/PCM fixtures and independent Python oracles; **they do not execute C#/Swift/Kotlin, platform JSON libraries/UI, network, audio or models**. Consult the [implementation status](<../../docs/implementation-status.md>) for the historical integrated baseline, not a new rerun.
+Entry evidence: [Node source checks](<static-contract.test.mjs>) · [role pages](<../../tests/native/test_ios_role_pages.py>) · [export checks](<../../tests/native/test_ios_export.py>). These inspect text, synthetic JSON/PCM fixtures and independent Python oracles; **they do not execute C#/Swift/Kotlin, platform JSON libraries/UI, network, audio or models**. Consult the [implementation status](<../../docs/implementation-status.md>) for the historical integrated baseline, separate from native acceptance.
 
 Component projections keep `services/api/content.py` solely as a read-only protocol/source-contract fixture used by existing Windows checks, together with shared finite test fixtures. It does not turn a native branch into a deployable server; the complete server source lives on main/server.
 
 ## Remaining implementation and validation
 
-Native compilation/dependency ABI, signing/notarization/store distribution, actual permissions/devices/save providers/network, cancellation/background timing, keyboard/IME/accessibility/layout, long-run performance/power and real Cantonese quality/P95 remain unverified. Organization consent/invitations, non-Web tenant glossary writing, complete workspace/session paging/deletion governance, full event fanout/recovery, full diagnostics/neural VAD and fast/quality model tiers remain unfinished. Not all remaining work is merely blocked by runtime restrictions. **No verified IPA / signed device app is delivered; all four native targets remain not_built.**
+Native compilation/dependency ABI, signing/notarization/store distribution, actual permissions/devices/save providers/network, cancellation/background timing, keyboard/IME/accessibility/layout, long-run performance/power and real Cantonese quality/P95 remain unverified. Organization consent/invitations, non-Web tenant glossary writing, complete workspace/session paging/deletion governance, full event fanout/recovery, full diagnostics/neural VAD and fast/quality model tiers remain unfinished. **No verified IPA / signed device app is delivered; all four native targets remain not_built.**
+
+## Repository and branches
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+Component branches are generated from main through the [official publishing workflow](<../../docs/publishing/README.md>); do not edit them directly. The publisher rewrites relative links in root README copies.
