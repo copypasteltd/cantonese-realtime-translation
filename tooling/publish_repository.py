@@ -36,6 +36,7 @@ ROOT_FILES = {"README.md", "README.en.md", "CHANGELOG.md", "CHANGELOG.en.md", "A
               ".env.example", "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock",
               "requirements.txt", "requirements.lock", "requirements-inference.lock"}
 EVIDENCE = {"artifacts/code-check/summary.json", "artifacts/dependency-inventory.json"}
+PUBLIC_AUTOMATION = {".github/workflows/release.yml"}
 IGNORED_DIRS = {".git", ".venv", ".runtime", ".data", "runtime", "data", "keys", "models",
                 "corpora", "evaluation-data", "evaluation-inputs", ".wheelhouse", "node_modules",
                 "__pycache__", "dist", "build", "bin", "obj", ".gradle", ".build", ".swiftpm",
@@ -384,7 +385,10 @@ def build_plan(root=ROOT, *, include_media=False):
             if lower in IGNORED_DIRS:
                 exclude(relative, "private_runtime_or_generated")
                 continue
-            if not prefix and lower not in SOURCE_DIRS | {"config", "artifacts"} and relative not in ROOT_FILES:
+            if parts[0] == ".github" and relative not in PUBLIC_AUTOMATION and not any(p.startswith(relative + "/") for p in PUBLIC_AUTOMATION):
+                exclude(relative, "outside_selected_automation_table")
+                continue
+            if not prefix and lower not in SOURCE_DIRS | {"config", "artifacts", ".github"} and relative not in ROOT_FILES:
                 exclude(relative, "outside_selected_source_table")
                 continue
             if parts[0] == "artifacts" and relative not in EVIDENCE and not any(p.startswith(relative + "/") for p in EVIDENCE):
