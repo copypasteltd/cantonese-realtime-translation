@@ -1,6 +1,6 @@
 {
   "phase": "code-build-only",
-  "generated_at": "2026-12-03T02:28:21.409Z",
+  "generated_at": "2026-12-03T02:43:31.299Z",
   "service_start_allowed": false,
   "model_load_allowed": false,
   "browser_start_allowed": false,
@@ -9,7 +9,7 @@
     {
       "name": "build-independent-clients",
       "exit_code": 0,
-      "seconds": 2.49,
+      "seconds": 1.27,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -17,7 +17,7 @@
     {
       "name": "client-boundaries",
       "exit_code": 0,
-      "seconds": 0.67,
+      "seconds": 0.34,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -25,7 +25,7 @@
     {
       "name": "static-source-parse",
       "exit_code": 0,
-      "seconds": 24.76,
+      "seconds": 2.98,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -33,7 +33,7 @@
     {
       "name": "declared-dependency-inventory",
       "exit_code": 0,
-      "seconds": 0.13,
+      "seconds": 0.12,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false
@@ -41,7 +41,7 @@
     {
       "name": "node-unit-and-native-static",
       "exit_code": 0,
-      "seconds": 28.02,
+      "seconds": 23.84,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,
@@ -50,7 +50,7 @@
     {
       "name": "python-no-socket-suites",
       "exit_code": 0,
-      "seconds": 213.11,
+      "seconds": 210.89,
       "passed": true,
       "timeout_ms": 300000,
       "timed_out": false,
@@ -59,7 +59,7 @@
     {
       "name": "windows-source-contract",
       "exit_code": 0,
-      "seconds": 0.18,
+      "seconds": 0.1,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,
@@ -68,7 +68,7 @@
     {
       "name": "macos-source-contract",
       "exit_code": 0,
-      "seconds": 0.11,
+      "seconds": 0.14,
       "passed": true,
       "timeout_ms": 120000,
       "timed_out": false,

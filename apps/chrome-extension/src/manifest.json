@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "粤语实时字幕 · 浏览器",
-  "version": "0.36.0",
+  "version": "0.36.1",
   "minimum_chrome_version": "116",
   "description": "仅在你明确授权后采集当前标签页或麦克风，分别上传粤语字幕音轨。",
   "permissions": [

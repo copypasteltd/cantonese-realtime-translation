@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION='0.36.0'
+VERSION='0.36.1'
 # Status is a code-stage delivery statement, NEVER a runtime/product acceptance.
 TASKS=[
  ('T01','解决两个声明/pin冲突','源码声明已修复，运行兼容待验','services/api/requirements.txt;services/inference-worker/requirements.txt;tests/supply_chain/test_integration.py;tests/supply_chain/test_declarations.py','依据现有锁、已装metadata及Python wrapper/ASGI接口表面静态核对，精确对齐17.4与2.0.3；不是扩大版本范围。','原生ABI、真实模型、网络握手及干净环境安装没有执行；不证明全部传递依赖/漏洞/许可。'),
