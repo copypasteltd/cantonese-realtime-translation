@@ -1,18 +1,22 @@
-# Chrome 扩展｜粤语实时字幕 · 0.36.0 源码基线
+# Chrome 扩展｜粤语实时字幕 · v0.36.1
 
 **简体中文** · [English](<README.en.md>)
 
-Chrome116+ Manifest V3 独立客户端：原生 side panel + module service worker + USER_MEDIA offscreen document，采集当前获准浏览器标签页和/或麦克风，分别上传两条音轨。**不是 Web 工作台的注入脚本，也不能采集桌面 Zoom/Teams/微信会议或全系统声音。**
+Chrome 116+ Manifest V3 客户端，为获准的当前浏览器标签页和麦克风分别上传音轨。
 
-> **源码与静态包，不是已加载/已发布扩展。** [实施状态](<../../docs/implementation-status.md>)以0.36.0为代码基线，98项需求仍0项产品验收；[manifest](<src/manifest.json>)里的0.11.0是现存扩展包版本，不把它改写成已经发布0.36。既有Chrome/DOM mock不是实际Chrome、权限、SW休眠、声音或模型证据。本次授权仅本地内存 NON-MODEL Web演示，不包括加载真实扩展、采集、推理、原生SDK/App/编译或安装；此README编辑没有执行这些动作。
+![mockChrome harness 中的扩展角色管理界面](<../../docs/media/screenshots/extension-harness-role-page.png>)
 
-## 仓库、分支与媒体
+真实侧栏模块的 UI harness 画面；Chrome messaging 使用 mockChrome、数据为合成，非实际 MV3 runtime，非 ASR 识别结果。
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[下载 v0.36.1 ZIP](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [画廊](<../../docs/media/README.md>) · [构建](<#构建与源码检查>) · [权限](<#权限登录与存储>) · [实施状态](<../../docs/implementation-status.md>)
 
-发布目标 `git@github.com:copypasteltd/cantonese-realtime-translation.git`。组件分支与本地worktree通过[官方发布流程](<../../docs/publishing/README.md>)从main生成，**不在组件分支直接手改代码**；发布器重写根README展示副本的相对链接，保留实际App源路径。
+**状态：** v0.36.1 构建 ZIP 已公开发布、可下载；真实 MV3 加载、权限与采集生命周期尚未验证，未宣称 Chrome Web Store 上架。
 
-[集中媒体索引](<../../docs/media/README.md>)统一记录截图/录屏及公开边界；**真实扩展加载与原生媒体 PENDING**，不能拿网页演示截图当已加载MV3或本地App证据。没有Chrome Web Store发行/签名/审核结论，也没有本端可宣称已验收的安装包。
+## 侧栏交互预览
+
+![模拟 Chrome messaging 的扩展 UI harness 演示](<../../docs/media/gifs/extension-harness-demo.gif>)
+
+无声合成数据 NON-MODEL 预览，4× 加速；UI harness/mockChrome 不是实际 MV3 runtime。录制展示 Connect 与 Load roles，未证明翻页或 Save 成功。
 
 ## 架构与真实数据流
 
@@ -26,7 +30,7 @@ Chrome116+ Manifest V3 独立客户端：原生 side panel + module service work
 
 Worker持有REST账号能力；offscreen直接持所分配的stream token、共享音频/流客户端、WSS与独立到期/停止逻辑，**不是Worker把原音代理到服务器**。侧栏不持账号bearer、不提供任意URL/API代理。所有可执行代码随包，无CDN远程脚本；共享模块按端复制，不跨App导入。
 
-音频只来自**获授权访客客户端**，服务器不枚举/打开/代录声卡。ToDesk是远程操作工具，不是音频来源或传输后端。tab音与mic是各最多一个、独立轨道，不混成同一音源；tab音恢复播放，**mic永不自回放**。系统音/桌面会议请看对应原生端，不把tabCapture说成通用会议SDK。
+音频只来自**获授权访客客户端**，服务器不枚举/打开/代录声卡。ToDesk是远程操作工具，不是音频来源或传输后端。tab音与mic是各最多一个、独立轨道，不混成同一音源；tab音恢复播放，**mic永不自回放**。不能采集桌面 Zoom/Teams/微信会议或全系统声音；tabCapture 不是通用会议 SDK，桌面 loopback 属于对应原生端。
 
 ## 源码入口
 
@@ -45,14 +49,14 @@ Worker持有REST账号能力；offscreen直接持所分配的stream token、共�
 ## 权限、登录与存储
 
 - manifest仅默认tabCapture/offscreen/storage/sidePanel；无content script、debugger、默认host_permissions或外部消息入口。optional HTTP(S)通配**不是已经授予的全站访问**。用户“授权此地址”只请求所填host pattern，应用还精确绑定scheme/host/port。
-- 后端生产须HTTPS/WSS，严格拒绝URL凭据/query/跨origin流地址。将来加载扩展后，运营者须把Chrome实际分配的完整extension origin/id加入CAV_CLIENT_ORIGINS精确名单，不能通配；当前未加载也未配置实际ID。
+- 后端生产须 HTTPS/WSS，拒绝 URL 凭据/query/跨 origin 流地址。加载后须把 Chrome 实际分配的完整 extension origin/id 加入 CAV_CLIENT_ORIGINS 精确名单，不能通配；UI harness 不提供真实运行扩展 ID 的证据。
 - bearer只由Worker使用并保存在TRUSTED_CONTEXTS的chrome.storage.session；不传给侧栏/offscreen，不进URL/log/storage.local。非敏感backend地址可在storage.local保存。RUN的音轨/状态元数据不等于保存原音/正文。
 - viewer仅read，collector为read+capture，**controller仅read+control、不自带capture**；org_admin不自动拥有会话正文/owner内容管理。多角色取实际服务端授权，不能靠UI传入permissions。
 - 链接到Web只是安全noopener/noreferrer、无token、明确点击的另一个入口；普通Web需独立Cookie登录，管理在Web工作台内，不存在独立admin站。扩展已有session管理/内容源码，但非Web组织成员与tenant术语写入仍未齐。
 
-## 使用步骤（需未来独立扩展/采集运行授权）
+## 使用步骤
 
-1. 在已有Node22+环境构建完整静态包；将来获准后在Chrome116+开发者模式加载对应dist，而不是本说明已加载。检查所分配ID并由运营者配置精确Origin；没有自动安装或商店发行。
+1. 下载并解压 [v0.36.1 构建 ZIP](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)，或用已有 Node 22+ 构建；在 Chrome 116+ 开发者模式加载完整包目录。核对实际分配的 ID，并配置精确服务端 Origin。真实加载仍未验证；ZIP 不代表自动安装或商店上架。
 2. 输入HTTPS backend并明确授权此地址，登录已有账号。Refresh/Pick/Select工作区/会话，或有权创建；切scope先停本地来源、清旧字幕/标题草稿，再GET对账服务端选定workspace。结果不明不猜建。
 3. 工具栏手势才允许tabCapture.getMediaStreamId，tab须仍活跃。mic在可见侧栏独立用户手势许可，临时探测流随即stop；不因登录/选择会话偷偷开始采集。
 4. fresh GET重新核read/capture/expiry/state/provider与capture_paused，再分轨创建。offscreen.prepare可持流/恢复tab回放，但不启动worklet；attach在各轨strict ready与exact cav1-pcm16le-mono16k-v1协商后才生成/上传PCM。硬件采样率和AEC/NS/AGC实际效果未知，不把输出16k等同硬件证明。
@@ -83,7 +87,7 @@ CAV1/ACK/credit/续签/drain共享实现中，ACK是易失入口接纳而不是A
 
 合法PCM会经网络和有界worker缓冲，不能称为设备内离线处理；服务端不保存原音录音对象，但SQLite保存定稿/修订/账户/metadata。默认候选30天、可配0..365；**0天仍写SQLite且完成后60秒宽限，不是纯RAM**。local_sqlite_content删除不涵盖WAL/空闲页/备份/对象存储/下载或提供者副本；地区、法务、完整删除治理未齐。见[留存](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>)与[整改状态](<../../docs/remediation-status.md>)。
 
-## 构建与纯源码测试（命令已读配置，本次未执行）
+## 构建与源码检查
 
 预备已有Node22+；无npm安装或远程脚本步骤。从仓库根：
 
@@ -100,8 +104,14 @@ node --test tests/extension/*.test.mjs
 node tooling/code-check.mjs
 ```
 
-[扩展测试](<../../tests/extension>)使用mock Chrome/MediaStream/WebAudio/strict DOM，证明范围仅源码逻辑与夹具，不是真实扩展已加载。此文档轮未执行上述命令，历史测试计数及未完成项以[实施状态](<../../docs/implementation-status.md>)为准。未来加载/运行需独立授权；当前NON-MODEL Web演示不扩大为tab/mic采集许可。
+[扩展测试](<../../tests/extension>)使用 mock Chrome/MediaStream/WebAudio/strict DOM，覆盖源码逻辑与夹具；图示 UI harness 运行侧栏模块并使用 mockChrome messaging。两者均不能证明实际 MV3 加载、音频权限或 Worker 生命周期；已有检查及未完成项见[实施状态](<../../docs/implementation-status.md>)。
 
 ## 已知缺口
 
 真实Chrome许可/回放/回声、SW休眠恢复、键盘/IME/读屏/响应布局、文件提供者/下载、实际网络与粤语ASR/MT/长时质量未验。完整组织成员邀请/同意、tenant术语写入、工作区/会话全分页、删除治理、神经VAD/短回听/完整分层诊断、完整事件fanout/跨连接恢复及商店发行仍未完。四原生端仍not_built，无已验证EXE/DMG/APK/IPA，不用静态扩展ZIP冒充真实端到端产品验收。
+
+## 仓库与分支
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+组件分支通过[官方发布流程](<../../docs/publishing/README.md>)从 main 生成，不直接手改；发布器负责根 README 展示副本的相对链接重写。

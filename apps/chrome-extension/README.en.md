@@ -1,18 +1,22 @@
-# Chrome extension | Cantonese live captions · 0.36.0 source baseline
+# Chrome extension | Cantonese live captions · v0.36.1
 
 [简体中文](<README.md>) · **English**
 
-An independent Chrome 116+ Manifest V3 client: native side panel, module service worker and USER_MEDIA offscreen document. The explicitly authorized active browser tab and/or microphone upload as separate tracks. **This is not an injected Web-workbench script and cannot capture desktop Zoom/Teams/WeChat meetings or all system audio.**
+A Chrome 116+ Manifest V3 client uploads the authorized active browser tab and microphone as separate audio tracks.
 
-> **Source/static package, not a loaded or published extension.** The [implementation status](<../../docs/implementation-status.md>) records source baseline 0.36.0 and 0 of 98 product requirements accepted. The existing0.11.0 in the [manifest](<src/manifest.json>) is the extension package version, not a published 0.36 release. Chrome/DOM mocks are not actual permission, worker-sleep, sound or model evidence. This task permits only a local in-memory NON-MODEL Web demo, not loading a real extension, capturing audio, inference, native SDK/App/compilation or installation. This README edit performed none of those actions.
+![Extension role-management UI in the mockChrome harness](<../../docs/media/screenshots/extension-harness-role-page.png>)
 
-## Repository, branches and media
+Actual side-panel modules in a UI harness with mockChrome messaging and synthetic data; not a running MV3 extension or ASR output.
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[Download v0.36.1 ZIP](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [Gallery](<../../docs/media/README.en.md>) · [Build](<#build-and-source-checks>) · [Permissions](<#permissions-account-and-storage>) · [Implementation status](<../../docs/implementation-status.md>)
 
-Publication target: `git@github.com:copypasteltd/cantonese-realtime-translation.git`. Component branches/local worktrees are generated from main through the [official publisher](<../../docs/publishing/README.md>); **do not manually edit component-branch code**. Root README copies have their relative links rebased by the publisher, preserving canonical app source paths.
+**Status:** the v0.36.1 build ZIP is publicly released and downloadable. Actual MV3 loading, permissions and capture lifecycle remain unverified; no Chrome Web Store listing is claimed.
 
-The [central media index](<../../docs/media/README.md>) records screenshots/recordings and disclosure boundaries. **Real extension loading/native media is PENDING**; a Web demo screenshot is not proof of loaded MV3 or a running native app. No Chrome Web Store release/signature/review or accepted installer is claimed.
+## Side-panel interaction preview
+
+![Extension UI harness demo with mocked Chrome messaging](<../../docs/media/gifs/extension-harness-demo.gif>)
+
+Silent synthetic NON-MODEL UI harness/mockChrome preview at 4× speed, not actual MV3 runtime. The recording shows Connect and Load roles; it does not establish successful paging or Save.
 
 ## Architecture and actual data flow
 
@@ -26,7 +30,7 @@ Explicit toolbar gesture selects tab / separate visible-panel mic permission
 
 The Worker owns REST account authority. Offscreen directly owns its allocated stream tokens, packaged audio/stream client, WSS and independent expiry/stop logic; **the Worker does not proxy raw audio to the server**. The panel holds no account bearer and exposes no arbitrary URL/API proxy. All executable code is packaged, with no CDN scripts; shared modules are copied per app, not imported across apps.
 
-Audio comes only from the **authorized visitor client**; servers never enumerate/open/record sound devices. ToDesk is remote control, not an audio source or transport backend. At most one tab and one mic source become separate tracks, not a mixed source. Tab playback is restored; **microphone audio is never self-monitored**. Desktop system audio belongs to native clients; tabCapture is not a universal meeting SDK.
+Audio comes only from the **authorized visitor client**; servers never enumerate/open/record sound devices. ToDesk is remote control, not an audio source or transport backend. At most one tab and one mic source become separate tracks, not a mixed source. Tab playback is restored; **microphone audio is never self-monitored**. It cannot capture desktop Zoom/Teams/WeChat meetings or all system audio; tabCapture is not a universal meeting SDK. Desktop loopback belongs to native clients.
 
 ## Source entry points
 
@@ -45,14 +49,14 @@ Audio comes only from the **authorized visitor client**; servers never enumerate
 ## Permissions, account and storage
 
 - Default manifest permissions are only tabCapture/offscreen/storage/sidePanel. No content script, debugger, default host_permissions or external-message entry. Optional HTTP(S) wildcards **are not already-granted access to every site**. “Authorize this address” requests the entered host pattern; the app further binds scheme/host/port.
-- Production requires HTTPS/WSS and rejects URL credentials/query/cross-origin streams. After a separately authorized future load, the operator must allowlist Chrome's actual full extension origin/ID in CAV_CLIENT_ORIGINS, never a wildcard. No real ID has been loaded/configured here.
+- Production requires HTTPS/WSS and rejects URL credentials/query/cross-origin streams. After loading, allowlist Chrome's actual full extension origin/ID in CAV_CLIENT_ORIGINS, never a wildcard. The UI harness does not establish a runtime extension ID.
 - Only the Worker uses the bearer, retained in TRUSTED_CONTEXTS chrome.storage.session. It never reaches the panel/offscreen, URLs/logs/storage.local. Only non-sensitive backend configuration persists in storage.local. RUN track/status metadata is not stored audio/transcript text.
 - viewer=read, collector=read+capture, **controller=read+control without capture by itself**. org_admin is not automatic session-content/owner authority. Effective combined roles come from server checks, not panel-supplied permissions.
 - The explicit Web link is token-free/noopener/noreferrer. Web uses a separate cookie login and embeds management in its workbench, not a standalone admin site. The extension has session-management/content source, but non-Web organization-member and tenant glossary writing remain incomplete.
 
-## User flow, after separate extension/capture authorization
+## User flow
 
-1. Build a complete static package with existing Node 22+. Only after separate authorization, load the corresponding dist unpacked in Chrome 116+ developer mode. This README does not claim it was loaded. Inspect the actual assigned ID and configure exact server origins; no automatic installation/store release.
+1. Download and extract the [v0.36.1 build ZIP](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>), or build with existing Node 22+. Load the complete package directory in Chrome 116+ developer mode. Inspect the assigned ID and configure exact server origins. Actual loading remains unverified; this ZIP is not automatic installation or a store listing.
 2. Enter/authorize the HTTPS backend and sign in to an existing account. Refresh/Pick/Select workspace/session or create with authority. Scope changes stop local sources and clear old captions/title drafts before GET reconciliation of the server-selected workspace. Do not guess-create after uncertainty.
 3. Only a toolbar gesture enables tabCapture.getMediaStreamId, and the tab must remain active. Mic permission needs a separate visible-panel gesture; the temporary probe stream stops immediately. Login/selection does not secretly start capture.
 4. Fresh GET rechecks read/capture/expiry/state/provider and capture_paused before per-source allocation. offscreen.prepare may hold streams/restore tab playback but starts no worklet; attach generates/uploads PCM only after each strict ready and exact cav1-pcm16le-mono16k-v1 negotiation. Hardware rate/platform AEC/NS/AGC results remain unknown; 16k output is not hardware proof.
@@ -83,7 +87,7 @@ The shared CAV1/ACK/credit/renewal/drain implementation treats ACK as volatile a
 
 Authorized PCM crosses the network/bounded worker buffers; this is not device-only offline processing. No original-audio recording object is persisted, but SQLite stores finals/revisions/accounts/metadata. Candidate retention defaults 30 days/configurable 0..365; **zero days still writes SQLite and retains completion plus 60 seconds, not RAM-only**. local_sqlite_content deletion excludes WAL/free pages/backups/object stores/download/provider copies. Regional/legal/full deletion governance remains incomplete; see [retention](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>) and [remediation](<../../docs/remediation-status.md>).
 
-## Build and pure source checks: source-verified, not run here
+## Build and source checks
 
 Use existing Node 22+; no npm-install/remote-script step. From repository root:
 
@@ -100,8 +104,14 @@ Only the complete main checkout can run the unified source check; component proj
 node tooling/code-check.mjs
 ```
 
-[Extension tests](<../../tests/extension>) use mock Chrome/MediaStream/WebAudio/strict DOM. Their evidence is source logic/fixtures, not an actually loaded extension. These commands were not executed during this documentation edit; historical counts/remaining work are in the [implementation status](<../../docs/implementation-status.md>). Loading/running later needs separate approval. The NON-MODEL Web-demo allowance does not expand into tab/mic capture.
+[Extension tests](<../../tests/extension>) use mock Chrome/MediaStream/WebAudio/strict DOM and cover source logic/fixtures. The pictured UI harness exercises side-panel modules with mockChrome messaging; neither establishes actual MV3 loading, audio permission or worker lifecycle. Historical checks and remaining work are recorded in [implementation status](<../../docs/implementation-status.md>).
 
 ## Known gaps
 
 Actual Chrome permissions/playback/echo, worker-sleep recovery, keyboard/IME/screen-reader/responsive layout, file providers/downloads, real networking and Cantonese ASR/MT/long-run quality remain unverified. Complete organization consent/invitations, tenant glossary writing, full workspace/session pagination, deletion governance, neural VAD/playback/full layered diagnostics, full event fanout/cross-connection recovery and store distribution remain unfinished. The four native apps remain not_built with no verified EXE/DMG/APK/IPA. A static extension ZIP is not end-to-end product acceptance.
+
+## Repository and branches
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+Component branches are generated from main through the [official publishing workflow](<../../docs/publishing/README.md>); do not edit them directly. The publisher rewrites relative links in root README copies.
