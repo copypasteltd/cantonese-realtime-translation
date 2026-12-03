@@ -1,0 +1,8 @@
+{
+  "name": "@canto/protocol",
+  "version": "0.2.0",
+  "type": "module",
+  "private": true,
+  "exports": {".": "./src/protocol.mjs", "./creation-key": "./src/creation-key.mjs"},
+  "types": "./src/protocol.d.ts"
+}
