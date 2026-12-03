@@ -1,0 +1,2473 @@
+{
+  "schema_version": 1,
+  "evidence": "Synthetic JSON/reference inputs only; not native compilation or real captions",
+  "expected_session_id": "s1",
+  "vectors": [
+    {
+      "name": "empty",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "legacy_no_projection",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": []
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "live_only",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 0,
+        "partial_count": 1
+      }
+    },
+    {
+      "name": "final_suppresses_live",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [
+          {
+            "id": "seg1",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": "fixture translation",
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "translation_state": "complete"
+          }
+        ],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 1,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "two_independent_tracks",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg2",
+            "type": "asr.partial",
+            "segment_id": "seg2",
+            "session_id": "s1",
+            "track_id": "tr2",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 0,
+        "partial_count": 2
+      }
+    },
+    {
+      "name": "unicode_codepoint_boundary",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 0,
+        "partial_count": 1
+      }
+    },
+    {
+      "name": "safe_integer_boundary",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [
+          {
+            "id": "seg1",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 9007199254740991,
+            "source_revision": 9007199254740991,
+            "start_ms": 0,
+            "end_ms": 9007199254740991,
+            "source_text": "fixture source",
+            "translated_text": "fixture translation",
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "translation_state": "complete"
+          }
+        ],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": true,
+        "durable_count": 1,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "wrong_session",
+      "snapshot": {
+        "id": "foreign",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_in_durable",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_translation",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": "not-final",
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "duplicate_track",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg2",
+            "type": "asr.partial",
+            "segment_id": "seg2",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "foreign_track",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "foreign",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_true_flag",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_string_flag",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": "false",
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_cursor",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "cursor": "1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "partial_eventid",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "event_id": "evt1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "coerced_revision",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": "1",
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "bool_revision",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": true,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "fractional_time",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20.5,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "unsafe_integer",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [
+          {
+            "id": "seg1",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 9007199254740992,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": "fixture translation",
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "translation_state": "complete"
+          }
+        ],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "negative_time",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": -1,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "inverted_time",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 21,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "source_overflow",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "source_control",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture\u0000",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "source_blank",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "   ",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "unsafe_identifier",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "../escape",
+            "type": "asr.partial",
+            "segment_id": "../escape",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "duplicate_final",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [
+          {
+            "id": "seg1",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": "fixture translation",
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "translation_state": "complete"
+          },
+          {
+            "id": "seg1",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": "fixture translation",
+            "is_final": true,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+            "translation_state": "complete"
+          }
+        ],
+        "partial_segments": []
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "projection_null",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": null
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    },
+    {
+      "name": "projection_overflow",
+      "snapshot": {
+        "id": "s1",
+        "title": "Fixture",
+        "version": 1,
+        "state": "live",
+        "completed": false,
+        "capabilities": {
+          "ready": true,
+          "provider_ready": true,
+          "status": "ready",
+          "streaming_asr": true,
+          "partial_captions": true
+        },
+        "tracks": [
+          {
+            "id": "tr1",
+            "source_type": "mic",
+            "state": "active"
+          },
+          {
+            "id": "tr2",
+            "source_type": "system",
+            "state": "active"
+          }
+        ],
+        "segments": [],
+        "partial_segments": [
+          {
+            "id": "seg0",
+            "type": "asr.partial",
+            "segment_id": "seg0",
+            "session_id": "s1",
+            "track_id": "tr0",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg1",
+            "type": "asr.partial",
+            "segment_id": "seg1",
+            "session_id": "s1",
+            "track_id": "tr1",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg2",
+            "type": "asr.partial",
+            "segment_id": "seg2",
+            "session_id": "s1",
+            "track_id": "tr2",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg3",
+            "type": "asr.partial",
+            "segment_id": "seg3",
+            "session_id": "s1",
+            "track_id": "tr3",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg4",
+            "type": "asr.partial",
+            "segment_id": "seg4",
+            "session_id": "s1",
+            "track_id": "tr4",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg5",
+            "type": "asr.partial",
+            "segment_id": "seg5",
+            "session_id": "s1",
+            "track_id": "tr5",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg6",
+            "type": "asr.partial",
+            "segment_id": "seg6",
+            "session_id": "s1",
+            "track_id": "tr6",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg7",
+            "type": "asr.partial",
+            "segment_id": "seg7",
+            "session_id": "s1",
+            "track_id": "tr7",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg8",
+            "type": "asr.partial",
+            "segment_id": "seg8",
+            "session_id": "s1",
+            "track_id": "tr8",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg9",
+            "type": "asr.partial",
+            "segment_id": "seg9",
+            "session_id": "s1",
+            "track_id": "tr9",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg10",
+            "type": "asr.partial",
+            "segment_id": "seg10",
+            "session_id": "s1",
+            "track_id": "tr10",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg11",
+            "type": "asr.partial",
+            "segment_id": "seg11",
+            "session_id": "s1",
+            "track_id": "tr11",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg12",
+            "type": "asr.partial",
+            "segment_id": "seg12",
+            "session_id": "s1",
+            "track_id": "tr12",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg13",
+            "type": "asr.partial",
+            "segment_id": "seg13",
+            "session_id": "s1",
+            "track_id": "tr13",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg14",
+            "type": "asr.partial",
+            "segment_id": "seg14",
+            "session_id": "s1",
+            "track_id": "tr14",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg15",
+            "type": "asr.partial",
+            "segment_id": "seg15",
+            "session_id": "s1",
+            "track_id": "tr15",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg16",
+            "type": "asr.partial",
+            "segment_id": "seg16",
+            "session_id": "s1",
+            "track_id": "tr16",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg17",
+            "type": "asr.partial",
+            "segment_id": "seg17",
+            "session_id": "s1",
+            "track_id": "tr17",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg18",
+            "type": "asr.partial",
+            "segment_id": "seg18",
+            "session_id": "s1",
+            "track_id": "tr18",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg19",
+            "type": "asr.partial",
+            "segment_id": "seg19",
+            "session_id": "s1",
+            "track_id": "tr19",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg20",
+            "type": "asr.partial",
+            "segment_id": "seg20",
+            "session_id": "s1",
+            "track_id": "tr20",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg21",
+            "type": "asr.partial",
+            "segment_id": "seg21",
+            "session_id": "s1",
+            "track_id": "tr21",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg22",
+            "type": "asr.partial",
+            "segment_id": "seg22",
+            "session_id": "s1",
+            "track_id": "tr22",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg23",
+            "type": "asr.partial",
+            "segment_id": "seg23",
+            "session_id": "s1",
+            "track_id": "tr23",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg24",
+            "type": "asr.partial",
+            "segment_id": "seg24",
+            "session_id": "s1",
+            "track_id": "tr24",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg25",
+            "type": "asr.partial",
+            "segment_id": "seg25",
+            "session_id": "s1",
+            "track_id": "tr25",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg26",
+            "type": "asr.partial",
+            "segment_id": "seg26",
+            "session_id": "s1",
+            "track_id": "tr26",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg27",
+            "type": "asr.partial",
+            "segment_id": "seg27",
+            "session_id": "s1",
+            "track_id": "tr27",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg28",
+            "type": "asr.partial",
+            "segment_id": "seg28",
+            "session_id": "s1",
+            "track_id": "tr28",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg29",
+            "type": "asr.partial",
+            "segment_id": "seg29",
+            "session_id": "s1",
+            "track_id": "tr29",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg30",
+            "type": "asr.partial",
+            "segment_id": "seg30",
+            "session_id": "s1",
+            "track_id": "tr30",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg31",
+            "type": "asr.partial",
+            "segment_id": "seg31",
+            "session_id": "s1",
+            "track_id": "tr31",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg32",
+            "type": "asr.partial",
+            "segment_id": "seg32",
+            "session_id": "s1",
+            "track_id": "tr32",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg33",
+            "type": "asr.partial",
+            "segment_id": "seg33",
+            "session_id": "s1",
+            "track_id": "tr33",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg34",
+            "type": "asr.partial",
+            "segment_id": "seg34",
+            "session_id": "s1",
+            "track_id": "tr34",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg35",
+            "type": "asr.partial",
+            "segment_id": "seg35",
+            "session_id": "s1",
+            "track_id": "tr35",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg36",
+            "type": "asr.partial",
+            "segment_id": "seg36",
+            "session_id": "s1",
+            "track_id": "tr36",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg37",
+            "type": "asr.partial",
+            "segment_id": "seg37",
+            "session_id": "s1",
+            "track_id": "tr37",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg38",
+            "type": "asr.partial",
+            "segment_id": "seg38",
+            "session_id": "s1",
+            "track_id": "tr38",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg39",
+            "type": "asr.partial",
+            "segment_id": "seg39",
+            "session_id": "s1",
+            "track_id": "tr39",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg40",
+            "type": "asr.partial",
+            "segment_id": "seg40",
+            "session_id": "s1",
+            "track_id": "tr40",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg41",
+            "type": "asr.partial",
+            "segment_id": "seg41",
+            "session_id": "s1",
+            "track_id": "tr41",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg42",
+            "type": "asr.partial",
+            "segment_id": "seg42",
+            "session_id": "s1",
+            "track_id": "tr42",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg43",
+            "type": "asr.partial",
+            "segment_id": "seg43",
+            "session_id": "s1",
+            "track_id": "tr43",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg44",
+            "type": "asr.partial",
+            "segment_id": "seg44",
+            "session_id": "s1",
+            "track_id": "tr44",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg45",
+            "type": "asr.partial",
+            "segment_id": "seg45",
+            "session_id": "s1",
+            "track_id": "tr45",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg46",
+            "type": "asr.partial",
+            "segment_id": "seg46",
+            "session_id": "s1",
+            "track_id": "tr46",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg47",
+            "type": "asr.partial",
+            "segment_id": "seg47",
+            "session_id": "s1",
+            "track_id": "tr47",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg48",
+            "type": "asr.partial",
+            "segment_id": "seg48",
+            "session_id": "s1",
+            "track_id": "tr48",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg49",
+            "type": "asr.partial",
+            "segment_id": "seg49",
+            "session_id": "s1",
+            "track_id": "tr49",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg50",
+            "type": "asr.partial",
+            "segment_id": "seg50",
+            "session_id": "s1",
+            "track_id": "tr50",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg51",
+            "type": "asr.partial",
+            "segment_id": "seg51",
+            "session_id": "s1",
+            "track_id": "tr51",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg52",
+            "type": "asr.partial",
+            "segment_id": "seg52",
+            "session_id": "s1",
+            "track_id": "tr52",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg53",
+            "type": "asr.partial",
+            "segment_id": "seg53",
+            "session_id": "s1",
+            "track_id": "tr53",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg54",
+            "type": "asr.partial",
+            "segment_id": "seg54",
+            "session_id": "s1",
+            "track_id": "tr54",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg55",
+            "type": "asr.partial",
+            "segment_id": "seg55",
+            "session_id": "s1",
+            "track_id": "tr55",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg56",
+            "type": "asr.partial",
+            "segment_id": "seg56",
+            "session_id": "s1",
+            "track_id": "tr56",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg57",
+            "type": "asr.partial",
+            "segment_id": "seg57",
+            "session_id": "s1",
+            "track_id": "tr57",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg58",
+            "type": "asr.partial",
+            "segment_id": "seg58",
+            "session_id": "s1",
+            "track_id": "tr58",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg59",
+            "type": "asr.partial",
+            "segment_id": "seg59",
+            "session_id": "s1",
+            "track_id": "tr59",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg60",
+            "type": "asr.partial",
+            "segment_id": "seg60",
+            "session_id": "s1",
+            "track_id": "tr60",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg61",
+            "type": "asr.partial",
+            "segment_id": "seg61",
+            "session_id": "s1",
+            "track_id": "tr61",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg62",
+            "type": "asr.partial",
+            "segment_id": "seg62",
+            "session_id": "s1",
+            "track_id": "tr62",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg63",
+            "type": "asr.partial",
+            "segment_id": "seg63",
+            "session_id": "s1",
+            "track_id": "tr63",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          },
+          {
+            "id": "seg64",
+            "type": "asr.partial",
+            "segment_id": "seg64",
+            "session_id": "s1",
+            "track_id": "tr64",
+            "revision": 1,
+            "source_revision": 1,
+            "start_ms": 0,
+            "end_ms": 20,
+            "source_text": "fixture source",
+            "translated_text": null,
+            "is_final": false,
+            "model_profile_version": "canto-online-transducer-cpu4-hymt2-stream-terms-v1"
+          }
+        ]
+      },
+      "expected": {
+        "accept": false,
+        "durable_count": 0,
+        "partial_count": 0
+      }
+    }
+  ]
+}

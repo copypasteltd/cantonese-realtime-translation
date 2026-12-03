@@ -1,0 +1,5 @@
+-r requirements.lock
+numpy==2.5.5
+opencc-python-reimplemented==0.1.7
+sherpa-onnx==2.0.3
+sherpa-onnx-core==2.0.3

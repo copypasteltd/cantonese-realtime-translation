@@ -1,0 +1,18 @@
+{
+  "microphone": {
+    "api": "NAudio WASAPI shared capture endpoint",
+    "permission": "Windows Settings > Privacy & security > Microphone > Let desktop apps access your microphone",
+    "runtimePrompt": false,
+    "denial": "Native capture failure stops track; never change settings"
+  },
+  "systemAudio": {
+    "enabled": true,
+    "api": "WASAPI shared render loopback via NAudio 2.2.1",
+    "authorization": "explicit checkbox, concrete endpoint selection and Start action only",
+    "scope": "all rendered endpoint audio, not per-process",
+    "status": "source_only_unverified"
+  },
+  "administrator": false,
+  "changesDefaultDevice": false,
+  "playback": false
+}

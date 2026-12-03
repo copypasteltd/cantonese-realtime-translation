@@ -1,0 +1,18 @@
+{
+  "status": "not_built",
+  "dependency_restore": "not_performed",
+  "sdk_install": "not_performed",
+  "csharp_execution": "unverified",
+  "naudio_abi": "unverified",
+  "device_capture": "unverified_not_started",
+  "network_integration": "unverified_not_started",
+  "services_started": false,
+  "browser_started": false,
+  "virtualization_started": false,
+  "source_checks": {
+    "command": "python -B apps/windows/check_source.py",
+    "result": "9 passed",
+    "scope": "static/reference only; not compilation, NAudio or physical/runtime evidence"
+  },
+  "shared_tests_native_modified": false
+}

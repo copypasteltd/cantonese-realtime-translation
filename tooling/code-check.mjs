@@ -1,0 +1,17 @@
+/** Static build + in-process fixture tests only. NEVER starts a content service. */
+import fs from 'node:fs/promises';import path from 'node:path';import{fileURLToPath}from'node:url';import{spawnSync}from'node:child_process';
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const python=process.env.CANTO_PYTHON||path.join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python');
+const report={phase:'code-build-only',generated_at:new Date().toISOString(),service_start_allowed:false,model_load_allowed:false,browser_start_allowed:false,native_compilation_verified:false,steps:[],passed:false};
+const out=path.join(root,'artifacts','code-check');await fs.mkdir(out,{recursive:true});
+const testFiles=[];async function collect(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){if(['dist','build','bin','obj','node_modules','__pycache__','evaluation-data','evaluation-inputs','corpora','.wheelhouse'].includes(e.name.toLowerCase()))continue;const p=path.join(dir,e.name);if(e.isDirectory())await collect(p);else if(e.name.endsWith('.test.mjs'))testFiles.push(p);}}
+for(const dir of ['packages','tests','apps/android','apps/ios'])await collect(path.join(root,dir));
+const commands=[['build-independent-clients',process.execPath,['tooling/build.mjs']],['client-boundaries',process.execPath,['tooling/check-workspace.mjs']],['static-source-parse',python,['-X','utf8','-B','tooling/validate_code.py']],['declared-dependency-inventory',python,['-X','utf8','-B','tooling/dependency_inventory.py']],['node-unit-and-native-static',process.execPath,['--test',...testFiles.sort()]],['python-no-socket-suites',python,['-X','utf8','-B','tooling/run_python_tests.py']],['windows-source-contract',python,['-X','utf8','-B','apps/windows/check_source.py']],['macos-source-contract',python,['-X','utf8','-B','apps/macos/check_static.py']]];
+let failed=false;
+for(const [name,exe,args]of commands){const t=Date.now();const timeoutMS=name==='python-no-socket-suites'?300000:120000;const r=spawnSync(exe,args,{cwd:root,encoding:'utf8',timeout:timeoutMS,maxBuffer:4*1024*1024,env:{...process.env,PYTHONUTF8:'1',CANTO_RUNTIME_AUTHORIZED:'0'}});const output=(r.stdout||'')+(r.stderr||'');await fs.writeFile(path.join(out,name+'.log'),output,'utf8');const step={name,exit_code:r.status,seconds:Math.round((Date.now()-t)/10)/100,passed:r.status===0&&!r.error,timeout_ms:timeoutMS,timed_out:r.error?.code==='ETIMEDOUT'};
+ if(name==='node-unit-and-native-static'){const n=output.match(/(?:ℹ|#) tests (\d+)/);if(n)step.tests=Number(n[1]);}
+ if(name==='python-no-socket-suites'){const n=output.match(/"total_tests":\s*(\d+)/);if(n)step.tests=Number(n[1]);}
+ if(name.endsWith('source-contract')){const n=output.match(/Ran (\d+) tests/);if(n)step.tests=Number(n[1]);}
+ report.steps.push(step);console.log(JSON.stringify(step));if(!step.passed){console.error(output.slice(-10000));failed=true;break;}}
+report.passed=!failed;report.executed_test_assertions=report.steps.reduce((n,s)=>n+(s.tests||0),0);report.evidence_limit='Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence.';
+await fs.writeFile(path.join(out,'summary.json'),JSON.stringify(report,null,2)+'\n','utf8');if(failed)process.exit(1);
