@@ -6,13 +6,13 @@
 
 ## 当前记录
 
-**currentRelease：** [v0.36.0 — Source, Web & Chrome Extension / 源码及Web与扩展构建（完整中英正文）](<v0.36.0.md>) · [下载、使用与正式发布指南](<RELEASE.md>) · [English guide](<RELEASE.en.md>)。范围为 SOURCE + WEB + EXT，目标为普通非 prerelease；资产核验前保留 draft，实际 OID、检查和公开状态由发布负责人补入。四端原生仍 not_built，产品 accepted0 不变。
+**currentRelease：** [v0.36.1 — Source, Web & Chrome Extension / 源码及Web与扩展构建（完整中英正文）](<v0.36.1.md>) · [下载、使用与正式发布指南](<RELEASE.md>) · [English guide](<RELEASE.en.md>)。范围为 SOURCE + WEB + EXT，目标为普通非 prerelease；资产核验前保留 draft，实际 OID、检查和公开状态由发布负责人补入。四端原生仍 not_built，产品 accepted0 不变。
 
 | 基线 | 记录 | 已知证据 | 公开状态 |
 | --- | --- | --- | --- |
-| 0.36.0 | [首次公开准备记录](<0.36.0-publication.md>) | 既有源码／历史代码检查 3052 项；新增双语文档、投影工具与本次媒体须各自记录新证据 | 待协调者完成本次检查、plan／apply／push／verify 并更新实际摘要／远端回读 |
+| 0.36.0 | [首次源码发布记录](<0.36.0-publication.md>) | 九分支、双语文档和真实演示媒体已发布 | Git分支发布已核验；正式Release进度另见currentRelease |
 
-0.36.0 来自 [main 的版本声明](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/package.json>)，不因补写说明自动改版本。早期 0.17–0.36 的增量与限制见[实施状态](<../implementation-status.md>)，这里不把历史章节改写成已签名发行历史。
+0.36.1 来自 [main 的版本声明](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/package.json>)，不因补写说明自动改版本。早期 0.17–0.36 的增量与限制见[实施状态](<../implementation-status.md>)，这里不把历史章节改写成已签名发行历史。
 
 ## 每个记录必须说明
 

@@ -1,6 +1,6 @@
 {
   "actual_installation_executed": false,
-  "baseline_version": "0.36.0",
+  "baseline_version": "0.36.1",
   "code_check": {
     "evidence_limit": "Node logic, mock WebSocket/audio tracks, in-process ASGI providers, offline synthetic text/timing and dependency/archive fixture analysis, and native source assertions only. Not real microphone, model runtime, native build, TLS, browser layout, store or production evidence.",
     "executed_test_assertions": 3098,
@@ -190,7 +190,7 @@
     {
       "bytes": 823,
       "path": "apps/chrome-extension/src/manifest.json",
-      "sha256": "bd3ece70afbb4dc77f3e3946b4cdb0d52c0dcbb317143c027a99b6081b5e82ab"
+      "sha256": "30064e27919406252635af9f6f3c4360b3f20652e2e26099554fb9fe6b721d96"
     },
     {
       "bytes": 12201,
@@ -623,14 +623,14 @@
       "sha256": "6219ea46ffa93d7a8dec86689e11b90592be4263f566ad130d2310592ed67670"
     },
     {
-      "bytes": 2060,
+      "bytes": 2058,
       "path": "artifacts/code-check/summary.json",
-      "sha256": "2bc31d705f659a6287b0acb2718218af0c94e79ae274e00a3f559ab6989cbdb2"
+      "sha256": "42614f9340aba613c5953c91a237d9e6b19d236623fa547d3847819bb2e75f64"
     },
     {
       "bytes": 18291,
       "path": "artifacts/dependency-inventory.json",
-      "sha256": "dc44c2c78608a81077f7a62aa23ad5cdb7a0beda421022b7aea45c43ff45ffb9"
+      "sha256": "0a92f14b1e53e54d2f887eb3a689fcc411aacfe1c11924767054f32ca4a7a36b"
     },
     {
       "bytes": 369,
@@ -815,7 +815,7 @@
     {
       "bytes": 49028,
       "path": "docs/remediation-status.json",
-      "sha256": "87d462911d011e67ba851295c714559764fd462f7f128175496b6f477a2a7738"
+      "sha256": "c5bd9e1144779687002bb9fa8f5423889c0fabc690a170cc5dbc16385ad88ee0"
     },
     {
       "bytes": 108849,
@@ -828,9 +828,9 @@
       "sha256": "f717cd49639385917061e8cf5ac34f81cb74927b8c71fa8d4db27d0665490094"
     },
     {
-      "bytes": 711,
+      "bytes": 712,
       "path": "package.json",
-      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+      "sha256": "229ea3f87d136cc4df427df0a9e3fa0be83bfefd02cbbeede9f64958b1de28b7"
     },
     {
       "bytes": 121,
@@ -2160,7 +2160,7 @@
     {
       "bytes": 6711,
       "path": "tooling/package_sources.py",
-      "sha256": "102ad917c768134a73fd226667326fc9aaf8083322c3e5098782214801acb5f6"
+      "sha256": "75306297fa683f0b7751f75d276aa95bec6a108ebb392dd1b5902d664ae82341"
     },
     {
       "bytes": 37492,
@@ -2210,7 +2210,7 @@
     {
       "bytes": 41032,
       "path": "tooling/update_remediation_status.py",
-      "sha256": "084fb9679de6f0abe71647264612e4d6d4f3dadb201003b1f80676883a6530ca"
+      "sha256": "f1f8045ff906020b42af42e258e1c2c4933bcc0c618884d66a6ea928b1004078"
     },
     {
       "bytes": 3369,
@@ -2240,24 +2240,24 @@
   "gate_count_semantics": "nonexclusive distinct task membership per category; overlapping counts must not be summed as thirty tasks",
   "inputs": [
     {
-      "bytes": 711,
+      "bytes": 712,
       "path": "package.json",
-      "sha256": "c2f5f978e605edbf2410dfb963a28c00671d10489d2ae6259fa589c7a4f16d66"
+      "sha256": "229ea3f87d136cc4df427df0a9e3fa0be83bfefd02cbbeede9f64958b1de28b7"
     },
     {
-      "bytes": 2060,
+      "bytes": 2058,
       "path": "artifacts/code-check/summary.json",
-      "sha256": "2bc31d705f659a6287b0acb2718218af0c94e79ae274e00a3f559ab6989cbdb2"
+      "sha256": "42614f9340aba613c5953c91a237d9e6b19d236623fa547d3847819bb2e75f64"
     },
     {
       "bytes": 18291,
       "path": "artifacts/dependency-inventory.json",
-      "sha256": "dc44c2c78608a81077f7a62aa23ad5cdb7a0beda421022b7aea45c43ff45ffb9"
+      "sha256": "0a92f14b1e53e54d2f887eb3a689fcc411aacfe1c11924767054f32ca4a7a36b"
     },
     {
       "bytes": 49028,
       "path": "docs/remediation-status.json",
-      "sha256": "87d462911d011e67ba851295c714559764fd462f7f128175496b6f477a2a7738"
+      "sha256": "c5bd9e1144779687002bb9fa8f5423889c0fabc690a170cc5dbc16385ad88ee0"
     },
     {
       "bytes": 195098,
@@ -2398,8 +2398,8 @@
     "QA-005"
   ],
   "schema_version": 1,
-  "source_fingerprint": "3d5e871d4e93791ee3c47c587ab63994a0c3978e08bfe6d038550fd0d40eb134",
-  "summary_generated_at_observation": "2026-12-03T02:28:21.409Z",
+  "source_fingerprint": "c52a30e7ff3d16f510da1d6864bbccdd71e3a86376df72a258815dcfe621e487",
+  "summary_generated_at_observation": "2026-12-03T02:43:31.299Z",
   "task_count": 30,
   "tasks": [
     {

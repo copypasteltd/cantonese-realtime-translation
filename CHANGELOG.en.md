@@ -4,6 +4,12 @@
 
 Compiled from existing source documentation, the [0.36.0 implementation status](<docs/implementation-status.md>) and [remediation ledger](<docs/remediation-status.md>). Versions below are **internal source baselines**, not claims of existing GitHub tags, store versions, binary releases or remote commit history. Unverified release dates/commits are intentionally omitted. The project license is undecided; do not assume MIT/Apache.
 
+## v0.36.1 release workflow fix
+
+- Correct hosted execution of wire suites requiring a locally provisioned Python/ASGI environment. Hosted builds retain dependency-free shared/Web/extension regressions and standard-library release tests; full local-suite evidence is recorded separately.
+- The first v0.36.0 run failed and published no formal Release; its tag is preserved. Product, extension and package versions now match0.36.1, with no tag force-push, deletion or asset overwrite.
+- See the [v0.36.1 bilingual notes](<docs/releases/v0.36.1.md>). Native not_built and disabled-model defaults remain.
+
 ## v0.36.0 formal source / Web / extension Release
 
 - Align extension manifest with0.36.0. Add reproducible fixed-commit builds, six-asset offline verification and a repository-scoped publisher.
