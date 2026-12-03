@@ -6,7 +6,7 @@ This separates **source-version records, repository publication and distributabl
 
 ## Current record
 
-**currentRelease:** [v0.36.1 — Source, Web & Chrome Extension / 源码及Web与扩展构建 (complete Chinese and English body)](<v0.36.1.md>) · [Download, usage and formal-release guide](<RELEASE.en.md>) · [简体中文指南](<RELEASE.md>). Scope is SOURCE + WEB + EXT, targeting a regular non-prerelease. Keep it draft until asset verification; the release owner records actual OIDs, checks and public status. All four native targets remain not_built and product acceptance remains0.
+**currentRelease:** [v0.36.1 regular Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [Full bilingual notes](<v0.36.1.md>) · [Chinese asset guide](<RELEASE.md>) · [English guide](<RELEASE.en.md>) · [Publication/download digest receipt](<v0.36.1-verification.json>). Published2026-12-03 with draft=false/prerelease=false and successful Actions. All six actual downloads matched the local build byte-for-byte. Four native targets remain not_built; product acceptance is unchanged.
 
 | Baseline | Record | Known evidence | Publication status |
 | --- | --- | --- | --- |
