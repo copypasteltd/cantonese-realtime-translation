@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "profile": "canto-online-transducer-cpu4-hymt2-stream-terms-v1",
+  "assets": [
+    {
+      "id": "UNAPPROVED-ONLINE-1",
+      "role": "asr",
+      "path": "encoder.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "UNREVIEWED-ONLINE-WEIGHTS"
+    },
+    {
+      "id": "UNAPPROVED-ONLINE-2",
+      "role": "asr",
+      "path": "decoder.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "UNREVIEWED-ONLINE-WEIGHTS"
+    },
+    {
+      "id": "UNAPPROVED-ONLINE-3",
+      "role": "asr",
+      "path": "joiner.onnx",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "UNREVIEWED-ONLINE-WEIGHTS"
+    },
+    {
+      "id": "UNAPPROVED-ONLINE-4",
+      "role": "asr",
+      "path": "tokens.txt",
+      "bytes": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "UNREVIEWED-ONLINE-WEIGHTS"
+    }
+  ]
+}
