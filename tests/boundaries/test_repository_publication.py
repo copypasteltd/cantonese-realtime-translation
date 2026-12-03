@@ -192,6 +192,8 @@ class RepositoryPublicationTests(unittest.TestCase):
         self.assertIn(b"<contracts/api.md>", web["README.md"])
         self.assertIn(b"<README.md>", web["README.en.md"])
         self.assertIn(b"NOT projection-wide", web["README.md"])
+        self.assertTrue(web["README.md"].startswith((self.root / "apps/web/README.md").read_bytes().splitlines()[0]))
+        self.assertLess(web["README.md"].index(b"# web"), web["README.md"].index(b"<details>"))
         self.assertIn(b"--app web", web["README.md"])
         docs = publication.project_files(self.root, plan, "docs")
         expected = publication.WEB_REPOSITORY + "/blob/main/apps/web/README.md"
@@ -243,6 +245,16 @@ class RepositoryPublicationTests(unittest.TestCase):
             self.assert_error("media_total_budget", lambda: self.plan(include_media=True))
         self.put("docs/media/unreviewed.gif", b"GIF89a")
         self.assert_error("unvetted_media", lambda: self.plan(include_media=True))
+
+    def test_legacy_git_worktree_listing_keeps_unicode_paths_and_rejects_quoted_ambiguity(self):
+        old = ("worktree E:/public-fixture/粤语 产品\nHEAD " + "a" * 40 + "\nbranch refs/heads/main\n\n").encode("utf-8")
+        with patch.object(publication, "_git", side_effect=[(129, b""), (0, old)]) as git:
+            rows = publication._worktree_inventory(self.root)
+            self.assertEqual(rows[0]["worktree"], "E:/public-fixture/粤语 产品")
+            self.assertEqual(rows[0]["branch"], "refs/heads/main")
+            self.assertEqual(git.call_args_list[1].args[1:4], ("-c", "core.quotepath=false", "worktree"))
+        with patch.object(publication, "_git", side_effect=[(129, b""), (0, b'worktree "unsafe\\npath"\n\n')]):
+            self.assert_error("unsupported_worktree_path_encoding", lambda: publication._worktree_inventory(self.root))
 
     def test_author_is_explicit_or_local_only_and_apply_rejects_staged_changes(self):
         calls = []
