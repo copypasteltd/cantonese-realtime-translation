@@ -40,7 +40,7 @@ Single target repository: [copypasteltd/cantonese-realtime-translation](<https:/
 | [ios](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios>) | [apps/ios](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/apps/ios>) | SwiftUI / AVAudioSession / AVAudioEngine source; **NOT BUILT** |
 | [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server>) | [services/api](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/services/api>), [services/inference-worker](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/services/inference-worker>) | Single-process SQLite API and private worker; inference disabled by default |
 
-Projections retain canonical paths such as `apps/<app>` and `services/*`; local worktrees use `.worktrees/<branch>`. Use the documented component-specific commands on a component branch: it may not contain other clients or support all-repository checks. Apps never import another app’s private source. Shared JavaScript comes only from [packages](<packages>); native protocol adapters are independent implementations with source/reference checks.
+Projections retain canonical paths such as `apps/<app>` and `services/*`; local worktrees use `.worktrees/<branch>`. Use the documented component-specific commands on a component branch: it may not contain other clients or support all-repository checks. Apps never import another app’s private source. Shared JavaScript comes only from [packages](<packages/>); native protocol adapters are independent implementations with source/reference checks.
 
 ## Architecture & audio boundary
 
@@ -117,7 +117,7 @@ python -B tooling/run_python_tests.py
 
 Dependency evidence: [base lock](<requirements.lock>), [inference lock](<requirements-inference.lock>) and [offline-install contract](<contracts/offline-install-plan-v1.md>). **No unreviewed `pip install` shortcut is supplied.** Real installation needs separate explicit consent, operator-reviewed local wheels for Windows amd64 / CPython 3.12, an independent manifest digest and per-file hashes. Templates remain pending, not approval. Exact pins/interface inspection do not establish ABI compatibility, CVE/license review or real-model compatibility.
 
-Current publication integration: **3075 checks passed** (903 Node + 2156 Python + 9 Windows source + 7 macOS source), generated **2026-12-02T23:44:40.093Z**. This includes 15 publisher and 8 non-model demo boundary methods; no model, audio or native build ran. See the [current summary](<artifacts/code-check/summary.json>).
+Current publication integration: **3076 checks passed** (903 Node + 2157 Python + 9 Windows source + 7 macOS source), generated **2026-12-03T01:34:07.298Z**. This includes 16 publisher and 8 non-model demo boundary methods; no model, audio or native build ran. See the [current summary](<artifacts/code-check/summary.json>).
 
 ## Demo & media
 

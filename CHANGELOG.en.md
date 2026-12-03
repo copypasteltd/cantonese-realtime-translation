@@ -6,7 +6,7 @@ Compiled from existing source documentation, the [0.36.0 implementation status](
 
 ## Publication preparation (no new product version)
 
-- Current integration: **3075 checks passed**, including15 publisher and8 non-model demo methods. Twelve actual UI media files are SHA256-indexed; bilingual docs and the nine-branch offline plan pass. Commit/remote state is in the [publication record](<docs/releases/0.36.0-publication.en.md>); native NOT BUILT and product accepted0 are unchanged.
+- Current integration: **3076 checks passed**, including16 publisher and8 non-model demo methods. Twelve actual UI media files are SHA256-indexed; bilingual docs and the nine-branch offline plan pass. Commit/remote state is in the [publication record](<docs/releases/0.36.0-publication.en.md>); native NOT BUILT and product accepted0 are unchanged.
 
 - Prepare Chinese-primary READMEs with equivalent English mirrors, service guides, branch/path navigation, architecture/media provenance entry points and this bilingual changelog for the initial single-repository source publication. Product source remains **0.36.0**.
 - The sole target is `git@github.com:copypasteltd/cantonese-realtime-translation.git`; branches are main, docs, web, extension, windows, macos, android, ios and server. main is canonical; other projections/worktrees are manually rebuilt with author `carzygod <carzyg@outlook.com>`. See the [project guide](<README.en.md>) for explicit plan/apply/push/verify, without force. **Preparation text is not a receipt proving remote pushes or matching OIDs.**
@@ -100,4 +100,4 @@ The [independent Worker/sidepanel](<contracts/extension-transcript-content-v1.md
 
 ## Earlier foundation
 
-Independent client paths, visitor capture/protocol foundations, API/private worker, default phrase/explicit-online foundations, content/permissions/retention and static checks predate 0.17. This record does not invent dates, releases or Git commits for earlier versions not individually reconstructed here. Consult the [requirements](<docs/requirements>), [API contract](<contracts/api-v1.md>) and [implementation status](<docs/implementation-status.md>) rather than inferring a shipped product from existing source.
+Independent client paths, visitor capture/protocol foundations, API/private worker, default phrase/explicit-online foundations, content/permissions/retention and static checks predate 0.17. This record does not invent dates, releases or Git commits for earlier versions not individually reconstructed here. Consult the [requirements](<docs/requirements/>), [API contract](<contracts/api-v1.md>) and [implementation status](<docs/implementation-status.md>) rather than inferring a shipped product from existing source.

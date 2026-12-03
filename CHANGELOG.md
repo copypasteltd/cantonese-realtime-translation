@@ -6,7 +6,7 @@
 
 ## 发布准备（未另增产品版本）
 
-- 本次整合：**3075 项检查通过**，包含发布工具15项和非模型演示8项新增测试；12份实际页面媒体已按SHA256登记，双语README与九分支离线计划通过。实际提交/远端状态见[发布记录](<docs/releases/0.36.0-publication.md>)；原生NOT BUILT与产品accepted0不变。
+- 本次整合：**3076 项检查通过**，包含发布工具16项和非模型演示8项新增测试；12份实际页面媒体已按SHA256登记，双语README与九分支离线计划通过。实际提交/远端状态见[发布记录](<docs/releases/0.36.0-publication.md>)；原生NOT BUILT与产品accepted0不变。
 
 - 为首次单仓库源码发布整理中文主 README、等量英文镜像、服务说明、分支/路径导航、架构与媒体来源入口，以及本双语更新记录；产品代码基线保持 **0.36.0**。
 - 目标只有 `git@github.com:copypasteltd/cantonese-realtime-translation.git`；分支为 main、docs、web、extension、windows、macos、android、ios、server。main 规范源、其他分支手动重建投影/worktree，作者 `carzygod <carzyg@outlook.com>`。CLI/更新流程见[项目首页](<README.md>)；必须显式 plan/apply/push/verify，非 force。**准备文档不是远端已推送、OID 已匹配的收据。**
@@ -100,4 +100,4 @@ Windows/macOS/Android/iOS 补[严格 20 行角色页](<contracts/native-role-pag
 
 ## 早期基线
 
-0.17 之前的独立六端路径、访客采集/协议基础、API/私有 worker、默认分句/显式在线基础、内容/权限/留存与静态检查作为既有源码继承；本记录不为未逐项重建的早期版本编造日期、发行号或 Git 提交。详查[需求目录](<docs/requirements>)、[API 契约](<contracts/api-v1.md>)及[实施状态](<docs/implementation-status.md>)，而不是从源码存在推断已发布成品。
+0.17 之前的独立六端路径、访客采集/协议基础、API/私有 worker、默认分句/显式在线基础、内容/权限/留存与静态检查作为既有源码继承；本记录不为未逐项重建的早期版本编造日期、发行号或 Git 提交。详查[需求目录](<docs/requirements/>)、[API 契约](<contracts/api-v1.md>)及[实施状态](<docs/implementation-status.md>)，而不是从源码存在推断已发布成品。

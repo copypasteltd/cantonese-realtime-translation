@@ -40,7 +40,7 @@
 | [ios](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios>) | [apps/ios](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/apps/ios>) | SwiftUI / AVAudioSession / AVAudioEngine 源码；**NOT BUILT** |
 | [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server>) | [services/api](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/services/api>)、[services/inference-worker](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main/services/inference-worker>) | 单进程 SQLite API 与私有 worker；默认推理禁用 |
 
-投影保留 `apps/<app>`、`services/*` 等规范路径；本地 worktree 为 `.worktrees/<branch>`。组件分支只使用该端已记录的定向命令，不能假定包含其他客户端或支持全仓检查。各 App 不跨端导入私有源码；通用 JavaScript 逻辑仅来自 [packages](<packages>)，原生协议适配器则各自实现并接受源码/参考检查。
+投影保留 `apps/<app>`、`services/*` 等规范路径；本地 worktree 为 `.worktrees/<branch>`。组件分支只使用该端已记录的定向命令，不能假定包含其他客户端或支持全仓检查。各 App 不跨端导入私有源码；通用 JavaScript 逻辑仅来自 [packages](<packages/>)，原生协议适配器则各自实现并接受源码/参考检查。
 
 ## 架构与音频边界
 
@@ -117,7 +117,7 @@ python -B tooling/run_python_tests.py
 
 依赖依据：[基础锁](<requirements.lock>)、[推理锁](<requirements-inference.lock>)与[离线安装契约](<contracts/offline-install-plan-v1.md>)。**不提供未经核验的 `pip install` 捷径。** 真实安装需另行明确许可、匹配 Windows amd64 / CPython 3.12 的 operator-reviewed 本地 wheels、独立清单摘要与逐文件 hash；模板是 pending，不是批准。现有 exact pins/接口检查不证明 ABI、CVE、许可证或真实模型兼容。
 
-本次发布整合检查：**3075 项通过**（903 Node + 2156 Python + 9 Windows 源码 + 7 macOS 源码），生成于 **2026-12-02T23:44:40.093Z**。新增发布工具 15 项和非模型演示边界 8 项均纳入；未执行模型、录音或原生编译。当前摘要见[检查结果](<artifacts/code-check/summary.json>)。
+本次发布整合检查：**3076 项通过**（903 Node + 2157 Python + 9 Windows 源码 + 7 macOS 源码），生成于 **2026-12-03T01:34:07.298Z**。新增发布工具 16 项和非模型演示边界 8 项均纳入；未执行模型、录音或原生编译。当前摘要见[检查结果](<artifacts/code-check/summary.json>)。
 
 ## 演示与媒体
 

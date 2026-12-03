@@ -164,6 +164,19 @@ class RepositoryPublicationTests(unittest.TestCase):
         self.assertIn("services/api/app.py", self.paths(plan, "server"))
         self.assertFalse(any(p.startswith("apps/") for p in self.paths(plan, "server")))
 
+    def test_main_is_exact_source_bytes_and_shared_test_fixtures_survive_projection(self):
+        self.put("docs/requirements/requirements.json", b"{\r\n  \"fixture\": true\r\n}\r\n")
+        self.put("tests/boundaries/native_role_page_reference.py", "# shared finite fixture\n")
+        self.put("tests/fixtures/public.json", "{}\n")
+        self.put("README.md", "# Canonical\n[Guide](<docs/>)\n")
+        plan = self.plan()
+        projected = publication.project_files(self.root, plan, "main")
+        for row in plan["selected"]:
+            self.assertEqual(projected[row["path"]], (self.root / row["path"]).read_bytes())
+        for branch in (*publication.APPS, "server"):
+            self.assertIn("tests/boundaries/native_role_page_reference.py", self.paths(plan, branch))
+            self.assertIn("tests/fixtures/public.json", self.paths(plan, branch))
+
     def test_readme_pairs_rebase_and_absent_branch_links_use_public_main(self):
         plan = self.plan()
         web = publication.project_files(self.root, plan, "web")
