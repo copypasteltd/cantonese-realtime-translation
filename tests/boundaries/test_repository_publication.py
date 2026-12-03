@@ -168,6 +168,7 @@ class RepositoryPublicationTests(unittest.TestCase):
         self.put("docs/requirements/requirements.json", b"{\r\n  \"fixture\": true\r\n}\r\n")
         self.put("tests/boundaries/native_role_page_reference.py", "# shared finite fixture\n")
         self.put("tests/fixtures/public.json", "{}\n")
+        self.put("services/api/content.py", "# readonly source-contract evidence\n")
         self.put("README.md", "# Canonical\n[Guide](<docs/>)\n")
         plan = self.plan()
         projected = publication.project_files(self.root, plan, "main")
@@ -176,6 +177,8 @@ class RepositoryPublicationTests(unittest.TestCase):
         for branch in (*publication.APPS, "server"):
             self.assertIn("tests/boundaries/native_role_page_reference.py", self.paths(plan, branch))
             self.assertIn("tests/fixtures/public.json", self.paths(plan, branch))
+            if branch in {"windows", "macos", "android", "ios"}:
+                self.assertIn("services/api/content.py", self.paths(plan, branch))
 
     def test_readme_pairs_rebase_and_absent_branch_links_use_public_main(self):
         plan = self.plan()
