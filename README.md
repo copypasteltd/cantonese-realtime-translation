@@ -1,25 +1,30 @@
-> Publication branch: **web**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
-
-```text
-node tooling/build.mjs --app web
-node --test tests/web/*.test.mjs
-```
-
-# Web 工作台｜粤语实时字幕 · 0.36.0 源码基线
+# Web 工作台｜粤语实时字幕 · v0.36.1
 
 **简体中文** · [English](<README.en.md>)
 
-浏览器麦克风采集、授权字幕观看与会话管理共用一个原生 HTML/CSS/ESM 工作台；**管理功能就在工作台内，不是另一个独立 admin 应用**。本端不依赖其他 App 的私有源码，也不依赖远程前端脚本。
+在同一个 HTML/CSS/ESM 工作台采集获准的浏览器麦克风、观看双语字幕并管理会话。
 
-> **交付边界：源码与静态构建，不是正式上线或质量验收。** [当前实施状态](<docs/implementation-status.md>)以 0.36.0 为代码基线，98 项需求仍为 **0 项产品验收完成**。既有 Node/mock-DOM/无监听端口测试不是真实语音、浏览器布局或模型成绩。本次发布任务仅额外授权临时 loopback、内存、NON-MODEL 页面演示及媒体采集；不授权麦克风/tab/系统音频、推理、原生 App/SDK/编译或安装。本说明未执行演示。
+![Web 工作台显示合成双语字幕](<docs/media/screenshots/web-workbench.png>)
 
-## 仓库与阅读入口
+真实 Web 页面截图；使用内存合成数据的 NON-MODEL 演示，非 ASR 识别结果。
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [扩展](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[下载 v0.36.1](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [画廊](<docs/media/README.md>) · [构建](<#构建与源码检查>) · [权限](<#真实数据流与权限>) · [实施状态](<docs/implementation-status.md>)
 
-发布目标为 `git@github.com:copypasteltd/cantonese-realtime-translation.git`。组件分支和本地 worktree 由 main 通过[官方发布流程](<docs/publishing/README.md>)生成，**不要直接在组件分支手改代码**；根 README 展示副本的相对链接由发布器重写，不应改变这里面向 App 目录的链接。
+**状态：** 已发布源码与静态构建；真实音源、模型质量和生产部署尚未验收。
 
-[集中媒体索引](<docs/media/README.md>)统一记录截图/视频及证据边界。媒体状态以该索引为准；未登记的捕获为 **PENDING**，页面演示中的合成文本不是识别结果，不能代替质量证据。
+## 工作台内的管理界面
+
+![工作台内的术语与留存管理控件](<docs/media/screenshots/admin-overview.png>)
+
+真实 Web 控件与合成数据；管理功能就在同一个工作台内。
+
+![工作台内的成员与会话角色目录页](<docs/media/screenshots/admin-role-page-1.png>)
+
+角色页中的账号为合成数据；展示页面渲染，不代表 ASR 或生产权限验收。
+
+![使用内存合成数据的 Web 管理演示](<docs/media/gifs/web-admin-demo.gif>)
+
+无声 NON-MODEL 预览，4× 加速；来源与录制边界见画廊。
 
 ## 真实数据流与权限
 
@@ -43,6 +48,8 @@ node --test tests/web/*.test.mjs
 
 ## 源码地图
 
+本端独占前端实现，不依赖其他 App 的私有源码或远程前端脚本。
+
 | 路径 | 职责 |
 |---|---|
 | [工作台入口](<apps/web/src/app.mjs>)、[页面](<apps/web/src/index.html>)、[样式](<apps/web/src/styles.css>) | 登录/观看/会话、采集编排与各管理面板挂载 |
@@ -53,7 +60,7 @@ node --test tests/web/*.test.mjs
 | [账户安全](<apps/web/src/account-security.mjs>)、[登录清单](<apps/web/src/login-inventory.mjs>)、[准入控制](<apps/web/src/capture-gate.mjs>) | 改密/全部登录撤销、指定凭据撤销、停止后新轨准入 |
 | [共享音频](<packages/audio/README.md>)、[流客户端](<packages/stream-client/src/stream-client.mjs>)、[会话状态](<packages/session-state/README.md>) | 共享协议能力，协调构建分别复制到各 App，不跨 App 导入 |
 
-## 使用步骤（未来获准运行时）
+## 使用步骤
 
 1. 在已授权的同源 HTTPS Web/API 中登录。工作区、已有会话和创建动作都受服务端权限限制；不是打开 HTML 文件即可运行。
 2. 明确选择工作区和会话；切工作区先停本地源、清旧字幕/草稿，再以服务端 selected workspace 对账。对账不明时不继续创建或采集。
@@ -81,7 +88,7 @@ node --test tests/web/*.test.mjs
 
 正文、人工草稿、邀请 grant 与 CSRF 不写 localStorage；身份/工作区/会话的 generation、请求序号和取消阻止旧结果写回新账号。原音未作为录音对象持久保存，但合法上传的 PCM 会经过网络和有界服务端处理缓冲，不能称为“音频从不离开设备”。持久定稿、人工历史、账户/元数据由服务器 SQLite 管理。候选留存默认 30 天、可配 0..365；**0 天仍写 SQLite，完成后 60 秒宽限，不是纯 RAM 或即时物理擦除**。local_sqlite_content 删除不涵盖 WAL/空闲页、备份、对象存储或已下载副本；地区、法务、供应商和完整删除治理未完成。见[留存实现](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>)和[整改清单](<docs/remediation-status.md>)。
 
-## 构建与源码检查（命令来自配置，本次未执行）
+## 构建与源码检查
 
 需要已有 **Node.js 22+**；[根配置](<package.json>)比[App 本地配置](<apps/web/package.json>)的旧 Node 20 声明更严格。下面均从仓库根执行，不启动服务或浏览器：
 
@@ -91,10 +98,29 @@ node --test tests/web/*.test.mjs
 node tooling/code-check.mjs
 ```
 
-[协调构建](<tooling/build.mjs>)调用[本端构建器](<apps/web/build.mjs>)复制自身源码，并分别发布共享模块到 `apps/web/dist`；只运行本端复制器不足以补齐首次 shared。统一检查只在完整 main 检出运行，组件投影不具备跨客户端全套代码；它会重建静态文件并执行更广的源码/mock 套件，Python 部分需项目已具备的依赖；不在此安装。上述命令仅**阅读源码核实**，本次 README 修改没有重跑或升级已有测试结果。
+[协调构建](<tooling/build.mjs>)调用[本端构建器](<apps/web/build.mjs>)并分别复制共享模块到 `apps/web/dist`；单跑本端复制器不足以补齐首次 shared。统一检查在完整 main 检出运行，组件投影缺少其他客户端；它会重建静态文件并运行源码/mock 套件，Python 检查需已有项目依赖。源码/mock 结果不代表浏览器或模型质量验收。
 
-未来真实运行须单独获准、由 API 同源提供页面并配置 HTTPS/WSS、安全 Origin 与实际获准 provider；不提供另起静态服务器或 file:// 的误导快捷方式。当前临时 NON-MODEL 演示授权不扩展到录音、推理、原生构建或生产部署。
+运行须由 API 同源提供页面，配置 HTTPS/WSS、安全 Origin 与实际获准且 ready 的 provider；file:// 或独立静态服务器不足以运行。图示 NON-MODEL 演示使用合成数据，不代表真实采集或推理。
 
 ## 未完成与不作的承诺
 
-未验实际浏览器布局、375px/键盘/读屏/下载、真实音源/声学、粤语 ASR/MT 质量与长时性能；未完成神经 VAD/完整诊断/短回听、完整组织邀请与企业身份、账号备份删除、SSE/WS 分发、完整恢复或商用部署。源码包不是已发布网站或可用安装包；四原生端仍无经验证的 EXE/DMG/APK/IPA。以[实施状态](<docs/implementation-status.md>)及[98 项需求台账](<docs/implementation-ledger.md>)为准，不把“有源码”写成“已验收”。
+截图覆盖已录制的演示页面；完整布局、375px/键盘/读屏/下载、真实音源/声学、粤语 ASR/MT 质量与长时性能尚未验证；未完成神经 VAD/完整诊断/短回听、完整组织邀请与企业身份、账号备份删除、SSE/WS 分发、完整恢复或商用部署。源码包不是已发布网站或可用安装包；四原生端仍无经验证的 EXE/DMG/APK/IPA。以[实施状态](<docs/implementation-status.md>)及[98 项需求台账](<docs/implementation-ledger.md>)为准，不把“有源码”写成“已验收”。
+
+## 仓库与分支
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [扩展](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+组件分支通过[官方发布流程](<docs/publishing/README.md>)从 main 生成，不直接手改；发布器负责根 README 展示副本的相对链接重写。
+
+
+<details>
+<summary>分支维护与定向检查</summary>
+
+> Publication branch: **web**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
+
+```text
+node tooling/build.mjs --app web
+node --test tests/web/*.test.mjs
+```
+
+</details>

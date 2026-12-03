@@ -1,25 +1,30 @@
-> Publication branch: **web**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
-
-```text
-node tooling/build.mjs --app web
-node --test tests/web/*.test.mjs
-```
-
-# Web workbench | Cantonese live captions · 0.36.0 source baseline
+# Web workbench | Cantonese live captions · v0.36.1
 
 [简体中文](<README.md>) · **English**
 
-A native HTML/CSS/ESM workbench combines browser microphone capture, authorized caption viewing and session management. **Management lives inside the workbench; there is no separate standalone admin app.** It imports no private code from another app and loads no remote frontend scripts.
+Capture an authorized browser microphone, read bilingual captions and manage sessions in one HTML/CSS/ESM workbench.
 
-> **Delivery boundary: source and static builds, not a production deployment or quality acceptance.** The [implementation status](<docs/implementation-status.md>) records baseline 0.36.0 and **0 of 98 requirements product-accepted**. Existing Node/mock-DOM/no-listener tests are not real speech, browser-layout or model evidence. This publication task additionally permits only a temporary loopback, in-memory, NON-MODEL page demo/media capture—not microphone/tab/system audio, inference, native apps/SDKs/compilation or installation. This documentation edit ran no demo.
+![Web workbench displaying synthetic bilingual captions](<docs/media/screenshots/web-workbench.png>)
 
-## Repository and navigation
+Actual Web page screenshot with synthetic in-memory data: a NON-MODEL demo, not ASR output.
 
-[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+[Download v0.36.1](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [Gallery](<docs/media/README.en.md>) · [Build](<#build-and-source-checks>) · [Permissions](<#actual-data-flow-and-authority>) · [Implementation status](<docs/implementation-status.md>)
 
-The publication target is `git@github.com:copypasteltd/cantonese-realtime-translation.git`. Component branches and local worktrees are generated from main through the [official publishing workflow](<docs/publishing/README.md>); **do not manually edit code on component branches**. The publisher rebases links in branch-root README render copies; links here are relative to this app directory.
+**Status:** source and static builds are published; real audio, model quality and production deployment remain unaccepted.
 
-The [central media index](<docs/media/README.md>) records screenshots/videos and their evidence boundaries. Undocumented captures remain **PENDING**. Synthetic text in a page demo is not recognition or quality evidence.
+## Management inside the workbench
+
+![Workbench glossary and retention management controls](<docs/media/screenshots/admin-overview.png>)
+
+Actual Web controls with synthetic data. Management is part of this workbench.
+
+![Workbench member and session-role directory page](<docs/media/screenshots/admin-role-page-1.png>)
+
+The recorded role page uses synthetic accounts; it demonstrates page rendering, not ASR or production authorization.
+
+![Web administration demo with synthetic in-memory data](<docs/media/gifs/web-admin-demo.gif>)
+
+Silent NON-MODEL preview at 4× speed; see the gallery for provenance and recording limits.
 
 ## Actual data flow and authority
 
@@ -43,6 +48,8 @@ Account login uses a same-origin HttpOnly cookie and in-memory CSRF. The read-on
 
 ## Source map
 
+This app owns its frontend and imports no private source from another app or remote frontend scripts.
+
 | Path | Responsibility |
 |---|---|
 | [Workbench](<apps/web/src/app.mjs>), [HTML](<apps/web/src/index.html>), [styles](<apps/web/src/styles.css>) | Account/view/session entry, capture orchestration and embedded managers |
@@ -53,7 +60,7 @@ Account login uses a same-origin HttpOnly cookie and in-memory CSRF. The read-on
 | [Account security](<apps/web/src/account-security.mjs>), [login inventory](<apps/web/src/login-inventory.mjs>), [admission gate](<apps/web/src/capture-gate.mjs>) | Password/revoke-all, selected credential revocation and stop-first new-track control |
 | [Shared audio](<packages/audio/README.md>), [stream client](<packages/stream-client/src/stream-client.mjs>), [session state](<packages/session-state/README.md>) | Shared contracts copied independently into each app, not cross-app imports |
 
-## User flow, only after separate runtime authorization
+## User flow
 
 1. Sign in through an authorized same-origin HTTPS Web/API deployment. Workspace, existing-session and creation actions remain server-authorized; opening an HTML file is not a working deployment.
 2. Explicitly select a workspace/session. Switching first stops local input and clears old captions/drafts, then reconciles the server-selected workspace. Uncertain reconciliation blocks creation/capture.
@@ -81,7 +88,7 @@ Output negotiation is fixed to cav1-pcm16le-mono16k-v1; 16 kHz describes output,
 
 Transcript text, human drafts, invitation grants and CSRF are not stored in localStorage. Identity/workspace/session generations, request serials and cancellation fence stale results. Original audio is not persisted as a recording object, but authorized PCM crosses the network and bounded server processing buffers—this is not “audio never leaves the device.” Durable captions, human history, account data and metadata use server SQLite. Candidate retention defaults to 30 days, configurable 0..365; **zero days still writes SQLite and keeps completion plus 60 seconds, not RAM-only or immediate physical erasure**. local_sqlite_content deletion does not cover WAL/free pages, backups, object stores or downloaded copies. Regional/legal/provider and full deletion governance remain unfinished; see [retention](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/retention.py>) and [remediation](<docs/remediation-status.md>).
 
-## Build and source checks: source-verified commands, not run here
+## Build and source checks
 
 Use an already available **Node.js 22+**. The [root configuration](<package.json>) is stricter than the older Node 20 declaration in the [app package](<apps/web/package.json>). Run from the repository root; these do not start services or browsers:
 
@@ -91,10 +98,29 @@ node --test tests/web/*.test.mjs
 node tooling/code-check.mjs
 ```
 
-The [coordinator](<tooling/build.mjs>) calls the [app builder](<apps/web/build.mjs>) and separately publishes shared modules into `apps/web/dist`. The local copier alone cannot populate shared on a clean build. Run the unified command only in the complete main checkout, not a component projection. It rebuilds static files and runs broader source/mock suites; Python portions need the project's already provisioned dependencies, not installation here. Commands were **verified by reading source**, not rerun or promoted to new test results for this README edit.
+The [coordinator](<tooling/build.mjs>) calls the [app builder](<apps/web/build.mjs>) and separately copies shared modules into `apps/web/dist`; the local copier alone cannot populate shared on a clean build. Run the unified check in the complete main checkout: component projections lack the other clients. It rebuilds static files and runs source/mock suites; Python checks need existing project dependencies. Source/mock results do not establish browser or model quality.
 
-Real use later needs separate authorization, API-served same-origin pages, HTTPS/WSS, strict origins and an approved actual provider. No replacement static server or file:// shortcut is prescribed. The temporary NON-MODEL demo allowance does not authorize recording, inference, native builds or production deployment.
+Runtime requires API-served same-origin pages, HTTPS/WSS, strict origins and an approved ready provider; opening via file:// or an unrelated static server is insufficient. The pictured NON-MODEL demo uses synthetic data and does not establish real capture or inference.
 
 ## Remaining work and non-claims
 
-Actual browser layout, 375 px/keyboard/screen-reader/download behavior, real input/acoustics, Cantonese ASR/MT quality and long-running performance remain unverified. Neural VAD/full diagnostics/playback, complete organization consent/enterprise identity, account/backup deletion, subscription fanout, complete recovery and commercial deployment remain unfinished. A source archive is not a deployed site or installer; the four native clients still have no verified EXE/DMG/APK/IPA. Follow the [implementation status](<docs/implementation-status.md>) and [98-requirement ledger](<docs/implementation-ledger.md>), not “source exists, therefore accepted.”
+Screenshots cover the recorded demo pages. Broader layout, 375 px/keyboard/screen-reader/download behavior, real input/acoustics, Cantonese ASR/MT quality and long-running performance remain unverified. Neural VAD/full diagnostics/playback, complete organization consent/enterprise identity, account/backup deletion, subscription fanout, complete recovery and commercial deployment remain unfinished. A source archive is not a deployed site or installer; the four native clients still have no verified EXE/DMG/APK/IPA. Follow the [implementation status](<docs/implementation-status.md>) and [98-requirement ledger](<docs/implementation-ledger.md>), not “source exists, therefore accepted.”
+
+## Repository and branches
+
+[main](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>) · [docs](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/docs/docs>) · [Web](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/web/apps/web>) · [Extension](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/extension/apps/chrome-extension>) · [Windows](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/windows/apps/windows>) · [macOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/macos/apps/macos>) · [Android](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/android/apps/android>) · [iOS](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/ios/apps/ios>) · [server](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/server/services>)
+
+Component branches are generated from main through the [official publishing workflow](<docs/publishing/README.md>); do not edit them directly. The publisher rewrites relative links in root README copies.
+
+
+<details>
+<summary>Branch maintenance and targeted checks</summary>
+
+> Publication branch: **web**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
+
+```text
+node tooling/build.mjs --app web
+node --test tests/web/*.test.mjs
+```
+
+</details>

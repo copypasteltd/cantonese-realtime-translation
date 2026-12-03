@@ -1,48 +1,67 @@
-# 实际页面媒体索引
+# 产品画廊与界面预览
 
-[English](<README.en.md>) · [来源及 SHA-256 清单](<publication-manifest.json>) · [发布流程](<../publishing/README.md>)
+[English](<README.en.md>) · [项目首页](<../../README.md>) · [所有媒体来源与 SHA-256](<publication-manifest.json>)
 
-> 2026-12-03，Asia/Taipei。全部素材来自已明确授权的本机 **NON-MODEL** 演示，使用实际 [Web 源码](<../../apps/web/src/index.html>)／[API 工厂](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/app.py>)及内存合成数据。不是录音识别、模型质量、生产或原生验收。每张图／录屏保留 LOCAL DEMO 横幅，字幕明确标为 SYNTHETIC。
+![实际 Web 工作台、管理与扩展模块截图总览](<previews/product-overview.png>)
 
-## 实际素材
+此页把**真实页面截图、操作录屏、截图合成和源码界面示意**放在一起，并在每项旁说明来源。所有演示文字均为合成数据，未录音、未调用模型。
 
-| 范围 | 截图 | 短版视频 | GIF | 证据边界 |
-|---|---|---|---|---|
-| Web 登录 | [PNG](<screenshots/web-login.png>) | [原始录制](<recordings/web-admin-demo-raw.mp4>) | — | 实际生产页面与 PUBLIC disposable 演示账号，密码掩码 |
-| Web 字幕工作台 | [PNG](<screenshots/web-workbench.png>) | 原始录制涵盖登录／管理 | — | 预置合成双语文本，不是模型输出 |
-| 内置管理／角色分页 | [角色页](<screenshots/admin-role-page-1.png>)、[术语／留存区](<screenshots/admin-overview.png>) | [4× 短版 MP4](<recordings/web-admin-demo.mp4>) | [GIF](<gifs/web-admin-demo.gif>) | admin 是同一工作台内的成员／角色／术语／留存区域，非独立后台 App |
-| 字幕审校与历史 | [PNG](<screenshots/web-transcript-history.png>) | — | — | 实际加载只读机器稿／人工稿历史；记录是合成 fixture |
-| 扩展管理 UI harness | [PNG](<screenshots/extension-harness-role-page.png>) | [4× 短版 MP4](<recordings/extension-harness-demo.mp4>) | [GIF](<gifs/extension-harness-demo.gif>) | 实际侧栏 HTML/CSS、面板／管理模块＋真实本机 API；Chrome messaging 模拟，**非已加载 MV3 扩展** |
-| Windows／macOS／Android／iOS | 未采集 | 未采集 | 不制作 | **NOT BUILT**，没有安装 SDK、编译、启动原生 App；不伪造真机画面 |
+## 真实 Web 页面
 
-![Web 合成字幕工作台](<screenshots/web-workbench.png>)
+![双语字幕工作台](<screenshots/web-workbench.png>)
 
-![管理区域角色页](<screenshots/admin-role-page-1.png>)
+*原始 Web 页面截图：粤语原文、中文译文与独立人工稿。*
 
-![扩展 UI harness；非 MV3 运行](<screenshots/extension-harness-role-page.png>)
+| 登录 | 会话角色管理 |
+| --- | --- |
+| ![实际登录页](<screenshots/web-login.png>) | ![实际会话角色管理](<screenshots/admin-role-page-1.png>) |
 
-## 操作与转换记录
+| 术语与留存 | 字幕历史与审校 |
+| --- | --- |
+| ![实际术语与留存管理](<screenshots/admin-overview.png>) | ![实际字幕历史加载](<screenshots/web-transcript-history.png>) |
 
-- Web：实际登录 → 加载角色第一页 20 行 → Next 到其余 7 行；另访问字幕工作台并明确加载片段历史。未点击 Start／采集、未触发音频权限、未调用模型。
-- 扩展 harness：明确 Connect → 明确 Load roles，返回 20 行。加载凭据随后到期；最后一次输入因只读未执行，**没有声称完成翻页或保存**。其原始录制到 180 秒上限停止，不能当作整个任务录制。
-- [Web 原始 MP4](<recordings/web-admin-demo-raw.mp4>)：183.666 秒、1424×848、无声音，BrowserSkill complete／user_stopped。
-- [扩展 harness 原始 MP4](<recordings/extension-harness-demo-raw.mp4>)：180 秒、1084×848、无声音，complete／duration_limit。
-- 短版／GIF：Web 取原始 115–183 秒，harness 取 100–179 秒；FFmpeg 本地裁剪、**4× 加速**、降采样率与缩放，移除非必要 metadata，无插入／重绘 UI 帧。GIF 是可循环预览，不是实时性能证据。
-- 每份文件的真实字节数、SHA-256、原始关联与转换范围见 [清单](<publication-manifest.json>)。哈希不是录屏真实性签名或安全审计。
+管理区域与字幕共用同一个 Web 工作台。[Web 说明](<../../apps/web/README.md>) · [API 说明](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/services/api/README.md>)。
 
-## 可复现的安全演示
+## 操作录屏
 
-[演示工具](<../../tooling/demo_site.py>)只绑定 127.0.0.1:18780，数据库仅 RAM；provider 始终 not_ready，track POST 和 stream WebSocket 被拒绝。实际页面由静态构建目录提供，演示工厂不自行构建。
+![Web 管理角色分页的实际录屏，4倍速](<gifs/web-admin-demo.gif>)
 
-```bash
-node tooling/build.mjs
-CANTO_DEMO_AUTHORIZED=1 python -X utf8 -B -m tooling.demo_site --authorized-demo
-```
+*实际点击加载角色并翻页；GIF 为 4× 加速无声预览。[原速 MP4](<recordings/web-admin-demo-raw.mp4>) · [短版 MP4](<recordings/web-admin-demo.mp4>)*
 
-PUBLIC fixture 登录账号为 demo@example.test，密码在演示源码常量中公开，仅用于一次性本机数据，不是生产秘密。扩展 harness 地址为 http://127.0.0.1:18780/_demo/extension。
+## Chrome 扩展模块演示
 
-录屏、任务 Agent Window 和闲置 task tabs 已关闭，托管演示进程已停止并收集终止结果；没有停止无关用户应用。原始媒体仍为独立文件，不表示远程召回／物理擦除。
+![实际扩展管理模块的 UI harness](<screenshots/extension-harness-role-page.png>)
 
-## 后续维护
+![扩展模块连接并加载角色的录屏，4倍速](<gifs/extension-harness-demo.gif>)
 
-更新相关界面时，成对更新中英文 README、媒体来源清单及版本说明；仅在授权范围内重新采集，再用发布工具 --include-media 计划／生成／非强推／回读。未构建原生和真实扩展生命周期仍是明确缺口；不能用 harness、占位图或生成式图片补成运行证据。
+实际侧栏 HTML/CSS 与管理模块连接真实本机 API，Chrome messaging 由 harness 模拟，**不是已加载 MV3 扩展或音源验证**。只记录成功的 Connect／Load roles，未声称保存或翻页完成。[原速 MP4](<recordings/extension-harness-demo-raw.mp4>) · [短版 MP4](<recordings/extension-harness-demo.mp4>) · [扩展说明](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/apps/chrome-extension/README.md>)。
+
+## 四端原生界面示意
+
+![Windows、macOS、Android与iOS源码界面示意，非运行截图](<previews/native-previews.png>)
+
+依据当前控件源码绘制的界面研究图：**NOT BUILT、非实机图、非运行截图**。图内永久保留英文和中文标识；控件为说明而分区重排，实际布局由 OS 决定。示意状态为空字幕／未采集，没有填入虚构识别结果。
+
+| 桌面源码示意 | 移动端源码示意 |
+| --- | --- |
+| [![Windows](<previews/windows-ui-preview.png>)](<previews/windows-ui-preview.png>) | [![Android](<previews/android-ui-preview.png>)](<previews/android-ui-preview.png>) |
+| [![macOS](<previews/macos-ui-preview.png>)](<previews/macos-ui-preview.png>) | [![iOS](<previews/ios-ui-preview.png>)](<previews/ios-ui-preview.png>) |
+
+[控件源码、审读范围与生成来源](<previews/native-preview-provenance.json>)记录了参考文件摘要；图片不是 SDK、类型检查、签名、真机或性能证据。
+
+<details>
+<summary>录制与转换记录</summary>
+
+- 实际截图和录屏采集日期：2026-12-03，Asia/Taipei。使用[隔离演示工厂](<../../tooling/demo_site.py>)、实际 Web/API 与内存合成数据；provider 保持 not_ready，音轨创建和流 WebSocket 被拒绝。
+- Web：登录 → 加载20行角色 → Next至其余7行；另查看字幕工作台并明确加载片段历史。原始录屏183.666秒、1424×848、无声音。
+- 扩展 harness：Connect → Load roles返回20行；后续凭据到期，最后输入只读且未执行。原始录屏180秒、1084×848，到时长上限停止，不代表整个任务。
+- 短版／GIF：Web取原始115–183秒，harness取100–179秒，FFmpeg本地4×加速、缩放与降帧，无插入或重绘UI。截图合成仅排版／缩放原图，原图保留。
+- 原生预览由Pillow按已审控件源码绘制，没有运行App、原生编译、SDK安装、浏览器、音频或模型调用。
+- [媒体清单](<publication-manifest.json>)记录18份图／视频的字节数、SHA-256与类型；哈希核对完整性，不是签名或真实性证明。
+- 演示、录制和任务浏览器窗口均已关闭。
+
+</details>
+
+## 更新这些画面
+
+界面变化时同步更新中英文 README、媒体清单与相关版本说明；重新采集需遵守当前运行授权。真实截图保留原始来源，源码示意始终标注为示意；先验证，再经[发布流程](<../publishing/README.md>)同步分支。
