@@ -227,6 +227,7 @@ def _scopes(relative):
         if (relative in ROOT_FILES or relative in EVIDENCE or first in {"docs", "contracts", "config", "packages", "tooling"}
                 or relative.startswith("apps/" + app + "/")
                 or relative.startswith(("tests/boundaries/", "tests/fixtures/"))
+                or (branch in {"windows", "macos", "android", "ios"} and relative == "services/api/content.py")
                 or relative.startswith("tests/" + ("extension" if branch == "extension" else branch) + "/")
                 or (branch in {"windows", "macos", "android", "ios"} and relative.startswith("tests/native/")
                     and not any("test_" + other in PurePosixPath(relative).name for other in APPS if other != branch))):
