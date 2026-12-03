@@ -121,7 +121,7 @@ Current publication integration: **3098 checks passed** (903 Node + 2179 Python 
 
 ## Formal Release
 
-[Download v0.36.0](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.0>) for source, static Web, unpacked Chrome extension and SHA-256 assets. See the [release guide](<docs/releases/RELEASE.en.md>) for asset scope, installation and verification. Compiled Windows/macOS/Android/iOS installers, models and runtime credentials are not bundled. The Release page and actual Actions run establish publication status.
+[Download v0.36.1](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) for source, static Web, unpacked Chrome extension and SHA-256 assets. See the [release guide](<docs/releases/RELEASE.en.md>) for asset scope, installation and verification. Compiled Windows/macOS/Android/iOS installers, models and runtime credentials are not bundled. The Release page and actual Actions run establish publication status.
 
 ## Demo & media
 

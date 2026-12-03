@@ -1,21 +1,21 @@
-# v0.36.0 资产下载、使用与发布指南
+# v0.36.1 资产下载、使用与发布指南
 
-[English](<RELEASE.en.md>) · [发布正文（中英）](<v0.36.0.md>) · [发布记录](<README.md>) · [文档导航](<../README.md>)
+[English](<RELEASE.en.md>) · [发布正文（中英）](<v0.36.1.md>) · [发布记录](<README.md>) · [文档导航](<../README.md>)
 
-**范围：源码 + Web 静态构建 + Chrome 扩展静态包。** v0.36.0 是普通、非 prerelease 的 GitHub Release 目标；核验资产前保持 draft，核验后才公开为 regular Release。本指南与发布正文已就绪；实际 tag OID、Actions 结果、上传及远端下载校验由发布负责人记录，不能从命令文本推导完成。
+**范围：源码 + Web 静态构建 + Chrome 扩展静态包。** v0.36.1 是普通、非 prerelease 的 GitHub Release 目标；核验资产前保持 draft，核验后才公开为 regular Release。本指南与发布正文已就绪；实际 tag OID、Actions 结果、上传及远端下载校验由发布负责人记录，不能从命令文本推导完成。
 
 ## 选择与核对下载
 
-唯一目标为 [copypasteltd/cantonese-realtime-translation](<https://github.com/copypasteltd/cantonese-realtime-translation>) 的 [v0.36.0 Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.0>)。链接是目标导航，draft 阶段可能不可公开访问。下载同一 Release 的以下六个附件；GitHub 自动提供的 Source code 链接不等同于这里有清单约束的源码附件。
+唯一目标为 [copypasteltd/cantonese-realtime-translation](<https://github.com/copypasteltd/cantonese-realtime-translation>) 的 [v0.36.1 Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>)。链接是目标导航，draft 阶段可能不可公开访问。下载同一 Release 的以下六个附件；GitHub 自动提供的 Source code 链接不等同于这里有清单约束的源码附件。
 
 | 资产 | 内容与使用边界 |
 | --- | --- |
-| `canto-product-0.36.0-source.zip` | 精确 Git 快照的规范源码，文件直接位于 ZIP 根，无外层工程目录；需现有 Node/Python 环境 |
-| `canto-web-0.36.0.zip` | 包根 index.html + 页面/ESM + shared；静态文件，不是独立 API 或网站部署 |
-| `canto-chrome-extension-0.36.0.zip` | 包根 manifest.json + 模块 + shared；Chrome 116+、MV3、版本 0.36.0，供未来 Load unpacked |
+| `canto-product-0.36.1-source.zip` | 精确 Git 快照的规范源码，文件直接位于 ZIP 根，无外层工程目录；需现有 Node/Python 环境 |
+| `canto-web-0.36.1.zip` | 包根 index.html + 页面/ESM + shared；静态文件，不是独立 API 或网站部署 |
+| `canto-chrome-extension-0.36.1.zip` | 包根 manifest.json + 模块 + shared；Chrome 116+、MV3、版本 0.36.1，供未来 Load unpacked |
 | `release-manifest.json` | 版本、固定源提交、构建范围和资产摘要；核对源码 OID/版本及四端 not_built |
 | `SHA256SUMS` | 附件字节完整性校验；不是签名 |
-| `RELEASE-NOTES.md` | 与仓库[中英发布正文](<v0.36.0.md>)逐字节一致 |
+| `RELEASE-NOTES.md` | 与仓库[中英发布正文](<v0.36.1.md>)逐字节一致 |
 
 三个 ZIP 另含 RELEASE-INFO.json，记录固定源提交、tag、版本以及 not_built/not_evaluated 边界。包内没有模型、密钥、用户/账号数据库、原始录音或已装环境。Windows/macOS/Android/iOS 全部 **not_built**；源码中有原生工程不表示交付了 EXE/DMG/APK/IPA。扩展包是未签名的解压目录，不是 CRX、商店上架或权限验收。
 
@@ -29,9 +29,9 @@ Windows PowerShell 可先读摘要表，再逐一计算同名文件；比较完�
 
 ```powershell
 Get-Content -LiteralPath ./SHA256SUMS
-Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-product-0.36.0-source.zip
-Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-web-0.36.0.zip
-Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-chrome-extension-0.36.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-product-0.36.1-source.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-web-0.36.1.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath ./canto-chrome-extension-0.36.1.zip
 Get-FileHash -Algorithm SHA256 -LiteralPath ./release-manifest.json
 Get-FileHash -Algorithm SHA256 -LiteralPath ./RELEASE-NOTES.md
 ```
@@ -43,10 +43,10 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ./RELEASE-NOTES.md
 先创建三个不同的新目录再分别解压。源码 ZIP **没有外层文件夹**，不要解压覆盖现有 checkout；Web/扩展也各解压到独立目录。PowerShell 示例从下载目录执行：
 
 ```powershell
-Expand-Archive -LiteralPath ./canto-product-0.36.0-source.zip -DestinationPath ./source-0.36.0
-Expand-Archive -LiteralPath ./canto-web-0.36.0.zip -DestinationPath ./web-0.36.0
-Expand-Archive -LiteralPath ./canto-chrome-extension-0.36.0.zip -DestinationPath ./extension-0.36.0
-Set-Location ./source-0.36.0
+Expand-Archive -LiteralPath ./canto-product-0.36.1-source.zip -DestinationPath ./source-0.36.1
+Expand-Archive -LiteralPath ./canto-web-0.36.1.zip -DestinationPath ./web-0.36.1
+Expand-Archive -LiteralPath ./canto-chrome-extension-0.36.1.zip -DestinationPath ./extension-0.36.1
+Set-Location ./source-0.36.1
 node --version
 python --version
 node tooling/build.mjs
@@ -72,7 +72,7 @@ Web 静态包需要同源 API，不可用 file:// 或孤立静态服务器完成
 ```powershell
 $env:CANTO_RUNTIME_AUTHORIZED = "1"
 $env:CANTO_API_INFERENCE_ENABLED = "0"
-$env:CAV_WEBDIST = (Resolve-Path ../web-0.36.0).Path
+$env:CAV_WEBDIST = (Resolve-Path ../web-0.36.1).Path
 python -B -m services.api
 ```
 
@@ -83,7 +83,7 @@ python -B -m services.api
 ## Chrome 扩展：未来用户允许加载后
 
 1. 核对 Chrome **116+**，保留解压目录根 manifest.json 与 shared；不要选择源码 src 或 ZIP 文件。
-2. 用户明确允许后打开 chrome://extensions，启用 Developer mode，选择 **Load unpacked / 加载已解压的扩展程序**，选中 extension-0.36.0 目录。查看实际分配的 ID；这不属于本指南编写时已执行的操作。
+2. 用户明确允许后打开 chrome://extensions，启用 Developer mode，选择 **Load unpacked / 加载已解压的扩展程序**，选中 extension-0.36.1 目录。查看实际分配的 ID；这不属于本指南编写时已执行的操作。
 3. 运营者把完整 chrome-extension:// 实际 ID 加入 CAV_CLIENT_ORIGINS 精确名单；不通配、不沿用假 ID。配置已授权 HTTPS/WSS backend，用户明确“授权此地址”后登录和选择工作区/会话。
 4. 只有用户手势和当前服务端 read+capture、provider ready 都满足时才开始；tabCapture 来自当前获准标签页，mic 许可独立，不采集全系统声音或桌面会议 App。
 5. 结束点击 **Stop**；关闭侧栏不会自动停止 offscreen。Stop 先停物理轨，再有界 drain。共享 collector 只结束自己的轨，不把别人的会话 complete。
@@ -102,25 +102,25 @@ python -B -m services.api
 
 项目许可证未确定，不推定 MIT/商业授权；依赖、模型权重和用途各需独立许可审阅与批准。真实平台、模型质量/性能、完整组织治理/HA/恢复、供应链与签名还有未完成工作。
 
-本次整合检查 **3098 项通过**（2026-12-03T02:28:21.409Z UTC），包括新增的12项构建器与10项发布器测试。托管工作流亦执行这两套标准库测试和903项Node逻辑检查；它们不执行原生编译或模型。
+本次整合检查 **3098 项通过**（2026-12-03T02:28:21.409Z UTC），包括新增的12项构建器与10项发布器测试。托管工作流亦执行这两套标准库测试和878项无需业务Python依赖的Node逻辑检查；本地完整套件仍保留903项Node／跨语言检查。它们不执行原生编译或模型。
 
 ## 维护者构建与发布顺序
 
-本节供已获得本次正式 GitHub Release 构建/推送授权的负责人执行；本文档编辑者未运行 Git、编译、网络、浏览器或服务。先冻结全部拟发布字节并提交；源码 ZIP 来自 Git 快照，不包含未提交文件。版本声明/扩展 manifest 必须为 0.36.0，tag 为 v0.36.0，不使用漂移分支作为构建输入。
+本节供已获得本次正式 GitHub Release 构建/推送授权的负责人执行；本文档编辑者未运行 Git、编译、网络、浏览器或服务。先冻结全部拟发布字节并提交；源码 ZIP 来自 Git 快照，不包含未提交文件。版本声明/扩展 manifest 必须为 0.36.1，tag 为 v0.36.1，不使用漂移分支作为构建输入。
 
 构建器固定 CLI（从完整规范仓库根运行）：
 
 ```text
-python -m tooling.build_release --ref HEAD --output artifacts/releases/v0.36.0 --node node
-python -m tooling.build_release --verify --output artifacts/releases/v0.36.0
+python -m tooling.build_release --ref HEAD --output artifacts/releases/v0.36.1 --node node
+python -m tooling.build_release --verify --output artifacts/releases/v0.36.1
 ```
 
 首次命令取固定 HEAD Git 快照并构建；--verify 只核对指定输出。构建/校验命令见[构建器](<../../tooling/build_release.py>)。ZIP 包根布局、各自 shared、元数据/版本、notes 字节、资产集合和 SHA256SUMS 都须核验。资产不含本地环境、模型、凭据或用户数据；四原生明确 not_built。
 
 1. 依[仓库发布流程](<../publishing/README.md>)核对 main/投影与单一目标 remote，以固定 OID 非 force 推送；这是分支发布，不能当作 Release/附件收据。
-2. 在确切提交创建匹配版本的 v0.36.0 tag；tag 创建、推送和远端回读由负责人记录。已存在 tag/Release/附件先核对；任何不同 OID/字节冲突都停止，不强推、不删 tag、不替换旧附件。
+2. 在确切提交创建匹配版本的 v0.36.1 tag；tag 创建、推送和远端回读由负责人记录。已存在 tag/Release/附件先核对；任何不同 OID/字节冲突都停止，不强推、不删 tag、不替换旧附件。
 3. [tag 工作流](<../../.github/workflows/release.yml>)按精确 tag 提交运行 Node 22 构建和 JavaScript 测试，不安装 npm/pip、不启动模型、音频、浏览器或原生工具链。只读 build job 后，publish job 才用内建 token 的 contents:write。
-4. 以固定标题“v0.36.0 — Source, Web & Chrome Extension / 源码及Web与扩展构建”和完整[中英正文](<v0.36.0.md>)创建 draft，prerelease=false。上传恰好六个预期附件，核对服务端资产名称、大小、实际下载 SHA-256 与清单；失败保留 draft 并报告实际差距。
+4. 以固定标题“v0.36.1 — Source, Web & Chrome Extension / 源码及Web与扩展构建”和完整[中英正文](<v0.36.1.md>)创建 draft，prerelease=false。上传恰好六个预期附件，核对服务端资产名称、大小、实际下载 SHA-256 与清单；失败保留 draft 并报告实际差距。
 5. 资产验证全部通过才改 draft=false、保持 prerelease=false，并设为最新 regular Release；随后回读 tag、Release 状态及全部资产。负责人补入实际 OID/检查结果，未经验证不宣称 CI 或发布完成。
 
-已公开 tag 与资产保持不可变；未来修复使用新的补丁版本与新 tag，不能复用 v0.36.0 覆盖旧文件。没有后台同步/计划任务承诺。
+已公开 tag 与资产保持不可变；未来修复使用新的补丁版本与新 tag，不能复用 v0.36.1 覆盖旧文件。没有后台同步/计划任务承诺。

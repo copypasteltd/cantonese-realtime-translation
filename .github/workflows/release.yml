@@ -49,8 +49,8 @@ jobs:
         run: python -X utf8 -B -m tooling.build_release --ref "$RELEASE_COMMIT" --output artifacts/releases/current --node node
       - name: Verify release assets
         run: python -X utf8 -B -m tooling.build_release --verify --output artifacts/releases/current
-      - name: Run shared, Web and extension logic tests
-        run: node --test packages/*/test/*.test.mjs tests/boundaries/*.test.mjs tests/web/*.test.mjs tests/extension/*.test.mjs apps/android/static-contract.test.mjs apps/ios/static-contract.test.mjs
+      - name: Run dependency-free shared, Web and extension logic tests
+        run: node --test packages/*/test/*.test.mjs tests/boundaries/workspace.test.mjs tests/web/*.test.mjs tests/extension/*.test.mjs apps/android/static-contract.test.mjs apps/ios/static-contract.test.mjs
       - name: Retain verified release assets
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
