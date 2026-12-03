@@ -226,12 +226,13 @@ def _scopes(relative):
     for branch, app in APPS.items():
         if (relative in ROOT_FILES or relative in EVIDENCE or first in {"docs", "contracts", "config", "packages", "tooling"}
                 or relative.startswith("apps/" + app + "/")
+                or relative.startswith(("tests/boundaries/", "tests/fixtures/"))
                 or relative.startswith("tests/" + ("extension" if branch == "extension" else branch) + "/")
                 or (branch in {"windows", "macos", "android", "ios"} and relative.startswith("tests/native/")
                     and not any("test_" + other in PurePosixPath(relative).name for other in APPS if other != branch))):
             result.append(branch)
     if (relative in ROOT_FILES or relative in EVIDENCE or first in {"docs", "contracts", "config", "packages", "tooling", "services"}
-            or relative.startswith(("tests/api/", "tests/inference/", "tests/evaluation/", "tests/supply_chain/"))):
+            or relative.startswith(("tests/api/", "tests/inference/", "tests/evaluation/", "tests/supply_chain/", "tests/boundaries/", "tests/fixtures/"))):
         result.append("server")
     return result
 
@@ -311,6 +312,12 @@ def _project(raw, branch):
         raise PublicationError("unknown_branch")
     result = {p: b for p, b in raw.items() if branch in _scopes(p)}
     sources = {p: p for p in result}
+    if branch == "main":
+        # Validate public links without rewriting the canonical source bytes or evidence.
+        for path, payload in result.items():
+            if path.lower().endswith(".md"):
+                rewrite_markdown(payload.decode("utf-8"), path, path, result, raw)
+        return result, sources
     copies = {}
     if branch != "main":
         for language, output in (("zh", "README.md"), ("en", "README.en.md")):
