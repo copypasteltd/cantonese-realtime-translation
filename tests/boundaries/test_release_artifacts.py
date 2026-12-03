@@ -27,12 +27,12 @@ class ReleaseArtifactTests(unittest.TestCase):
         self.summary = {"phase": "code-build-only", "passed": True, "native_compilation_verified": False,
                         "executed_test_assertions": 17, "evidence_limit": "Synthetic fixture, not runtime evidence."}
         self.source = {
-            "package.json": release.canonical({"name": "canto-product", "version": "0.36.0"}),
+            "package.json": release.canonical({"name": "canto-product", "version": "0.36.1"}),
             "README.md": "# 粤语\n".encode("utf-8"),
             "README.en.md": b"# English source\n",
             ".env.example": b"API_KEY=\n",
             ".github/workflows/release.yml": b"name: fixture\n",
-            release.NOTES_PATH: b"# v0.36.0\n\nStatic synthetic packaging fixture.\n",
+            release.NOTES_PATH: b"# v0.36.1\n\nStatic synthetic packaging fixture.\n",
             release.SUMMARY_PATH: release.canonical(self.summary),
             "docs/media/shot.png": b"\x89PNG\r\nfixture",
             "docs/media/demo.mp4": b"public-media-fixture",
@@ -43,7 +43,7 @@ class ReleaseArtifactTests(unittest.TestCase):
         self.web = {"index.html": b"<!doctype html><title>Fixture</title>\n",
                     "shared/protocol.mjs": b"export const fixture = true;\n"}
         self.extension = {
-            "manifest.json": release.canonical({"manifest_version": 3, "version": "0.36.0",
+            "manifest.json": release.canonical({"manifest_version": 3, "version": "0.36.1",
                 "background": {"service_worker": "service-worker.mjs", "type": "module"},
                 "side_panel": {"default_path": "sidepanel.html"}}),
             "service-worker.mjs": b"// fixture only\n", "sidepanel.html": b"<title>Fixture</title>\n",
@@ -111,8 +111,8 @@ class ReleaseArtifactTests(unittest.TestCase):
         assets = self.assets()
         output = self.install(assets)
         manifest = release.verify_release(output)
-        self.assertEqual(manifest["version"], "0.36.0")
-        self.assertEqual(manifest["tag"], "v0.36.0")
+        self.assertEqual(manifest["version"], "0.36.1")
+        self.assertEqual(manifest["tag"], "v0.36.1")
         self.assertEqual(manifest["source_commit"], COMMIT)
         self.assertEqual(manifest["test_evidence"]["summary"], self.summary)
         self.assertEqual(manifest["test_evidence"]["kind"], "quoted_tracked_summary")
@@ -224,12 +224,12 @@ class ReleaseArtifactTests(unittest.TestCase):
         self.assert_error("package_version_mismatch", lambda: self.assets(source=wrong))
         self.assert_error("tag_version_mismatch", lambda: self.assets(tag="v0.35.0"))
         self.assert_error("invalid_commit", lambda: release._package_assets(self.source, self.web, self.extension, "HEAD"))
-        extension = {**self.extension, "manifest.json": self.extension["manifest.json"].replace(b"0.36.0", b"0.11.0")}
+        extension = {**self.extension, "manifest.json": self.extension["manifest.json"].replace(b"0.36.1", b"0.11.0")}
         self.assert_error("extension_version_mismatch", lambda: self.assets(extension=extension))
         with patch.object(release, "_git", side_effect=[(COMMIT + "\n").encode(), b"refs/tags/v0.35.0\n"]):
             self.assert_error("tag_version_mismatch", lambda: release._resolve_commit(self.root, "v0.35.0"))
-        with patch.object(release, "_git", side_effect=[(COMMIT + "\n").encode(), b"refs/tags/v0.36.0\n"]):
-            self.assertEqual(release._resolve_commit(self.root, "v0.36.0"), (COMMIT, "v0.36.0"))
+        with patch.object(release, "_git", side_effect=[(COMMIT + "\n").encode(), b"refs/tags/v0.36.1\n"]):
+            self.assertEqual(release._resolve_commit(self.root, "v0.36.1"), (COMMIT, "v0.36.1"))
         with patch.object(release, "_git", side_effect=AssertionError("Invalid refs must not reach Git")):
             for ref in ("--upload-pack=bad", "HEAD^{tree}", "main..other", "bad\nref"):
                 self.assert_error("invalid_ref", lambda: release._resolve_commit(self.root, ref))
