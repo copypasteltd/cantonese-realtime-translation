@@ -1,0 +1,14 @@
+import test from'node:test';import assert from'node:assert/strict';import{captureStream}from'../src/audio.mjs';
+const deferred=()=>{let resolve;const promise=new Promise(r=>resolve=r);return{promise,resolve};};
+function fixture({load=Promise.resolve(),resume=Promise.resolve()}={}){
+ const events=new Map();const track={readyState:'live',kind:'audio',label:'Mock mic',stop(){this.readyState='ended';},addEventListener(type,fn){events.set(type,fn);},removeEventListener(type){events.delete(type);}};
+ const stream={getAudioTracks:()=>[track],getTracks:()=>[track]};const contexts=[];
+ class Context{constructor(){this.state='suspended';this.sampleRate=48000;this.destination={};this.audioWorklet={addModule:()=>load};contexts.push(this);}createMediaStreamSource(){return{connect(){},disconnect(){}};}async resume(){await resume;if(this.state!=='closed')this.state='running';}async close(){this.state='closed';}}
+ class Node{constructor(){this.port={postMessage:()=>{queueMicrotask(()=>this.port.onmessage?.({data:{type:'stopped'}}));},close(){}};}connect(){}disconnect(){}}
+ const previous=[globalThis.AudioContext,globalThis.AudioWorkletNode];globalThis.AudioContext=Context;globalThis.AudioWorkletNode=Node;
+ return{stream,track,contexts,end(){track.readyState='ended';events.get('ended')?.();},restore(){[globalThis.AudioContext,globalThis.AudioWorkletNode]=previous;}};
+}
+test('already-ended track is rejected, not reported capturing',async()=>{const f=fixture(),states=[];try{f.track.readyState='ended';await assert.rejects(captureStream(f.stream,{onState:s=>states.push(s.state)}),e=>e.code==='SOURCE_INTERRUPTED');assert(!states.includes('capturing'));assert.equal(f.contexts.length,0);}finally{f.restore();}});
+test('track ended while worklet loads never establishes a dead source',async()=>{const load=deferred(),f=fixture({load:load.promise}),states=[];try{const capture=captureStream(f.stream,{onState:s=>states.push(s.state)});f.end();load.resolve();await assert.rejects(capture,e=>e.code==='SOURCE_INTERRUPTED');assert(states.includes('interrupted'));assert(!states.includes('capturing'));assert.equal(f.contexts[0].state,'closed');}finally{f.restore();}});
+test('track ended during resume cannot emit capturing after stopped',async()=>{const resume=deferred(),f=fixture({resume:resume.promise}),states=[];try{const capture=captureStream(f.stream,{onState:s=>states.push(s.state)});await Promise.resolve();f.end();resume.resolve();await assert.rejects(capture,e=>e.code==='SOURCE_INTERRUPTED');assert(!states.includes('capturing'));assert.equal(f.contexts[0].state,'closed');}finally{f.restore();}});
+test('stop is idempotent and releases the source synchronously before flush',async()=>{const f=fixture();try{const capture=await captureStream(f.stream);const done=capture.stop();assert.equal(f.track.readyState,'ended');assert.equal(capture.stop(),done);await done;assert.equal(f.contexts[0].state,'closed');}finally{f.restore();}});

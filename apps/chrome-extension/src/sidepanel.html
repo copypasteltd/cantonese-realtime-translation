@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>粤语实时字幕</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+<header><p class="eyebrow">粤语 → 简体中文</p><h1>听见，对上话。</h1><p>仅采集你授权的浏览器音频。不会抓取桌面会议。</p></header>
+<main>
+  <section aria-labelledby="connection-title">
+    <h2 id="connection-title">连接你的字幕服务</h2>
+    <form id="server-form"><label for="base">后端地址</label><input id="base" type="url" value="http://127.0.0.1:18930" required spellcheck="false" aria-describedby="base-hint"><p id="base-hint" class="hint">远程服务必须用 HTTPS。点击下方按钮仅申请这个地址的访问权。</p><button type="submit" id="authorize">授权此地址并保存</button></form>
+    <form id="login-form"><label for="email">账户邮箱</label><input id="email" type="email" autocomplete="username" required><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required><button id="login" type="submit">登录字幕服务</button></form>
+    <button id="logout" type="button" class="quiet" hidden>退出账户</button>
+    <a id="web-management" class="management-link" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>前往 Web 管理</a><p class="hint">工作空间成员和租户术语编辑请到 Web 端独立登录；此链接不会携带令牌。本侧栏仅提供当前会话所有者管理。</p>
+  </section>
+  <section id="login-inventory-panel" aria-labelledby="login-inventory-title">
+    <h2 id="login-inventory-title">账户登录凭据</h2>
+    <p id="login-inventory-hint" class="hint">这是账户登录凭据清单，不是经过认证的物理设备。仅显示 cookie / bearer、创建时间、到期时间与当前标记，不含令牌、位置或浏览器指纹。无需选择工作空间或字幕会话。</p>
+    <div class="login-inventory-actions"><button id="login-inventory-load" type="button" disabled>加载 / 刷新清单</button><button id="login-inventory-next" type="button" class="quiet" disabled>下一页</button></div>
+    <label for="login-inventory-rows">本页已加载的登录凭据（最多 50 条）</label><select id="login-inventory-rows" aria-describedby="login-inventory-hint login-inventory-selection" disabled><option value="">明确加载后选择登录凭据</option></select>
+    <p id="login-inventory-selection" class="hint login-inventory-selection">尚未选择登录凭据；请先明确加载并选择一行。</p>
+    <label for="login-inventory-current-password">当前账户密码（仅用于本次验证）</label><input id="login-inventory-current-password" type="password" autocomplete="current-password" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="login-inventory-password-hint login-inventory-status" disabled>
+    <p id="login-inventory-password-hint" class="hint">提交时立即清空输入框；取消、后台或身份变化也会清空。密码不保存在草稿、重试记录或存储中。不会自动重试撤销。</p>
+    <label class="login-inventory-confirm" for="login-inventory-confirmed"><input id="login-inventory-confirmed" type="checkbox" aria-describedby="login-inventory-selection" disabled><span>我确认撤销上方准确标识的所选登录凭据；若为“当前登录”，将退出此账户并停止本扩展自有音源。其他凭据和其他采集者不受此操作影响。</span></label>
+    <div class="login-inventory-actions"><button id="login-inventory-revoke" type="button" class="danger" disabled>撤销所选登录凭据</button><button id="login-inventory-cancel" type="button" class="quiet" disabled>取消并清空</button></div>
+    <p id="login-inventory-status" class="hint" role="status" aria-live="polite">请先登录，再明确加载清单；不会自动读取。</p>
+    <p class="hint">清单分页间可能变化；新页面替换旧页面，明确刷新从首页重新核对。加载有效期最长 5 分钟；撤销结果未确认或发生冲突后必须明确刷新。采集、导出、内容与管理操作之间互斥；退出与停止仍可随时使用。</p>
+  </section>
+  <section aria-labelledby="workspace-title">
+    <div class="section-heading"><h2 id="workspace-title">工作空间</h2><button id="refresh-workspaces" type="button" class="quiet compact">刷新空间</button></div>
+    <form id="workspace-form"><label for="workspace">选择工作空间</label><select id="workspace" aria-describedby="workspace-state" disabled><option value="">登录后选择空间</option></select><button id="select-workspace" type="submit" class="quiet" disabled>切换工作空间</button></form>
+    <p id="workspace-state" class="hint">尚未选择工作空间</p>
+  </section>
+  <section aria-labelledby="sessions-title">
+    <div class="section-heading"><h2 id="sessions-title">字幕会话</h2><button id="refresh-sessions" type="button" class="quiet compact" disabled>刷新会话</button></div>
+    <form id="session-form"><label for="session">选择已有会话</label><select id="session" aria-describedby="selected-session-state session-permissions" disabled><option value="">先选择工作空间</option></select><button id="select-session" type="submit" class="quiet" disabled>切换字幕会话</button></form>
+    <p id="selected-session-state" class="hint">尚未选择会话</p><p id="session-permissions" class="hint">会话权限尚未确认</p>
+    <form id="create-session-form"><h3>新建会话</h3><label for="session-title">会话名称</label><input id="session-title" type="text" maxlength="200" required autocomplete="off" disabled><label for="scenario">使用场景</label><select id="scenario" disabled><option value="conversation">双人对话</option><option value="meeting">多人会议</option></select><button id="create-session" type="submit" disabled>新建并选择会话</button></form>
+    <p class="hint">切换空间、账户或会话将清空侧栏字幕与未提交名称。只读或已完成会话仍可查看，但不能采集。</p>
+  </section>
+  <section aria-labelledby="export-title">
+    <h2 id="export-title">保存字幕副本</h2>
+    <p class="hint">仅导出当前已选择会话的授权定稿。准备时只显示文件信息，不预览正文；采集或其他操作进行中不能准备。</p>
+    <div class="export-options"><div><label for="export-format">文件格式</label><select id="export-format" disabled><option value="txt">TXT</option><option value="json">JSON</option><option value="srt">SRT</option><option value="vtt">WebVTT</option></select></div><div><label for="export-edition">字幕版本</label><select id="export-edition" disabled><option value="machine">机器版</option><option value="reviewed">审校版</option></select></div></div>
+    <button id="export-prepare" type="button" disabled>准备导出</button>
+    <p id="export-metadata" class="hint export-metadata"></p>
+    <div class="export-actions"><button id="export-save" type="button" disabled>保存副本</button><button id="export-cancel" type="button" class="quiet" disabled>取消导出</button></div>
+    <p id="export-status" role="status" aria-live="polite" class="hint">请先登录并选择有读取、导出权限的会话。</p>
+    <p id="export-warning" class="hint">保存位置和覆盖确认由浏览器决定；实际下载偏好行为尚未验证。</p>
+  </section>
+  <section id="content-panel" aria-labelledby="content-title">
+    <h2 id="content-title">逐段核对与人工稿</h2>
+    <p id="content-hint" class="hint">仅限当前会话所有者。机器原稿不修改；内容仅在此侧栏内存中保留，最长 5 分钟。加载、检索、保存均须明确点击；采集和导出时不能操作。</p>
+    <label for="content-choice">已确认定稿段 / 当前检索页</label><select id="content-choice" aria-describedby="content-hint content-selection" disabled><option value="">选择已确认的机器定稿段</option></select>
+    <label for="content-segment">段标识</label><input id="content-segment" type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-hint content-selection" disabled>
+    <button id="content-select" type="button" class="quiet" disabled>选段</button><p id="content-selection" class="hint">请先选段，再明确加载历史。</p>
+    <div class="content-actions"><button id="content-load" type="button" disabled>加载历史</button><button id="content-reload" type="button" class="quiet" disabled>重新加载（丢弃草稿）</button></div>
+    <p id="content-version" class="hint">尚未加载历史；机器原稿只读。</p>
+    <label for="content-machine">机器原稿（只读）</label><textarea id="content-machine" rows="5" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-hint content-version"></textarea>
+    <p id="content-history-page" class="hint" role="status" aria-live="polite" hidden></p>
+    <label for="content-history">机器历史（只读，每页最多 20 条）</label><textarea id="content-history" rows="5" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-hint content-version content-history-page"></textarea>
+    <div class="content-actions content-history-actions"><button id="content-machine-prev" type="button" class="quiet" hidden disabled>机器历史前页</button><button id="content-machine-next" type="button" class="quiet" hidden disabled>机器历史后页</button></div>
+    <label for="content-human">人工记录（只读，每页最多 20 条）</label><textarea id="content-human" rows="5" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-hint content-version content-history-page"></textarea>
+    <div class="content-actions content-history-actions"><button id="content-human-prev" type="button" class="quiet" hidden disabled>人工记录前页</button><button id="content-human-next" type="button" class="quiet" hidden disabled>人工记录后页</button></div>
+    <label for="content-source">人工稿原文</label><textarea id="content-source" rows="4" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-edit-hint content-version"></textarea>
+    <label for="content-translation">人工稿译文</label><textarea id="content-translation" rows="4" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-edit-hint content-version"></textarea>
+    <label for="content-reason">修改原因（可选）</label><textarea id="content-reason" rows="2" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-edit-hint"></textarea>
+    <p id="content-edit-hint" class="hint">仅保存真正改动的字段；每项最多 20000 个 Unicode 字符、原因最多 1000 字符，总请求最多 65536 字节。不会自动保存。冲突或结果未确认时保留草稿供复制，请明确重新加载。</p>
+    <button id="content-save" type="button" disabled>保存人工稿</button>
+    <div class="content-actions"><button id="content-clear" type="button" class="quiet">清除</button><button id="content-cancel" type="button" class="quiet" disabled>取消内容请求</button></div>
+    <label for="content-query">字面检索词</label><input id="content-query" type="text" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-search-hint" disabled>
+    <p id="content-search-hint" class="hint">1–500 个 Unicode 字符，按原样字面匹配，不作为正则表达式。每页最多 50 段；翻页替换当前页，不代表完整总数。</p>
+    <button id="content-search" type="button" disabled>字面检索</button>
+    <div class="content-actions"><button id="content-prev" type="button" class="quiet" disabled>前页</button><button id="content-next" type="button" class="quiet" disabled>后页</button></div>
+    <label for="content-results">当前检索页（只读）</label><textarea id="content-results" rows="6" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="content-search-hint"></textarea>
+    <p id="content-status" role="status" aria-live="polite" class="hint">请先登录并选择有读取权限的会话，再选段加载历史。</p>
+  </section>
+  <section id="management-panel" aria-labelledby="management-title">
+    <h2 id="management-title">当前会话所有者管理</h2>
+    <p id="management-hint" class="hint">只管理当前会话角色、会话术语与留存元数据。空间成员、租户术语编辑和删除不在本侧栏范围。一次仅加载一张卡；加载另一卡会清除其他卡草稿。普通字幕轮询不会改写草稿。</p>
+    <p class="hint">每次加载或保存均须明确点击；操作时须本地采集、目录、内容和导出空闲。保存还要求服务新鲜快照为 idle、全部已知音轨 ended、当前所有者可读取且内容未过期。此限制比服务允许的角色更改更严格。</p>
+    <div class="management-card" aria-labelledby="manage-roles-title">
+      <h3 id="manage-roles-title">会话角色</h3>
+      <div class="management-actions"><button id="manage-roles-load" type="button" disabled>加载角色</button><button id="manage-roles-reload" type="button" class="quiet" disabled>重新加载（丢弃草稿）</button><button id="manage-roles-previous" type="button" class="quiet" aria-describedby="manage-roles-version manage-roles-status" disabled>Previous</button><button id="manage-roles-next" type="button" class="quiet" aria-describedby="manage-roles-version manage-roles-status" disabled>Next</button></div>
+      <label for="manage-roles-rows">已有用户 + 角色记录 / 新授予</label><select id="manage-roles-rows" aria-describedby="manage-roles-version" disabled><option value="">新用户 + 角色（expected_version = 0）</option></select>
+      <label for="manage-roles-user">用户标识</label><input id="manage-roles-user" type="text" autocomplete="off" autocorrect="off" spellcheck="false" readonly aria-describedby="manage-roles-hint">
+      <label for="manage-roles-role">会话权限角色</label><select id="manage-roles-role" disabled><option value="viewer">查看者</option><option value="collector">采集者</option><option value="controller">控制者</option></select>
+      <label for="manage-roles-revoked">对所选角色的操作</label><select id="manage-roles-revoked" disabled><option value="grant">授予 / 恢复</option><option value="revoke">撤销</option></select>
+      <p id="manage-roles-hint" class="hint">用户标识为 1–128 个安全 ASCII 字符。已有记录使用所选行版本；新用户或本页之外的角色使用版本 0，可能发生冲突，请定位并加载目标页。所有者隐式拥有权限，不能在此修改 owner。每页最多 20 条，不表示完整角色或空间成员目录；翻页保留用户、角色和操作输入，成功后须重新确认。</p>
+      <label class="management-confirm" for="manage-roles-confirm"><input id="manage-roles-confirm" type="checkbox" disabled>我确认对该用户的所选会话角色执行授予 / 恢复或撤销；空间成员或管理员身份本身不等于会话所有者。</label>
+      <p id="manage-roles-version" class="hint">尚未加载；保存使用所选记录版本。</p><button id="manage-roles-save" type="button" disabled>确认保存角色</button>
+      <p id="manage-roles-status" class="hint management-feedback" role="status" aria-live="polite">请明确加载此卡。</p>
+    </div>
+    <div class="management-card" aria-labelledby="manage-glossary-title">
+      <h3 id="manage-glossary-title">会话术语：继承或覆盖</h3>
+      <div class="management-actions"><button id="manage-glossary-load" type="button" disabled>加载术语</button><button id="manage-glossary-reload" type="button" class="quiet" disabled>重新加载（丢弃草稿）</button></div>
+      <label for="manage-glossary-mode">会话术语模式</label><select id="manage-glossary-mode" aria-describedby="manage-glossary-hint" disabled><option value="inherit">继承工作空间术语</option><option value="override">覆盖：使用本会话术语（可为空）</option></select>
+      <label for="manage-glossary-terms">本会话术语 TSV 草稿</label><textarea id="manage-glossary-terms" rows="5" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="manage-glossary-hint manage-glossary-version"></textarea>
+      <p id="manage-glossary-hint" class="hint">每行“原词 TAB 译词”，一行一个 TAB。继承发送 null；覆盖模式留空发送 []，表示明确空术语。最多 50 对，每项 1–80 个 Unicode 字符，总计 4000；保留原始拼写。NFKC 仅用于验证；客户端大小写折叠近似不是完整 Python Unicode casefold，Unicode 来源冲突以服务校验为准。</p>
+      <label for="manage-glossary-effective">有效术语（只读）</label><textarea id="manage-glossary-effective" rows="5" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="manage-glossary-applies manage-glossary-hash"></textarea>
+      <p id="manage-glossary-version" class="hint">尚未加载有效版本</p><p id="manage-glossary-hash" class="hint management-metadata">尚未加载有效版本和哈希</p><p id="manage-glossary-applies" class="hint">仅适用于后续片段：future_segments</p>
+      <button id="manage-glossary-save" type="button" disabled>保存会话术语</button><p id="manage-glossary-status" class="hint management-feedback" role="status" aria-live="polite">请明确加载此卡。</p>
+    </div>
+    <div class="management-card" aria-labelledby="manage-retention-title">
+      <h3 id="manage-retention-title">留存策略元数据</h3>
+      <div class="management-actions"><button id="manage-retention-load" type="button" disabled>加载留存策略</button><button id="manage-retention-reload" type="button" class="quiet" disabled>重新加载（丢弃草稿）</button></div>
+      <p id="manage-retention-hint" class="hint">0 = 完成后 TTL + 60 秒，并非仅驻 RAM，也并非从不写入数据库。1–365 天从创建时间计算；改短可能立即过期。到期后所有者仍可明确加载策略元数据，保存需要当前未过期内容权限。</p>
+      <label for="manage-retention-days">保留天数（0–365）</label><input id="manage-retention-days" type="text" inputmode="numeric" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="manage-retention-hint manage-retention-version">
+      <label for="manage-retention-receipt">当前策略回执（只读）</label><textarea id="manage-retention-receipt" rows="8" readonly autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="manage-retention-scope"></textarea>
+      <p id="manage-retention-scope" class="hint">仅限本地 SQLite 内容的逻辑删除（local_sqlite_content）；原始音频不存储。物理 SQLite / WAL 擦除、数据库备份、已导出文件和对象存储需另订约定，不表示远程召回或物理擦除。本批无删除按钮。</p>
+      <p id="manage-retention-version" class="hint">尚未加载策略版本</p><button id="manage-retention-save" type="button" disabled>保存留存天数</button><p id="manage-retention-status" class="hint management-feedback" role="status" aria-live="polite">请明确加载此卡。</p>
+    </div>
+    <button id="management-cancel" type="button" class="quiet" disabled>取消并清除管理草稿</button><p id="management-status" class="hint management-feedback" role="status" aria-live="polite">请先登录并选择当前会话。</p>
+    <p class="hint">冲突或保存结果未确认时保留草稿供手动选择复制，保存冻结至明确重新加载；不会自动 GET 或重试。账户、会话、采集开始 / 停止、后台或取消会清除草稿与加载凭据。仅用原生纯文本控件，不写入存储、日志或剪贴板，也不保存管理文件。</p>
+  </section>
+  <section id="capture-gate-panel" aria-labelledby="capture-gate-title" hidden>
+    <h2 id="capture-gate-title">Stop-first · 新音轨准入控制</h2>
+    <p id="capture-gate-hint" class="hint">仅当前所选会话有读取 + 控制权限的登录账户可操作，不要求所有者。仅控制 new_tracks_only：先明确 Stop，所有音轨 ended 后才能变更；不是实时暂停，不会强停其他采集者，不保证无损续接。</p>
+    <button id="capture-gate-load" type="button" class="quiet" disabled>Load / Refresh · 明确加载准入策略</button>
+    <p id="capture-gate-version" class="hint capture-gate-metadata">尚未加载独立准入版本；不能保存。</p>
+    <p id="capture-gate-state" class="hint capture-gate-metadata">准入策略尚未确认；不是录音状态。</p>
+    <label for="capture-gate-action">本次明确操作</label><select id="capture-gate-action" aria-describedby="capture-gate-hint capture-gate-state" disabled><option value="">明确选择本次操作</option><option value="pause">Pause new tracks · 暂停新音轨准入</option><option value="resume">Resume admission · 恢复新音轨准入</option></select>
+    <label class="capture-gate-confirm" for="capture-gate-confirmed"><input id="capture-gate-confirmed" type="checkbox" aria-describedby="capture-gate-version capture-gate-hint" disabled><span id="capture-gate-confirmation-label">请明确选择暂停或恢复新音轨准入，再逐项确认；不会自动采集。</span></label>
+    <div class="capture-gate-actions"><button id="capture-gate-save" type="button" disabled>确认所选准入变更</button><button id="capture-gate-cancel" type="button" class="quiet" disabled>取消并清空</button></div>
+    <p id="capture-gate-status" class="hint" role="status" aria-live="polite">请先登录并选择有读取 + 控制权限的会话，再明确 Load / Refresh；不会自动读取。</p>
+    <p class="hint">变更须本地空闲、元数据新鲜、idle、全部音轨 ended、内容未过期且未完成；服务端会再次校验每次 POST。版本冲突、结果未确认或成功回执后均须明确 Load / Refresh 才能再次变更。Resume admission 不恢复旧音轨或流、不授予采集权限；请明确刷新实际权限，再重新明确 Start。</p>
+  </section>
+  <section aria-labelledby="source-title">
+    <h2 id="source-title">选择声音来源</h2><p class="hint">先在要收听的标签页点击扩展图标。两路音频分别上传，不混合说话人。</p>
+    <p id="capture-state" class="hint">登录并选择可采集会话后才能开始。</p>
+    <p id="capture-output-profile" class="hint processing-summary">输出格式 cav1-pcm16le-mono16k-v1：16000 Hz · 单声道 PCM16LE；仅约定输出，不证明硬件采样率、音源身份、识别就绪或音质。</p>
+    <div class="source"><span class="source-label">远端 / 标签页</span><p id="tab-processing-summary" class="hint processing-summary">本地处理（源码说明，未运行验证）：声道算术平均 → 加权面积重采样 browser-weighted-area-v1；无校准抗混叠保证。标签页 / 系统来源的浏览器处理未指定；无应用语音检测。</p><button id="start-tab" type="button" disabled>采集当前标签页</button><p id="tab-state">尚未采集</p><p id="tab-diagnostics" class="hint" aria-label="标签页处理后 PCM 电平" hidden></p></div>
+    <div class="source"><span class="source-label">本地 / 麦克风</span><p id="mic-processing-summary" class="hint processing-summary">本地处理（源码说明，未运行验证）：声道算术平均 → 加权面积重采样 browser-weighted-area-v1；无校准抗混叠保证。麦克风采集请求 AEC/NS、禁用 AGC，浏览器实际应用未验证；无应用语音检测。</p><button id="start-mic" type="button" disabled>允许麦克风并采集</button><p id="mic-state">独立授权，不在扬声器自回放</p><p id="mic-diagnostics" class="hint" aria-label="麦克风处理后 PCM 电平" hidden></p></div>
+    <p class="hint">处理后PCM电平；不是语音或权限诊断，不回听/保存原音。上下文采样率不代表硬件实际采样率。</p>
+    <button id="stop" type="button" class="danger">停止全部采集与上传</button>
+  </section>
+  <p id="status" role="status" aria-live="polite">准备连接。登录后才能开始采集。</p>
+  <section aria-labelledby="captions-title"><div class="caption-heading"><h2 id="captions-title">实时字幕</h2><span id="session-state">未开始</span></div><p id="empty">这里仅显示服务真实返回的字幕；尚无字幕。</p><div id="captions" role="log" aria-live="polite" aria-relevant="additions text"></div></section>
+</main>
+<footer>关闭侧栏不会自动停止；使用“停止全部”。标签页声音会恢复播放，麦克风不会自回放。</footer>
+<script type="module" src="sidepanel.mjs"></script>
+</body>
+</html>

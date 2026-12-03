@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "粤语实时字幕 · 浏览器",
+  "version": "0.11.0",
+  "minimum_chrome_version": "116",
+  "description": "仅在你明确授权后采集当前标签页或麦克风，分别上传粤语字幕音轨。",
+  "permissions": [
+    "tabCapture",
+    "offscreen",
+    "storage",
+    "sidePanel"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "选择当前标签页并打开字幕"
+  },
+  "background": {
+    "service_worker": "service-worker.mjs",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; style-src 'self'; connect-src http: https: ws: wss:"
+  }
+}
