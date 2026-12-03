@@ -117,7 +117,11 @@ python -B tooling/run_python_tests.py
 
 依赖依据：[基础锁](<requirements.lock>)、[推理锁](<requirements-inference.lock>)与[离线安装契约](<contracts/offline-install-plan-v1.md>)。**不提供未经核验的 `pip install` 捷径。** 真实安装需另行明确许可、匹配 Windows amd64 / CPython 3.12 的 operator-reviewed 本地 wheels、独立清单摘要与逐文件 hash；模板是 pending，不是批准。现有 exact pins/接口检查不证明 ABI、CVE、许可证或真实模型兼容。
 
-本次发布整合检查：**3076 项通过**（903 Node + 2157 Python + 9 Windows 源码 + 7 macOS 源码），生成于 **2026-12-03T01:34:07.298Z**。新增发布工具 16 项和非模型演示边界 8 项均纳入；未执行模型、录音或原生编译。当前摘要见[检查结果](<artifacts/code-check/summary.json>)。
+本次发布整合检查：**3098 项通过**（903 Node + 2179 Python + 9 Windows 源码 + 7 macOS 源码），生成于 **2026-12-03T02:28:21.409Z**。新增发布工具 16 项和非模型演示边界 8 项均纳入；未执行模型、录音或原生编译。当前摘要见[检查结果](<artifacts/code-check/summary.json>)。
+
+## 正式 Release
+
+[下载 v0.36.0](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.0>)提供源码、Web 静态构建、Chrome 扩展解压包及 SHA-256 清单；具体资产和安装／核验步骤见[正式发布指南](<docs/releases/RELEASE.md>)。Windows／macOS／Android／iOS 不包含已编译安装包，模型和运行凭据不随包发布。发布状态以 Release 页面及 Actions 的实际结果为准。
 
 ## 演示与媒体
 

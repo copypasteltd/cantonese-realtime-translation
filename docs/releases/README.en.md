@@ -6,6 +6,8 @@ This separates **source-version records, repository publication and distributabl
 
 ## Current record
 
+**currentRelease:** [v0.36.0 — Source, Web & Chrome Extension / 源码及Web与扩展构建 (complete Chinese and English body)](<v0.36.0.md>) · [Download, usage and formal-release guide](<RELEASE.en.md>) · [简体中文指南](<RELEASE.md>). Scope is SOURCE + WEB + EXT, targeting a regular non-prerelease. Keep it draft until asset verification; the release owner records actual OIDs, checks and public status. All four native targets remain not_built and product acceptance remains0.
+
 | Baseline | Record | Known evidence | Publication status |
 | --- | --- | --- | --- |
 | 0.36.0 | [Initial-publication preparation](<0.36.0-publication.en.md>) | Existing source/historical 3052-assertion check; new bilingual docs, projection tooling and current media need their own evidence | Pending the coordinator's current checks, plan/apply/push/verify and actual hashes/remote readback |

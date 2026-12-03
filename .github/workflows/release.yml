@@ -1,0 +1,93 @@
+name: Build and publish source release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build verified source, Web and extension bundles
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Check out exact tagged commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Use Python 3.12 (standard library only)
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Validate exact tag, version and repository
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python -X utf8 -B -m tooling.github_release --preflight
+      - name: Test release builder and publisher offline
+        run: |
+          python -X utf8 -B -m unittest discover -s tests/boundaries -p test_release_artifacts.py -v
+          python -X utf8 -B -m unittest discover -s tests/boundaries -p test_github_release.py -v
+      - name: Build from isolated Git snapshot
+        env:
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python -X utf8 -B -m tooling.build_release --ref "$RELEASE_COMMIT" --output artifacts/releases/current --node node
+      - name: Verify release assets
+        run: python -X utf8 -B -m tooling.build_release --verify --output artifacts/releases/current
+      - name: Run shared, Web and extension logic tests
+        run: node --test packages/*/test/*.test.mjs tests/boundaries/*.test.mjs tests/web/*.test.mjs tests/extension/*.test.mjs apps/android/static-contract.test.mjs apps/ios/static-contract.test.mjs
+      - name: Retain verified release assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verified-release-assets
+          path: artifacts/releases/current/*
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  publish:
+    name: Publish non-draft GitHub Release after asset verification
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out exact tagged publisher
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Use Python 3.12 (standard library only)
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Download only this run's verified assets
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-release-assets
+          path: artifacts/releases/current
+      - name: Reverify downloaded bytes
+        run: python -X utf8 -B -m tooling.build_release --verify --output artifacts/releases/current
+      - name: Upload, validate and publish regular Release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_COMMIT: ${{ github.sha }}
+        run: python -X utf8 -B -m tooling.github_release --publish --artifacts artifacts/releases/current

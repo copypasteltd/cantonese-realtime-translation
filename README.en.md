@@ -117,7 +117,11 @@ python -B tooling/run_python_tests.py
 
 Dependency evidence: [base lock](<requirements.lock>), [inference lock](<requirements-inference.lock>) and [offline-install contract](<contracts/offline-install-plan-v1.md>). **No unreviewed `pip install` shortcut is supplied.** Real installation needs separate explicit consent, operator-reviewed local wheels for Windows amd64 / CPython 3.12, an independent manifest digest and per-file hashes. Templates remain pending, not approval. Exact pins/interface inspection do not establish ABI compatibility, CVE/license review or real-model compatibility.
 
-Current publication integration: **3076 checks passed** (903 Node + 2157 Python + 9 Windows source + 7 macOS source), generated **2026-12-03T01:34:07.298Z**. This includes 16 publisher and 8 non-model demo boundary methods; no model, audio or native build ran. See the [current summary](<artifacts/code-check/summary.json>).
+Current publication integration: **3098 checks passed** (903 Node + 2179 Python + 9 Windows source + 7 macOS source), generated **2026-12-03T02:28:21.409Z**. This includes 16 publisher and 8 non-model demo boundary methods; no model, audio or native build ran. See the [current summary](<artifacts/code-check/summary.json>).
+
+## Formal Release
+
+[Download v0.36.0](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.0>) for source, static Web, unpacked Chrome extension and SHA-256 assets. See the [release guide](<docs/releases/RELEASE.en.md>) for asset scope, installation and verification. Compiled Windows/macOS/Android/iOS installers, models and runtime credentials are not bundled. The Release page and actual Actions run establish publication status.
 
 ## Demo & media
 

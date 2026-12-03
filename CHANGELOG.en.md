@@ -4,6 +4,12 @@
 
 Compiled from existing source documentation, the [0.36.0 implementation status](<docs/implementation-status.md>) and [remediation ledger](<docs/remediation-status.md>). Versions below are **internal source baselines**, not claims of existing GitHub tags, store versions, binary releases or remote commit history. Unverified release dates/commits are intentionally omitted. The project license is undecided; do not assume MIT/Apache.
 
+## v0.36.0 formal source / Web / extension Release
+
+- Align extension manifest with0.36.0. Add reproducible fixed-commit builds, six-asset offline verification and a repository-scoped publisher.
+- GitHub Actions builds/tests with read access, then uses the short-lived repository token to upload a draft and publish a regular non-prerelease only after all hashes match. Existing tags or different assets are never overwritten.
+- [Bilingual release notes](<docs/releases/v0.36.0.md>) and the [release guide](<docs/releases/RELEASE.en.md>) document source/static Web/unpacked extension assets and native not_built limits. Remote Release/Actions results establish status.
+
 ## Publication preparation (no new product version)
 
 - Current integration: **3076 checks passed**, including16 publisher and8 non-model demo methods. Twelve actual UI media files are SHA256-indexed; bilingual docs and the nine-branch offline plan pass. Commit/remote state is in the [publication record](<docs/releases/0.36.0-publication.en.md>); native NOT BUILT and product accepted0 are unchanged.
