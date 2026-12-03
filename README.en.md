@@ -1,14 +1,12 @@
-> Publication branch: **docs**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
-
-```text
-# Documentation projection: no runtime/build command.
-```
-
 # Documentation hub
 
 [简体中文](<README.md>) · [Complete source and project home (main)](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>)
 
-> **0.36.0 is a source baseline, not commercial product acceptance.** Six clients have independent source; all four native targets remain **not_built**. **0 of 98** requirements are product-accepted. All T01–T30 items remain and overall remediation is incomplete. Repository publication, static builds, passing tests, demo captures and a production release are distinct milestones.
+![Product screenshot overview](<docs/media/previews/product-overview.png>)
+
+*A composite of actual Web/admin pages and the extension sidepanel harness. This is a NON-MODEL demo with synthetic caption text, not model recognition output. The harness is not actual MV3 runtime.*
+
+> **0.36.1 is public with 6 Release assets; the current source check records 3098 assertions.** Six clients have independent source, four native targets remain **not_built**, product acceptance is **0/98**, and overall T01–T30 remediation is incomplete. [Download Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [Publication verification](<docs/releases/v0.36.1-verification.json>).
 
 ## Start here
 
@@ -20,7 +18,7 @@
 | Read requirements without mistaking plans for delivery | [PRD V0.1](<docs/requirements/PRD-V0.1.md>), [requirements inventory](<docs/requirements/requirements.json>) |
 | Maintain safe one-repository/multi-branch publication | [Publishing and maintenance](<docs/publishing/README.en.md>) |
 | Read media provenance and honest evidence labels | [Demo media index](<docs/media/README.en.md>) |
-| Read version/publication evidence | [Release index](<docs/releases/README.en.md>), [0.36.0 initial-publication preparation](<docs/releases/0.36.0-publication.en.md>) |
+| Read version/publication evidence | [Release index](<docs/releases/README.en.md>), [0.36.1 release notes](<docs/releases/v0.36.1.md>), [initial-publication preparation history](<docs/releases/0.36.0-publication.en.md>) |
 
 **Evidence order:** actual source and versioned contracts define behavior; implementation status, individual ledgers and the current check report define validation coverage; this hub and publication pages summarize it. Read earlier README/contract statements alongside later increments on the same topic. An old paragraph cannot alone disprove newer source, and newer source cannot alone establish platform acceptance. Detailed baseline ledgers linked above are currently Chinese; this English hub does not imply they have been translated.
 
@@ -59,21 +57,33 @@ node tooling/code-check.mjs
 
 The [root builder](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/tooling/build.mjs>) builds only Web/extension and separately publishes shared modules; it does not compile native targets. The [unified checker](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/tooling/code-check.mjs>) runs static, mock and no-listener tests, forcing the runtime flag to 0 in test children. It is not real-browser, audio, TLS, model or native-build acceptance. Report missing tools/dependencies; do not auto-install them.
 
-## Current authorization boundary
+## Runtime gates
 
-The default remains **CODE BUILD ONLY**. The separate exception for this repository-publication task permits only a temporary loopback, in-memory, **NON-MODEL** Web/API demo and page-media capture. It does not permit microphone/tab/system audio, inference, native apps/compilers/SDKs, installations, Docker/WSL/virtualization or a public demo service. Stop owned demo/recording processes and close unused task tabs afterwards without disturbing unrelated programs.
+The default is **CODE BUILD ONLY**. API operation, microphone/tab/system audio, inference, native apps/compilers/SDKs, installations and public demo services require explicit authorization and the applicable gates. Docker/WSL/virtualization are forbidden. Non-model page demos are limited to temporary loopback services, in-memory databases and page-media capture; they grant none of those runtime permissions. Stop owned demo/recording processes and close unused task tabs afterwards without disturbing unrelated programs.
 
-**CANTO_RUNTIME_AUTHORIZED=1 is only an accidental-start guard, not human permission.** Documentation, builds, captures and repository publication cannot expand that permission. Real-audio/model/native validation needs a new explicit request and all applicable gates.
+**CANTO_RUNTIME_AUTHORIZED=1 is only an accidental-start guard, not human permission.** Documentation, builds, captures and a public Release do not authorize real audio, models or native runtime.
 
 ## Interpreting media and counts
 
 - Actual Web/admin captures must say “actual page, NON-MODEL demo.” Example captions must be labelled synthetic, never user speech recognition.
 - An extension sidepanel harness must say “sidepanel-source test host, not actual MV3 runtime.” It does not prove real service-worker/offscreen/tabCapture/permission behavior.
-- Native targets remain unbuilt: publish source/limitations, not invented runtime captures or download buttons. Architecture diagrams show source relationships, not deployed monitoring.
-- The historical 0.36.0 check recorded **3052** test assertions. It is not the latest rerun after these documentation/publication edits, nor 3052 accepted requirements. Publication needs current commands, results, source hashes and media provenance; see the [version record](<docs/releases/0.36.0-publication.en.md>).
+- Native targets remain not_built; label source-rendered previews as non-runtime images. Do not invent runtime captures or validated native downloads. Architecture diagrams show source relationships, not deployed monitoring.
+- The current retained source check records **3098** assertions at **2026-12-03T02:43:31.299Z (UTC)**, not requirement acceptance or a rerun for these documentation edits. The [0.36.1 publication verification](<docs/releases/v0.36.1-verification.json>) separately records the public Release, 6 assets and downloaded hashes. Media, model quality and production runtime require separate evidence.
 
 ## Maintenance
 
 In this [GitHub repository](<https://github.com/copypasteltd/cantonese-realtime-translation>), main is the complete canonical source; docs is a documentation-content projection; client/service branches are generated projections. Cross-branch source links explicitly target main. Chinese/English pages, version records, changelog and media-source manifest are reviewed together. Updates are manual on an explicit request, not background synchronization or scheduled publication.
 
 No repository license has been established. The author/repository owner retains that decision: public readability must not be labelled MIT, a commercial grant or model licensing. Clarify rights before contribution, redistribution or commercial-use decisions.
+
+
+<details>
+<summary>Branch maintenance and targeted checks</summary>
+
+> Publication branch: **docs**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
+
+```text
+# Documentation projection: no runtime/build command.
+```
+
+</details>

@@ -1,14 +1,12 @@
-> Publication branch: **docs**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
-
-```text
-# Documentation projection: no runtime/build command.
-```
-
 # 文档导航
 
 [English](<README.en.md>) · [完整源码与项目首页（main）](<https://github.com/copypasteltd/cantonese-realtime-translation/tree/main>)
 
-> **0.36.0 源码基线，不是商业产品验收。** 六端已有独立源码；四端原生仍为 **not_built**。98 项需求中产品验收完成数仍为 **0**，T01–T30 全部保留、整体整改未完成。仓库公开、静态构建、测试通过、演示截图与正式产品发布是不同事项。
+![产品截图总览](<docs/media/previews/product-overview.png>)
+
+*真实 Web／管理页与扩展侧栏 harness 的合成总览；NON-MODEL 演示，字幕为合成文本，不是模型识别结果。扩展 harness 不是实际 MV3 运行。*
+
+> **0.36.1 已公开发布，含 6 项 Release 资产；当前源码检查为 3098 项断言。** 六端已有独立源码，四端原生仍为 **not_built**；产品验收 **0/98**，T01–T30 整体整改未完成。[下载 Release](<https://github.com/copypasteltd/cantonese-realtime-translation/releases/tag/v0.36.1>) · [发布核验](<docs/releases/v0.36.1-verification.json>)。
 
 ## 从哪里开始
 
@@ -20,7 +18,7 @@
 | 阅读需求而不把计划当成果 | [PRD V0.1](<docs/requirements/PRD-V0.1.md>)、[需求清单](<docs/requirements/requirements.json>) |
 | 维护单仓多分支与安全公开流程 | [仓库发布与维护](<docs/publishing/README.md>) |
 | 阅读媒体来源与真实证据边界 | [演示媒体索引](<docs/media/README.md>) |
-| 阅读版本及发布证据 | [发布记录索引](<docs/releases/README.md>)、[0.36.0 首次公开准备记录](<docs/releases/0.36.0-publication.md>) |
+| 阅读版本及发布证据 | [发布记录索引](<docs/releases/README.md>)、[0.36.1 发布说明](<docs/releases/v0.36.1.md>)、[首次公开准备历史](<docs/releases/0.36.0-publication.md>) |
 
 **证据优先级：** 实际源码与版本契约决定行为；实施状态、逐项台账和当前检查报告说明验证边界；本导航与发布页是摘要。较早 README 或契约中的阶段性“尚无”描述应结合后续同主题增量核对，不能单凭旧段落否定新源码，也不能单凭新源码宣告平台验收。
 
@@ -59,21 +57,33 @@ node tooling/code-check.mjs
 
 [根构建器](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/tooling/build.mjs>)只构建 Web／扩展并分别发布共享模块，不编译四端原生。[统一检查器](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/tooling/code-check.mjs>)运行静态、mock 与无监听端口测试，并将测试子进程运行开关强制为 0；它不是实际浏览器、声源、TLS、模型或原生编译验收。缺工具／依赖时如实记录，不自动安装。
 
-## 当前授权边界
+## 运行门禁
 
-默认仍是 **CODE BUILD ONLY**。本次仓库公开任务的单独授权，只允许临时、loopback、内存数据库、**NON-MODEL** 的 Web／API 演示和页面媒体捕获；不允许麦克风／tab／系统音采集、模型推理、原生 App／编译器／SDK、安装、Docker／WSL／虚拟化或公网演示服务。结束后应停止自建演示／录制并关闭不用的任务标签页，不影响无关用户程序。
+默认 **CODE BUILD ONLY**。运行 API、采集麦克风／tab／系统音、模型推理、原生 App／编译器／SDK、安装或公网演示服务均需明确授权和对应门禁；禁止 Docker／WSL／虚拟化。非模型页面演示限临时回环服务、内存数据库与页面媒体捕获，不包含上述运行权限；结束后停止自建演示／录制并关闭不用的任务标签页，不影响无关用户程序。
 
-**CANTO_RUNTIME_AUTHORIZED=1 只是防误启动开关，不是人的许可。** 文档、构建、截图或仓库公开均不能扩大这次授权。未来真实音频／模型／原生验证需新的明确请求及各项门禁。
+**CANTO_RUNTIME_AUTHORIZED=1 只是防误启动开关，不是人的许可。** 文档、构建、截图或公开 Release 不授予真实音频、模型或原生运行权限。
 
 ## 如何解释媒体与数字
 
 - 实际 Web／管理页截图应标为“实际页面，NON-MODEL 演示”；示例字幕必须标为合成文本，不是用户语音识别。
 - 扩展侧栏 harness 必须标为“侧栏源码测试宿主，非实际 MV3 扩展运行”；不能从中推导 service worker、offscreen、tabCapture 或真实权限通过。
-- 四端原生尚未构建：只给源码／限制说明，不伪造运行截图或下载按钮。架构图是源码关系，不是部署监控。
-- 0.36.0 历史检查记录为 **3052** 项测试断言，不是本次文档／公开改动后的最新结果，更不是 3052 项需求验收。发布前须关联新的命令、结果、源码摘要与媒体来源；详见[版本记录](<docs/releases/0.36.0-publication.md>)。
+- 四端原生仍 not_built；源码渲染图须标明非运行截图，不伪造运行画面或已验证原生下载。架构图说明源码关系，不是部署监控。
+- 当前保留的源码检查为 **3098** 项断言，生成于 **2026-12-03T02:43:31.299Z（UTC）**，不是需求验收或本次文档编辑重跑结果。[0.36.1 发布核验](<docs/releases/v0.36.1-verification.json>)另记录公开 Release、6 项资产与下载摘要；媒体、模型质量和生产运行分别核验。
 
 ## 维护约定
 
 本 [GitHub 仓库](<https://github.com/copypasteltd/cantonese-realtime-translation>)的 main 是完整源码正本；docs 是文档内容投影，客户端／服务分支是生成投影。跨分支代码链接明确指向 main。中英文、版本记录、变更日志与媒体来源清单同批核对。更新只在人明确请求时手动执行，不设后台同步或定时发布。
 
 尚未确立仓库许可证；作者／仓库所有者保留许可证决策，不把公开可读误写成 MIT、商业授权或模型许可。贡献、分发与商用决定应先澄清相应权利。
+
+
+<details>
+<summary>分支维护与定向检查</summary>
+
+> Publication branch: **docs**. Canonical monorepo paths are retained; other apps/services are omitted. This is code-build-only, not a running/signed/accepted release. Root npm test, npm run build and check:all refer to the full main checkout and are NOT projection-wide validation commands. Use only targeted commands below; shared support/tests may still reference main-only targets.
+
+```text
+# Documentation projection: no runtime/build command.
+```
+
+</details>
