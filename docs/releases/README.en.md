@@ -6,13 +6,13 @@ This separates **source-version records, repository publication and distributabl
 
 ## Current record
 
-**currentRelease:** [v0.36.0 — Source, Web & Chrome Extension / 源码及Web与扩展构建 (complete Chinese and English body)](<v0.36.0.md>) · [Download, usage and formal-release guide](<RELEASE.en.md>) · [简体中文指南](<RELEASE.md>). Scope is SOURCE + WEB + EXT, targeting a regular non-prerelease. Keep it draft until asset verification; the release owner records actual OIDs, checks and public status. All four native targets remain not_built and product acceptance remains0.
+**currentRelease:** [v0.36.1 — Source, Web & Chrome Extension / 源码及Web与扩展构建 (complete Chinese and English body)](<v0.36.1.md>) · [Download, usage and formal-release guide](<RELEASE.en.md>) · [简体中文指南](<RELEASE.md>). Scope is SOURCE + WEB + EXT, targeting a regular non-prerelease. Keep it draft until asset verification; the release owner records actual OIDs, checks and public status. All four native targets remain not_built and product acceptance remains0.
 
 | Baseline | Record | Known evidence | Publication status |
 | --- | --- | --- | --- |
-| 0.36.0 | [Initial-publication preparation](<0.36.0-publication.en.md>) | Existing source/historical 3052-assertion check; new bilingual docs, projection tooling and current media need their own evidence | Pending the coordinator's current checks, plan/apply/push/verify and actual hashes/remote readback |
+| 0.36.0 | [Initial source-publication record](<0.36.0-publication.en.md>) | Nine branches, bilingual docs and actual demo media published | Branch publication verified; formal Release tracked separately by currentRelease |
 
-0.36.0 comes from the [main version declaration](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/package.json>); adding notes does not silently bump it. See [implementation status](<../implementation-status.md>) for 0.17–0.36 increments/limitations; those historical sections are not rewritten here as signed distribution history.
+0.36.1 comes from the [main version declaration](<https://github.com/copypasteltd/cantonese-realtime-translation/blob/main/package.json>); adding notes does not silently bump it. See [implementation status](<../implementation-status.md>) for 0.17–0.36 increments/limitations; those historical sections are not rewritten here as signed distribution history.
 
 ## Required contents of a record
 
