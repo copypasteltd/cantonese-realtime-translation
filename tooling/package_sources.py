@@ -7,7 +7,7 @@ from tooling.supply_chain.archive import build_source_archive,zip_bytes
 from tooling.supply_chain.source_files import SourceInputError,read_regular_bytes
 from tooling.dependency_inventory import build_inventory,canonical_bytes
 OUT=ROOT/'artifacts/packages'
-BASELINE_VERSION='0.36.0'
+BASELINE_VERSION='0.36.1'
 IGNORE={'.git','.venv','.runtime','.data','__pycache__','node_modules','dist','build','bin','obj','.gradle','.build','evaluation-data','evaluation-inputs','corpora','.wheelhouse'}
 ALLOWED={'apps','packages','services','contracts','docs','tests','tooling'}
 ROOT_FILES={'README.md','AGENTS.md','package.json','.gitignore','.gitattributes','.env.example','requirements.txt','requirements.lock','requirements-inference.lock'}

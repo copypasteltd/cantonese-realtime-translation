@@ -1,4 +1,4 @@
-"""Deterministic v0.36.0 release assets from an immutable Git snapshot.
+"""Deterministic v0.36.1 release assets from an immutable Git snapshot.
 
 Only Git reads and the reviewed static Node build run. No installation, publishing,
 native compiler, model, audio device, listener, or product acceptance runs here.
@@ -19,7 +19,7 @@ import tempfile
 import unicodedata
 import zipfile
 
-VERSION = "0.36.0"
+VERSION = "0.36.1"
 TAG = "v" + VERSION
 PRODUCT = "canto-product"
 NOTES_PATH = "docs/releases/" + TAG + ".md"
