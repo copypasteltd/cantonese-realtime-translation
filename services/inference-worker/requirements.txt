@@ -1,0 +1,7 @@
+fastapi>=0.115.0,<1.0
+uvicorn>=0.30.0,<1.0
+httpx>=0.27.0,<1.0
+numpy>=1.26.0,<3.0
+sherpa-onnx==2.0.3
+sherpa-onnx-core==2.0.3
+opencc-python-reimplemented>=0.1.7,<1.0

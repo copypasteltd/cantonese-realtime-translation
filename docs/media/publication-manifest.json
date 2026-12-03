@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "capture_date": "2026-12-03",
+  "time_zone": "Asia/Taipei",
+  "source_baseline": "0.36.0_publication_preparation",
+  "disclosure": "All media is synthetic local non-model demonstration; extension media is UI harness, not loaded MV3. Native apps not built or captured.",
+  "files": [
+    {
+      "path": "docs/media/gifs/extension-harness-demo.gif",
+      "sha256": "2656985fba2bbdef3167c46c6bc37e38d46653f1f9c50bd00dc1bcb39cc26be5",
+      "bytes": 5360816,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 800,
+      "height": 626,
+      "evidence_scope": "actual_extension_panel_modules_with_mocked_Chrome_messaging_not_MV3",
+      "audio": false,
+      "source": "docs/media/recordings/extension-harness-demo-raw.mp4",
+      "source_interval_seconds": [
+        100,
+        179
+      ],
+      "speed": 4,
+      "derivation": "FFmpeg local trim,4x speed,downscale,no audio,no inserted UI frames"
+    },
+    {
+      "path": "docs/media/gifs/web-admin-demo.gif",
+      "sha256": "c7decad361a66cdb6cb8986c887f9b4e27a8676fcee04bcfd448df2100f00393",
+      "bytes": 6454219,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 800,
+      "height": 477,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false,
+      "source": "docs/media/recordings/web-admin-demo-raw.mp4",
+      "source_interval_seconds": [
+        115,
+        183
+      ],
+      "speed": 4,
+      "derivation": "FFmpeg local trim,4x speed,downscale,no audio,no inserted UI frames"
+    },
+    {
+      "path": "docs/media/recordings/extension-harness-demo-raw.mp4",
+      "sha256": "a93c61ae0effabb8fd2f7ed44e60f055ac8b8bf48852816fbdf8da877e74e08a",
+      "bytes": 2671935,
+      "public": true,
+      "contains_personal_data": false,
+      "evidence_scope": "actual_extension_panel_modules_with_mocked_Chrome_messaging_not_MV3",
+      "audio": false,
+      "duration_seconds": 180,
+      "recording_id": "vid_c25b622bb05c46bca112949c52fc5288",
+      "capture_completeness": "complete_duration_limit_not_entire_task"
+    },
+    {
+      "path": "docs/media/recordings/extension-harness-demo.mp4",
+      "sha256": "8045672fcc04a734151cef66a0d5e5415b30bbcee4bd011aeef0954cdf7b3771",
+      "bytes": 783616,
+      "public": true,
+      "contains_personal_data": false,
+      "evidence_scope": "actual_extension_panel_modules_with_mocked_Chrome_messaging_not_MV3",
+      "audio": false,
+      "source": "docs/media/recordings/extension-harness-demo-raw.mp4",
+      "source_interval_seconds": [
+        100,
+        179
+      ],
+      "speed": 4,
+      "derivation": "FFmpeg local trim,4x speed,downscale,no audio,no inserted UI frames"
+    },
+    {
+      "path": "docs/media/recordings/web-admin-demo-raw.mp4",
+      "sha256": "1cf7f1430cae60be5ccca0ba5f99e475e287da4650355853d27deb7af006261b",
+      "bytes": 4655428,
+      "public": true,
+      "contains_personal_data": false,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false,
+      "duration_seconds": 183.666302,
+      "recording_id": "vid_8b1bd2efdec04595936fca1191f707d4",
+      "capture_completeness": "complete_user_stopped"
+    },
+    {
+      "path": "docs/media/recordings/web-admin-demo.mp4",
+      "sha256": "8c034edc12d97184e22ced4a1c3bc163ac81e7bb8d96cc1fea8d72e733661363",
+      "bytes": 1087044,
+      "public": true,
+      "contains_personal_data": false,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false,
+      "source": "docs/media/recordings/web-admin-demo-raw.mp4",
+      "source_interval_seconds": [
+        115,
+        183
+      ],
+      "speed": 4,
+      "derivation": "FFmpeg local trim,4x speed,downscale,no audio,no inserted UI frames"
+    },
+    {
+      "path": "docs/media/screenshots/admin-overview.png",
+      "sha256": "eeea275b697495924f0e5810d963b6bb839941e26d48d01f34a530cb12875aa1",
+      "bytes": 95267,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1424,
+      "height": 849,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false
+    },
+    {
+      "path": "docs/media/screenshots/admin-role-page-1.png",
+      "sha256": "67dc61e994c5894c630f58b90d5fbf0165d552711a78a6111c6734f472ae2cca",
+      "bytes": 98314,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1424,
+      "height": 849,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false
+    },
+    {
+      "path": "docs/media/screenshots/extension-harness-role-page.png",
+      "sha256": "1a39418a8bdab4871a95ee2dac350075497e88bd0750f1893b5093990372ee74",
+      "bytes": 68499,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1084,
+      "height": 849,
+      "evidence_scope": "actual_extension_panel_modules_with_mocked_Chrome_messaging_not_MV3",
+      "audio": false
+    },
+    {
+      "path": "docs/media/screenshots/web-login.png",
+      "sha256": "4ff7480f254a6b39a5d458001b56631d20aef75b30f887ce1a3dfd46a6d864a5",
+      "bytes": 62996,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1424,
+      "height": 849,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false
+    },
+    {
+      "path": "docs/media/screenshots/web-transcript-history.png",
+      "sha256": "6711de3ad357157240653f532c4fd356fdabae1fefb5e32dfd3e7b53d2f1747b",
+      "bytes": 60453,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1424,
+      "height": 849,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false
+    },
+    {
+      "path": "docs/media/screenshots/web-workbench.png",
+      "sha256": "85afe29496cba339a02b9d3ab67a33ad44216d2e92e0d219f7faa68d9c89346f",
+      "bytes": 78241,
+      "public": true,
+      "contains_personal_data": false,
+      "width": 1424,
+      "height": 849,
+      "evidence_scope": "actual_production_Web_UI_with_synthetic_in_memory_data",
+      "audio": false
+    }
+  ]
+}

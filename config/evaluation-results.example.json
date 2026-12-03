@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic_example_not_a_corpus",
+  "run_id": "synthetic_unexecuted_run",
+  "model_profile": "synthetic_no_model_executed",
+  "evidence_kind": "synthetic",
+  "translation_input": "asr-output",
+  "conditions": {
+    "hardware_profile": "synthetic_no_hardware_run",
+    "network_profile": "synthetic_no_network_run",
+    "concurrency": 1,
+    "model_warmup": "mixed"
+  },
+  "results": [
+    {
+      "id": "good",
+      "asr": {
+        "status": "ok",
+        "text": "甲乙丙"
+      },
+      "mt": {
+        "status": "ok",
+        "text": "合成示例，不代表真实翻译",
+        "reviews": [
+          {
+            "reviewer_id": "synthetic_r1",
+            "fidelity": 4,
+            "major_errors": []
+          },
+          {
+            "reviewer_id": "synthetic_r2",
+            "fidelity": 4,
+            "major_errors": []
+          }
+        ],
+        "adjudication": null
+      },
+      "timing": {
+        "clock_domain": "same-client-monotonic",
+        "speech_start_ms": 1000,
+        "speech_end_ms": 2000,
+        "partial_render_ms": 1200,
+        "source_final_render_ms": 2400,
+        "translation_final_render_ms": 2800
+      }
+    },
+    {
+      "id": "failed",
+      "asr": {
+        "status": "failed",
+        "text": null
+      },
+      "mt": {
+        "status": "not_run",
+        "text": null,
+        "reviews": [],
+        "adjudication": null
+      },
+      "timing": null
+    },
+    {
+      "id": "disputed",
+      "asr": {
+        "status": "ok",
+        "text": "否定例"
+      },
+      "mt": {
+        "status": "ok",
+        "text": "合成争议例",
+        "reviews": [
+          {
+            "reviewer_id": "synthetic_r3",
+            "fidelity": 5,
+            "major_errors": []
+          },
+          {
+            "reviewer_id": "synthetic_r4",
+            "fidelity": 2,
+            "major_errors": [
+              "negation"
+            ]
+          }
+        ],
+        "adjudication": null
+      },
+      "timing": null
+    }
+  ]
+}
