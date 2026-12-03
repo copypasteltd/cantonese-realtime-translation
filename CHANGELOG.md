@@ -4,6 +4,12 @@
 
 本记录从既有源码说明、[0.36.0 实施状态](<docs/implementation-status.md>)与[整改台账](<docs/remediation-status.md>)整理。下列版本是**内部源码基线**，不代表已经存在的 GitHub tag、商店版本、二进制发行或远端提交历史。未核验的发布日期/commit 不补写。项目许可证尚未决定，不推定 MIT/Apache。
 
+## v0.36.0 正式源码／Web／扩展 Release
+
+- 扩展 manifest 版本统一为0.36.0。新增固定提交快照的可复现构建、六份资产的离线校验与限定仓库发布工具。
+- GitHub Actions 先以只读权限构建／测试，再以仓库内置短期令牌上传草稿，全部资产摘要匹配后转正式非 prerelease；现有 tag／不同资产不覆盖。
+- [中英发布说明](<docs/releases/v0.36.0.md>)与[构建及验证指南](<docs/releases/RELEASE.md>)说明源码、Web静态包、扩展解压包及原生not_built边界；状态以远端Release／Actions为准。
+
 ## 发布准备（未另增产品版本）
 
 - 本次整合：**3076 项检查通过**，包含发布工具16项和非模型演示8项新增测试；12份实际页面媒体已按SHA256登记，双语README与九分支离线计划通过。实际提交/远端状态见[发布记录](<docs/releases/0.36.0-publication.md>)；原生NOT BUILT与产品accepted0不变。
