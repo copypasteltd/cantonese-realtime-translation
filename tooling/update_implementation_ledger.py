@@ -253,8 +253,8 @@ def render_markdown(rows):
 def main(root=ROOT):
     root = Path(root)
     output = build_ledger(root)
-    (root / 'docs/implementation-ledger.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (root / 'docs/implementation-ledger.md').write_text(render_markdown(output['requirements']), encoding='utf-8')
+    (root / 'docs/implementation-ledger.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    (root / 'docs/implementation-ledger.md').write_text(render_markdown(output['requirements']), encoding='utf-8', newline='\n')
     print(json.dumps({'requirements': output['total_requirements'], 'code_status_counts': output['code_status_counts'], 'accepted': 0}, ensure_ascii=False, indent=2))
     return output
 

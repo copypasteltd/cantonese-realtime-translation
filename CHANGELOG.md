@@ -6,7 +6,7 @@
 
 ## 发布准备（未另增产品版本）
 
-- 本次整合：**3075 项检查通过**，包含发布工具15项和非模型演示8项新增测试；12份实际页面媒体已按SHA256登记，双语README与九分支离线计划通过。实际提交/远端状态见[发布记录](<docs/releases/0.36.0-publication.md>)；原生NOT BUILT与产品accepted0不变。
+- 本次整合：**3076 项检查通过**，包含发布工具16项和非模型演示8项新增测试；12份实际页面媒体已按SHA256登记，双语README与九分支离线计划通过。实际提交/远端状态见[发布记录](<docs/releases/0.36.0-publication.md>)；原生NOT BUILT与产品accepted0不变。
 
 - 为首次单仓库源码发布整理中文主 README、等量英文镜像、服务说明、分支/路径导航、架构与媒体来源入口，以及本双语更新记录；产品代码基线保持 **0.36.0**。
 - 目标只有 `git@github.com:copypasteltd/cantonese-realtime-translation.git`；分支为 main、docs、web、extension、windows、macos、android、ios、server。main 规范源、其他分支手动重建投影/worktree，作者 `carzygod <carzyg@outlook.com>`。CLI/更新流程见[项目首页](<README.md>)；必须显式 plan/apply/push/verify，非 force。**准备文档不是远端已推送、OID 已匹配的收据。**
