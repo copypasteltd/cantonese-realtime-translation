@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "verified-initial-source-publication",
+  "remote": "git@github.com:copypasteltd/cantonese-realtime-translation.git",
+  "verified": true,
+  "checked_at": "2026-12-03T01:45:35.224Z",
+  "time_zone": "Asia/Taipei",
+  "author": {
+    "name": "carzygod",
+    "email": "carzyg@outlook.com"
+  },
+  "source_main_oid": "53a4a3c8d6cc44d1e38ad0cfcd4764d0f9633367",
+  "source_plan_fingerprint": "8cf398c628bcbf43ea4ad8a8756ac7409c79fe8528bec69e547ce604bd8765fb",
+  "branches": {
+    "android": "37f4c0188699bac5ed5adb8937980497950646e3",
+    "docs": "da1e24a00b471806136a83eac3931eb77a9477a3",
+    "extension": "67fa825f64b0f738e92d26e1cbafa4f143460f7b",
+    "ios": "8489e3181047ac22c12c4e68d0e146fd21cebb7f",
+    "macos": "9ad0d4b25b45ddeab956b068e13d78a63161081b",
+    "main": "53a4a3c8d6cc44d1e38ad0cfcd4764d0f9633367",
+    "server": "54904cb6a40555e2f4793a6fc073a92cf3cc43bc",
+    "web": "a72ff9c2f80df6a1e22378b4a402c4d3dd13940b",
+    "windows": "2c2ef4981170274b3f57ee477c20f6e424b6419a"
+  },
+  "default_remote_branch": "main",
+  "push_mode": "atomic_non_force_captured_OIDs_no_follow_tags",
+  "selected_files": 617,
+  "media_files": 12,
+  "media_manifest": "docs/media/publication-manifest.json",
+  "validation": {
+    "unified_tests": 3076,
+    "web_projection_build": true,
+    "web_projection_tests": 258,
+    "extension_projection_build": true,
+    "extension_projection_tests": 469
+  },
+  "cleanup": {
+    "owned_demo_stopped": true,
+    "browser_sessions_active": 0,
+    "audio_capture": false,
+    "model_invocation": false,
+    "native_build": false
+  },
+  "limitations": [
+    "This receipt records the initial verified source snapshot; later documentation receipt commits may advance tips by fast-forward.",
+    "Actual extension media is UI harness with mocked Chrome messaging, not loaded MV3 runtime.",
+    "Windows, macOS, Android and iOS remain not_built; no native screenshots are fabricated.",
+    "Source-test and media evidence does not complete T01-T30 or accept the product."
+  ]
+}
